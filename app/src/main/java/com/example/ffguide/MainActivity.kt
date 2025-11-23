@@ -6,9 +6,11 @@ import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Surface
-import com.google.android.gms.ads.MobileAds
+import androidx.compose.ui.Modifier
 import com.example.ffguide.ui.theme.FFGuideTheme
+import com.example.ffguide.navigation.AppNavigation
 import dagger.hilt.android.AndroidEntryPoint
+import com.google.android.gms.ads.MobileAds
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {

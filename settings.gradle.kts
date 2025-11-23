@@ -13,5 +13,5 @@ dependencyResolutionManagement {
     }
 }
 
-rootProject.name = "FFGuide"
+rootProject.name = "FFGuideApp"
 include(":app")

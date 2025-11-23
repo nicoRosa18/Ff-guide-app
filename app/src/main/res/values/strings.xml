@@ -1,16 +1,3 @@
 <resources>
-    <string name="app_name">FF Guide</string>
-    <string name="select_language">Select Language</string>
-    <string name="continue_btn">Continue</string>
-    <string name="home_title">FF Guide Home</string>
-    <string name="btn_sensitivity">Sensitivity Settings</string>
-    <string name="btn_weapons">Weapon Guides</string>
-    <string name="btn_skins">Skin Guides</string>
-    <string name="sensitivity_title">Best Sensitivity Settings</string>
-    <string name="general">General</string>
-    <string name="red_dot">Red Dot</string>
-    <string name="scope_2x">2x Scope</string>
-    <string name="scope_4x">4x Scope</string>
-    <string name="sniper_scope">Sniper Scope</string>
-    <string name="free_look">Free Look</string>
+    <string name="app_name">FF Guide App</string>
 </resources>
