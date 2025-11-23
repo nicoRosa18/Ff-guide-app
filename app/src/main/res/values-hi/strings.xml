@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">FF गाइड</string>
+    <string name="select_language">भाषा चुनें</string>
+    <string name="continue_btn">जारी रखें</string>
+    <string name="home_title">FF गाइड होम</string>
+    <string name="btn_sensitivity">संवेदनशीलता सेटिंग्स</string>
+    <string name="btn_weapons">हथियार गाइड</string>
+    <string name="btn_skins">स्किन गाइड</string>
+    <string name="sensitivity_title">सर्वश्रेष्ठ संवेदनशीलता सेटिंग्स</string>
+    <string name="general">सामान्य</string>
+    <string name="red_dot">रेड डॉट</string>
+    <string name="scope_2x">2x स्कोप</string>
+    <string name="scope_4x">4x स्कोप</string>
+    <string name="sniper_scope">स्नाइपर स्कोप</string>
+    <string name="free_look">फ्री लुक</string>
+</resources>

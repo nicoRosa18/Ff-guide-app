@@ -1,0 +1,16 @@
+<resources>
+    <string name="app_name">Guía FF</string>
+    <string name="select_language">Seleccionar Idioma</string>
+    <string name="continue_btn">Continuar</string>
+    <string name="home_title">Inicio Guía FF</string>
+    <string name="btn_sensitivity">Configuración de Sensibilidad</string>
+    <string name="btn_weapons">Guías de Armas</string>
+    <string name="btn_skins">Guías de Skins</string>
+    <string name="sensitivity_title">Mejores Sensibilidades</string>
+    <string name="general">General</string>
+    <string name="red_dot">Punto Rojo</string>
+    <string name="scope_2x">Mira 2x</string>
+    <string name="scope_4x">Mira 4x</string>
+    <string name="sniper_scope">Mira Francotirador</string>
+    <string name="free_look">Cámara Libre</string>
+</resources>
