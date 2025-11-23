@@ -1,0 +1,26 @@
+# Tasks - Free Fire Guide App
+
+- [x] **Project Initialization & Planning** <!-- id: 0 -->
+    - [x] Create detailed `implementation_plan.md` <!-- id: 1 -->
+    - [x] Generate Android Project Skeleton (Gradle, App module) <!-- id: 2 -->
+    - [x] Setup Git repository structure (simulated for skeleton) <!-- id: 3 -->
+- [x] **Core Architecture & Navigation** <!-- id: 4 -->
+    - [x] Setup Navigation (Jetpack Navigation) <!-- id: 5 -->
+    - [x] Setup Dependency Injection (Hilt/Koin) <!-- id: 6 -->
+    - [x] Setup UI Theme (Material 3) <!-- id: 7 -->
+- [/] **Content Features (The Guide)** <!-- id: 8 -->
+    - [x] Sensitivity Settings Screen <!-- id: 9 -->
+    - [ ] Weapon Guides Screen <!-- id: 10 -->
+    - [ ] Skin Guides Screen <!-- id: 11 -->
+- [ ] **Monetization & Retention** <!-- id: 12 -->
+    - [ ] Integrate AdMob SDK (Banner, Interstitial, Rewarded) <!-- id: 13 -->
+    - [ ] Implement "Unlock Content" Logic (Mini-games/Ads) <!-- id: 14 -->
+    - [ ] Basic Mini-game implementation <!-- id: 15 -->
+- [x] **Internationalization (i18n)** <!-- id: 19 -->
+    - [x] Add `appcompat` dependency for Locale support <!-- id: 20 -->
+    - [x] Create `strings.xml` for English, Spanish, Hindi <!-- id: 21 -->
+    - [x] Create Language Selection Screen <!-- id: 22 -->
+    - [x] Implement Locale switching logic <!-- id: 23 -->
+- [ ] **Google Play Compliance & Release** <!-- id: 16 -->
+    - [ ] Privacy Policy placeholder <!-- id: 17 -->
+    - [ ] AdMob Policy compliance check list <!-- id: 18 -->
