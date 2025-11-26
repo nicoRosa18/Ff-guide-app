@@ -16,6 +16,7 @@
         android:roundIcon="@drawable/ic_launcher_background"
         android:supportsRtl="true"
         android:theme="@style/Theme.FFGuideApp"
+        android:localeConfig="@xml/locales_config"
         tools:targetApi="31">
         
         <!-- AdMob App ID (Test ID) -->

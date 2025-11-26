@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.example.ffguide.app-mergeDebugResources-2:/values-ko/values-ko.xml",
+            "outputFile": "com.example.ffguide.app-mergeDebugResources-64:/values-ko/values-ko.xml",
             "map": [
                 {
                     "source": "/Users/nicolasrosa/.gradle/caches/transforms-3/10903506292bd97c97cc2fc3ceda5f83/transformed/ui-release/res/values-ko/values-ko.xml",

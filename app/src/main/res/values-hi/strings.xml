@@ -1,16 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- App Name -->
     <string name="app_name">FF गाइड</string>
+    
+    <!-- Common -->
+    <string name="back">वापस</string>
+    <string name="advertisement">विज्ञापन</string>
+    
+    <!-- Language Selection -->
     <string name="select_language">भाषा चुनें</string>
-    <string name="continue_btn">जारी रखें</string>
-    <string name="home_title">FF गाइड होम</string>
-    <string name="btn_sensitivity">संवेदनशीलता सेटिंग्स</string>
-    <string name="btn_weapons">हथियार गाइड</string>
-    <string name="btn_skins">स्किन गाइड</string>
-    <string name="sensitivity_title">सर्वश्रेष्ठ संवेदनशीलता सेटिंग्स</string>
-    <string name="general">सामान्य</string>
-    <string name="red_dot">रेड डॉट</string>
-    <string name="scope_2x">2x स्कोप</string>
-    <string name="scope_4x">4x स्कोप</string>
-    <string name="sniper_scope">स्नाइपर स्कोप</string>
-    <string name="free_look">फ्री लुक</string>
+    <string name="language_english">English</string>
+    <string name="language_spanish">Español</string>
+    <string name="language_portuguese">Português</string>
+    <string name="language_hindi">हिन्दी</string>
+    
+    <!-- Home Screen -->
+    <string name="home_title">FF गाइड</string>
+    <string name="sensitivity">संवेदनशीलता</string>
+    <string name="sensitivity_subtitle">प्रो सेटिंग्स</string>
+    <string name="weapons">हथियार</string>
+    <string name="weapons_subtitle">आंकड़े और गाइड</string>
+    <string name="skins">स्किन्स</string>
+    <string name="skins_subtitle">गैलरी</string>
+    <string name="daily_rewards">दैनिक पुरस्कार</string>
+    <string name="daily_rewards_subtitle">अभी दावा करें!</string>
+    <string name="mini_games">मिनी गेम्स</string>
+    <string name="mini_games_subtitle">खेलें और कमाएं</string>
+    <string name="privacy_policy">गोपनीयता नीति</string>
+    <string name="privacy_policy_subtitle">नियम और जानकारी</string>
+    <string name="characters">पात्र</string>
+    <string name="characters_subtitle">क्षमताएं</string>
+    <string name="maps">मानचित्र</string>
+    <string name="maps_subtitle">रणनीतियाँ</string>
+    <string name="vehicles">वाहन</string>
+    <string name="vehicles_subtitle">आंकड़े</string>
+    <string name="pet_skills">पालतू कौशल</string>
+    <string name="pet_skills_subtitle">क्षमताएं</string>
+    <string name="tips_tricks">टिप्स और ट्रिक्स</string>
+    <string name="tips_tricks_subtitle">प्रो गाइड</string>
+    <string name="points">अंक: %d</string>
+    
+    <!-- Weapons -->
+    <string name="assault_rifles">असॉल्ट राइफल्स</string>
+    <string name="assault_rifles_desc">मध्यम दूरी की लड़ाई के लिए बहुमुखी हथियार</string>
+    <string name="sniper_rifles">स्नाइपर राइफल्स</string>
+    <string name="sniper_rifles_desc">लंबी दूरी के सटीक हथियार</string>
+    <string name="smgs">SMGs</string>
+    <string name="smgs_desc">उच्च फायर रेट वाले करीबी हथियार</string>
+    <string name="shotguns">शॉटगन</string>
+    <string name="shotguns_desc">करीबी दूरी की विनाशकारी शक्ति</string>
+    <string name="weapon_stats">हथियार के आंकड़े</string>
+    <string name="damage">क्षति</string>
+    <string name="fire_rate">फायर रेट</string>
+    <string name="range">रेंज</string>
+    <string name="magazine">मैगज़ीन</string>
+    <string name="best_attachments">सर्वश्रेष्ठ अटैचमेंट</string>
+    <string name="pro_tips">प्रो टिप्स</string>
+    <string name="back_to_weapons">हथियारों पर वापस जाएं</string>
+    
+    <!-- Maps -->
+    <string name="hot_drop_zones">हॉट ड्रॉप ज़ोन</string>
+    <string name="loot_locations">लूट स्थान</string>
+    <string name="rotation_strategies">रोटेशन रणनीतियाँ</string>
+    <string name="map_about">के बारे में</string>
+    <string name="back_to_maps">मानचित्र पर वापस जाएं</string>
+    <string name="best_landing_spots">सर्वश्रेष्ठ लैंडिंग स्पॉट</string>
+    <string name="high_tier_loot">उच्च स्तरीय लूट ज़ोन</string>
+    <string name="safe_zone_strategies">सुरक्षित क्षेत्र रणनीतियाँ</string>
+    
+    <!-- Characters -->
+    <string name="back_to_characters">पात्रों पर वापस जाएं</string>
+    <string name="ability_description">क्षमता विवरण</string>
+    
+    <!-- Buttons -->
+    <string name="back_to_home">होम पर वापस जाएं</string>
+    <string name="claim_reward">पुरस्कार का दावा करें</string>
+    <string name="earn_points">अंक कमाएं</string>
 </resources>

@@ -20,9 +20,7 @@ class AdMobManager @Inject constructor(
 ) {
     private var rewardedAd: RewardedAd? = null
     private var interstitialAd: InterstitialAd? = null
-    
-    private val rewardedAdUnitId = "ca-app-pub-3940256099942544/5224354917" // Test Rewarded
-    private val interstitialAdUnitId = "ca-app-pub-3940256099942544/1033173712" // Test Interstitial
+    private var lastInterstitialTime = 0L
 
     init {
         loadInterstitialAd()
@@ -30,7 +28,7 @@ class AdMobManager @Inject constructor(
 
     fun loadRewardedAd() {
         val adRequest = AdRequest.Builder().build()
-        RewardedAd.load(context, rewardedAdUnitId, adRequest, object : RewardedAdLoadCallback() {
+        RewardedAd.load(context, AdConfig.REWARDED_AD_UNIT_ID, adRequest, object : RewardedAdLoadCallback() {
             override fun onAdFailedToLoad(adError: LoadAdError) {
                 rewardedAd = null
             }
@@ -43,7 +41,7 @@ class AdMobManager @Inject constructor(
 
     fun loadInterstitialAd() {
         val adRequest = AdRequest.Builder().build()
-        InterstitialAd.load(context, interstitialAdUnitId, adRequest, object : InterstitialAdLoadCallback() {
+        InterstitialAd.load(context, AdConfig.INTERSTITIAL_AD_UNIT_ID, adRequest, object : InterstitialAdLoadCallback() {
             override fun onAdFailedToLoad(adError: LoadAdError) {
                 interstitialAd = null
             }
@@ -76,10 +74,19 @@ class AdMobManager @Inject constructor(
     }
 
     fun showInterstitialAd(activity: Activity, onAdDismissed: () -> Unit) {
+        val currentTime = System.currentTimeMillis()
+        
+        // Frequency cap: Don't show if shown recently (Google policy compliance)
+        if (currentTime - lastInterstitialTime < AdConfig.INTERSTITIAL_MIN_INTERVAL_MS) {
+            onAdDismissed()
+            return
+        }
+        
         interstitialAd?.let { ad ->
             ad.fullScreenContentCallback = object : FullScreenContentCallback() {
                 override fun onAdDismissedFullScreenContent() {
                     interstitialAd = null
+                    lastInterstitialTime = System.currentTimeMillis()
                     loadInterstitialAd()
                     onAdDismissed()
                 }

@@ -24,6 +24,9 @@ import androidx.compose.material.icons.filled.Face
 import androidx.compose.material.icons.filled.Info
 import androidx.compose.material.icons.filled.Settings
 import androidx.compose.material.icons.filled.Star
+import androidx.compose.material.icons.filled.Person
+import androidx.compose.material.icons.filled.Place
+import androidx.compose.material.icons.filled.Favorite
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -38,8 +41,13 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.foundation.Image
+import androidx.compose.ui.layout.ContentScale
+import androidx.compose.ui.res.painterResource
+import com.example.ffguide.R
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.stringResource
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import com.example.ffguide.data.PointsManager
@@ -70,14 +78,19 @@ fun HomeScreen(
     onNavigateToSkins: () -> Unit,
     onNavigateToMiniGames: () -> Unit,
     onNavigateToPrivacyPolicy: () -> Unit,
-    onNavigateToDailyReward: () -> Unit
+    onNavigateToDailyReward: () -> Unit,
+    onNavigateToCharacters: () -> Unit,
+    onNavigateToMaps: () -> Unit,
+    onNavigateToVehicles: () -> Unit,
+    onNavigateToPets: () -> Unit,
+    onNavigateToTips: () -> Unit
 ) {
     val points by viewModel.points.collectAsState()
 
     val menuItems = listOf(
         MenuItem(
-            title = "Sensitivity",
-            subtitle = "Pro Settings",
+            title = stringResource(R.string.sensitivity),
+            subtitle = stringResource(R.string.sensitivity_subtitle),
             icon = Icons.Default.Settings,
             gradient = listOf(
                 Color(0xFF39FF14), // Neon Green
@@ -86,8 +99,8 @@ fun HomeScreen(
             onClick = onNavigateToSensitivity
         ),
         MenuItem(
-            title = "Weapons",
-            subtitle = "Stats & Guide",
+            title = stringResource(R.string.weapons),
+            subtitle = stringResource(R.string.weapons_subtitle),
             icon = Icons.Default.Star,
             gradient = listOf(
                 Color(0xFFBF40BF), // Neon Purple
@@ -96,8 +109,8 @@ fun HomeScreen(
             onClick = onNavigateToWeapons
         ),
         MenuItem(
-            title = "Skins",
-            subtitle = "Gallery",
+            title = stringResource(R.string.skins),
+            subtitle = stringResource(R.string.skins_subtitle),
             icon = Icons.Default.Face,
             gradient = listOf(
                 Color(0xFF00D9FF), // Neon Blue
@@ -106,8 +119,8 @@ fun HomeScreen(
             onClick = onNavigateToSkins
         ),
         MenuItem(
-            title = "Daily Rewards",
-            subtitle = "Claim Now!",
+            title = stringResource(R.string.daily_rewards),
+            subtitle = stringResource(R.string.daily_rewards_subtitle),
             icon = Icons.Default.DateRange,
             gradient = listOf(
                 Color(0xFFFF9500), // Orange
@@ -116,8 +129,8 @@ fun HomeScreen(
             onClick = onNavigateToDailyReward
         ),
         MenuItem(
-            title = "Mini Games",
-            subtitle = "Play & Earn",
+            title = stringResource(R.string.mini_games),
+            subtitle = stringResource(R.string.mini_games_subtitle),
             icon = Icons.Default.Star,
             gradient = listOf(
                 Color(0xFFFF10F0), // Neon Pink
@@ -126,81 +139,142 @@ fun HomeScreen(
             onClick = onNavigateToMiniGames
         ),
         MenuItem(
-            title = "Privacy Policy",
-            subtitle = "Terms & Info",
+            title = stringResource(R.string.privacy_policy),
+            subtitle = stringResource(R.string.privacy_policy_subtitle),
             icon = Icons.Default.Info,
             gradient = listOf(
-                Color(0xFF1E2749), // Dark Card
+                Color(0xFF1E2749),
                 Color(0xFF2A3A5F)
             ),
             onClick = onNavigateToPrivacyPolicy
+        ),
+        MenuItem(
+            title = stringResource(R.string.characters),
+            subtitle = stringResource(R.string.characters_subtitle),
+            icon = Icons.Default.Person,
+            gradient = listOf(
+                Color(0xFF00C9FF),
+                Color(0xFF92FE9D)
+            ),
+            onClick = onNavigateToCharacters
+        ),
+        MenuItem(
+            title = stringResource(R.string.maps),
+            subtitle = stringResource(R.string.maps_subtitle),
+            icon = Icons.Default.Place,
+            gradient = listOf(
+                Color(0xFFFFD700),
+                Color(0xFFFFA500)
+            ),
+            onClick = onNavigateToMaps
+        ),
+        MenuItem(
+            title = stringResource(R.string.vehicles),
+            subtitle = stringResource(R.string.vehicles_subtitle),
+            icon = Icons.Default.Star,
+            gradient = listOf(
+                Color(0xFFFF3B3B),
+                Color(0xFFFF6B6B)
+            ),
+            onClick = onNavigateToVehicles
+        ),
+        MenuItem(
+            title = stringResource(R.string.pet_skills),
+            subtitle = stringResource(R.string.pet_skills_subtitle),
+            icon = Icons.Default.Favorite,
+            gradient = listOf(
+                Color(0xFFFF69B4),
+                Color(0xFFFF1493)
+            ),
+            onClick = onNavigateToPets
+        ),
+        MenuItem(
+            title = stringResource(R.string.tips_tricks),
+            subtitle = stringResource(R.string.tips_tricks_subtitle),
+            icon = Icons.Default.Star,
+            gradient = listOf(
+                Color(0xFF7B68EE),
+                Color(0xFF9370DB)
+            ),
+            onClick = onNavigateToTips
         )
     )
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .background(MaterialTheme.colorScheme.background)
-            .padding(16.dp)
+    Box(
+        modifier = Modifier.fillMaxSize()
     ) {
-        // Header with Points
-        Card(
+        // Space Background
+        Image(
+            painter = painterResource(id = R.drawable.game_background),
+            contentDescription = null,
+            modifier = Modifier.fillMaxSize(),
+            contentScale = ContentScale.Crop
+        )
+        
+        Column(
             modifier = Modifier
-                .fillMaxWidth()
-                .padding(bottom = 16.dp),
-            colors = CardDefaults.cardColors(
-                containerColor = MaterialTheme.colorScheme.surfaceVariant
-            ),
-            shape = RoundedCornerShape(16.dp)
+                .fillMaxSize()
+                .padding(16.dp)
         ) {
-            Row(
+            // Header Card
+            Card(
                 modifier = Modifier
                     .fillMaxWidth()
-                    .padding(20.dp),
-                horizontalArrangement = Arrangement.SpaceBetween,
-                verticalAlignment = Alignment.CenterVertically
+                    .padding(bottom = 16.dp),
+                shape = RoundedCornerShape(16.dp),
+                elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
+                colors = CardDefaults.cardColors(
+                    containerColor = Color(0xFF1A1A2E) // Dark blue-grey
+                )
             ) {
-                Column {
-                    Text(
-                        text = "FF Guide",
-                        style = MaterialTheme.typography.headlineMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.primary
-                    )
-                    Text(
-                        text = "Your Ultimate Companion",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = MaterialTheme.colorScheme.onSurfaceVariant
-                    )
-                }
-                
-                // Points Badge
-                Surface(
-                    shape = RoundedCornerShape(20.dp),
-                    color = MaterialTheme.colorScheme.primary,
-                    modifier = Modifier.padding(start = 8.dp)
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(20.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Row(
-                        modifier = Modifier.padding(horizontal = 16.dp, vertical = 8.dp),
-                        verticalAlignment = Alignment.CenterVertically
-                    ) {
-                        Icon(
-                            imageVector = Icons.Default.Star,
-                            contentDescription = "Points",
-                            tint = Color.Black,
-                            modifier = Modifier.size(20.dp)
-                        )
-                        Spacer(modifier = Modifier.width(4.dp))
+                    Column {
                         Text(
-                            text = "$points",
-                            style = MaterialTheme.typography.titleMedium,
+                            text = "FF Guide",
+                            style = MaterialTheme.typography.headlineMedium,
                             fontWeight = FontWeight.Bold,
-                            color = Color.Black
+                            color = Color.White
                         )
+                        Text(
+                            text = "Ultimate Companion",
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = Color.White.copy(alpha = 0.7f)
+                        )
+                    }
+                    
+                    // Points Badge
+                    Surface(
+                        shape = RoundedCornerShape(20.dp),
+                        color = Color(0xFF00E5FF), // Cyan
+                        modifier = Modifier.padding(start = 8.dp)
+                    ) {
+                        Row(
+                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Icon(
+                                imageVector = Icons.Default.Star,
+                                contentDescription = "Points",
+                                tint = Color.Black,
+                                modifier = Modifier.size(16.dp)
+                            )
+                            Spacer(modifier = Modifier.width(4.dp))
+                            Text(
+                                text = "$points",
+                                style = MaterialTheme.typography.titleMedium,
+                                fontWeight = FontWeight.Bold,
+                                color = Color.Black
+                            )
+                        }
                     }
                 }
             }
-        }
 
         // Grid of Menu Items
         LazyVerticalGrid(
@@ -214,6 +288,7 @@ fun HomeScreen(
             }
         }
     }
+    }
 }
 
 @Composable
@@ -224,27 +299,52 @@ fun MenuCard(item: MenuItem) {
             .aspectRatio(1f)
             .clickable(onClick = item.onClick),
         shape = RoundedCornerShape(16.dp),
-        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
+        elevation = CardDefaults.cardElevation(defaultElevation = 8.dp),
+        colors = CardDefaults.cardColors(
+            containerColor = Color.Transparent
+        )
     ) {
         Box(
-            modifier = Modifier
-                .fillMaxSize()
-                .background(
-                    brush = Brush.verticalGradient(
-                        colors = item.gradient
-                    )
-                )
-                .padding(16.dp)
+            modifier = Modifier.fillMaxSize()
         ) {
+            // Dark semi-transparent background
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(
+                        brush = Brush.verticalGradient(
+                            colors = listOf(
+                                Color(0xCC1A1A2E), // Dark blue-grey
+                                Color(0xCC0F0F1E)
+                            )
+                        )
+                    )
+            )
+            
+            // Gradient accent on top
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(80.dp)
+                    .background(
+                        brush = Brush.verticalGradient(
+                            colors = item.gradient.map { it.copy(alpha = 0.6f) }
+                        )
+                    )
+            )
+            
+            // Content
             Column(
-                modifier = Modifier.fillMaxSize(),
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(16.dp),
                 verticalArrangement = Arrangement.SpaceBetween
             ) {
                 Icon(
                     imageVector = item.icon,
                     contentDescription = item.title,
                     tint = Color.White,
-                    modifier = Modifier.size(40.dp)
+                    modifier = Modifier.size(36.dp)
                 )
                 
                 Column {
@@ -257,7 +357,7 @@ fun MenuCard(item: MenuItem) {
                     Text(
                         text = item.subtitle,
                         style = MaterialTheme.typography.bodySmall,
-                        color = Color.White.copy(alpha = 0.9f)
+                        color = Color.White.copy(alpha = 0.8f)
                     )
                 }
             }

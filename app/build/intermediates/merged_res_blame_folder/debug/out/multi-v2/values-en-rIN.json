@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.example.ffguide.app-mergeDebugResources-2:/values-en-rIN/values-en-rIN.xml",
+            "outputFile": "com.example.ffguide.app-mergeDebugResources-64:/values-en-rIN/values-en-rIN.xml",
             "map": [
                 {
                     "source": "/Users/nicolasrosa/.gradle/caches/transforms-3/ace9bae6fac3156745fb658d0069d4b7/transformed/core-1.12.0/res/values-en-rIN/values-en-rIN.xml",

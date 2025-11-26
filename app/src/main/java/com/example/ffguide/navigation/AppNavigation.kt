@@ -5,10 +5,10 @@ import androidx.navigation.NavHostController
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import androidx.compose.ui.graphics.Color
 import com.example.ffguide.ui.screens.LanguageSelectionScreen
 import com.example.ffguide.ui.screens.SensitivityScreen
 import com.example.ffguide.ui.screens.HomeScreen
-import com.example.ffguide.ui.screens.WeaponsScreen
 import com.example.ffguide.ui.screens.SkinsScreen
 import com.example.ffguide.ui.screens.MemoryMatchGameScreen
 import com.example.ffguide.ui.screens.ReflexGameScreen
@@ -18,30 +18,39 @@ import com.example.ffguide.ui.screens.TargetShooterGameScreen
 import com.example.ffguide.ui.screens.MiniGamesMenuScreen
 import com.example.ffguide.ui.screens.LootCrateScreen
 import com.example.ffguide.ui.screens.SquadEvolutionGameScreen
+import com.example.ffguide.ui.screens.CharactersMenuScreen
+import com.example.ffguide.ui.screens.CharacterDetailScreen
+import com.example.ffguide.ui.screens.Character
+import com.example.ffguide.ui.screens.MapsMenuScreen
+import com.example.ffguide.ui.screens.VehiclesScreen
+import com.example.ffguide.ui.screens.PetsScreen
+import com.example.ffguide.ui.screens.TipsScreen
+import com.example.ffguide.ui.screens.WeaponsMenuScreen
+import com.example.ffguide.ui.screens.WeaponCategoryScreen
+import com.example.ffguide.ui.screens.WeaponDetailScreen
+import com.example.ffguide.ui.screens.WeaponCategory
+import com.example.ffguide.ui.screens.Weapon
+import com.example.ffguide.ui.screens.getWeaponsForCategory
+import com.example.ffguide.ui.screens.MapDetailScreen
+import com.example.ffguide.ui.screens.MapHotDropsScreen
+import com.example.ffguide.ui.screens.MapLootScreen
+import com.example.ffguide.ui.screens.MapRotationsScreen
+import com.example.ffguide.ui.screens.FFMap
+import com.example.ffguide.data.LanguageManager
+import androidx.hilt.navigation.compose.hiltViewModel
 
-sealed class Screen(val route: String) {
-    object LanguageSelection : Screen("language_selection")
-    object Home : Screen("home")
-    object Sensitivity : Screen("sensitivity")
-    object Weapons : Screen("weapons")
-    object Skins : Screen("skins")
-    object MiniGames : Screen("mini_games")
-    object MemoryMatch : Screen("memory_match")
-    object ReflexTest : Screen("reflex_test")
-    object PrivacyPolicy : Screen("privacy_policy")
-    object DailyReward : Screen("daily_reward")
-    object TargetShooter : Screen("target_shooter")
-    object LootCrate : Screen("loot_crate")
-    object SquadEvolution : Screen("squad_evolution")
-}
+
 
 @Composable
 fun AppNavigation(
     navController: NavHostController = rememberNavController()
 ) {
+    // Force start with language selection screen
+    val startDestination = Screen.LanguageSelection.route
+    
     NavHost(
         navController = navController,
-        startDestination = Screen.LanguageSelection.route
+        startDestination = startDestination
     ) {
         composable(Screen.LanguageSelection.route) {
             LanguageSelectionScreen(
@@ -56,20 +65,22 @@ fun AppNavigation(
         composable(Screen.Home.route) {
             HomeScreen(
                 onNavigateToSensitivity = { navController.navigate(Screen.Sensitivity.route) },
-                onNavigateToWeapons = { navController.navigate(Screen.Weapons.route) },
+                onNavigateToWeapons = { navController.navigate(Screen.WeaponsMenu.route) },
                 onNavigateToSkins = { navController.navigate(Screen.Skins.route) },
                 onNavigateToMiniGames = { navController.navigate(Screen.MiniGames.route) },
                 onNavigateToPrivacyPolicy = { navController.navigate(Screen.PrivacyPolicy.route) },
-                onNavigateToDailyReward = { navController.navigate(Screen.DailyReward.route) }
+                onNavigateToDailyReward = { navController.navigate(Screen.DailyReward.route) },
+                onNavigateToCharacters = { navController.navigate(Screen.Characters.route) },
+                onNavigateToMaps = { navController.navigate(Screen.Maps.route) },
+                onNavigateToVehicles = { navController.navigate(Screen.Vehicles.route) },
+                onNavigateToPets = { navController.navigate(Screen.Pets.route) },
+                onNavigateToTips = { navController.navigate(Screen.Tips.route) }
             )
         }
         
+        
         composable(Screen.Sensitivity.route) {
             SensitivityScreen()
-        }
-        
-        composable(Screen.Weapons.route) {
-            WeaponsScreen()
         }
         
         composable(Screen.Skins.route) {
@@ -117,6 +128,117 @@ fun AppNavigation(
 
         composable(Screen.SquadEvolution.route) {
             SquadEvolutionGameScreen(
+                onNavigateBack = { navController.popBackStack() }
+            )
+        }
+
+        composable(Screen.Characters.route) {
+            CharactersMenuScreen(
+                onCharacterClick = { character ->
+                    navController.navigate(Screen.CharacterDetail.createRoute(character.id))
+                },
+                onNavigateBack = { navController.popBackStack() }
+            )
+        }
+
+        composable(Screen.CharacterDetail.route) { backStackEntry ->
+            val characterId = backStackEntry.arguments?.getString("characterId") ?: ""
+            val character = Character(characterId, "Character", "Ability", "Description", listOf(Color(0xFF00D9FF), Color(0xFF0099FF)))
+            CharacterDetailScreen(
+                character = character,
+                onNavigateBack = { navController.popBackStack() }
+            )
+        }
+
+        composable(Screen.Maps.route) {
+            MapsMenuScreen(
+                onMapClick = { map ->
+                    navController.navigate(Screen.MapDetail.createRoute(map.id))
+                },
+                onNavigateBack = { navController.popBackStack() }
+            )
+        }
+
+        composable(Screen.MapDetail.route) { backStackEntry ->
+            val mapId = backStackEntry.arguments?.getString("mapId") ?: ""
+            val map = FFMap(mapId, mapId.capitalize(), "Large", "Explore this map", listOf(Color(0xFF00D9FF), Color(0xFF0099FF)))
+            MapDetailScreen(
+                map = map,
+                onHotDropsClick = { navController.navigate(Screen.MapHotDrops.createRoute(mapId)) },
+                onLootClick = { navController.navigate(Screen.MapLoot.createRoute(mapId)) },
+                onRotationsClick = { navController.navigate(Screen.MapRotations.createRoute(mapId)) },
+                onNavigateBack = { navController.popBackStack() }
+            )
+        }
+
+        composable(Screen.MapHotDrops.route) { backStackEntry ->
+            val mapId = backStackEntry.arguments?.getString("mapId") ?: ""
+            MapHotDropsScreen(
+                mapName = mapId,
+                onNavigateBack = { navController.popBackStack() }
+            )
+        }
+
+        composable(Screen.MapLoot.route) { backStackEntry ->
+            val mapId = backStackEntry.arguments?.getString("mapId") ?: ""
+            MapLootScreen(
+                mapName = mapId,
+                onNavigateBack = { navController.popBackStack() }
+            )
+        }
+
+        composable(Screen.MapRotations.route) { backStackEntry ->
+            val mapId = backStackEntry.arguments?.getString("mapId") ?: ""
+            MapRotationsScreen(
+                mapName = mapId,
+                onNavigateBack = { navController.popBackStack() }
+            )
+        }
+
+        composable(Screen.Vehicles.route) {
+            VehiclesScreen(
+                onNavigateBack = { navController.popBackStack() }
+            )
+        }
+
+        composable(Screen.Pets.route) {
+            PetsScreen(
+                onNavigateBack = { navController.popBackStack() }
+            )
+        }
+
+        composable(Screen.Tips.route) {
+            TipsScreen(
+                onNavigateBack = { navController.popBackStack() }
+            )
+        }
+
+        composable(Screen.WeaponsMenu.route) {
+            WeaponsMenuScreen(
+                onCategoryClick = { category ->
+                    navController.navigate(Screen.WeaponCategory.createRoute(category.id))
+                },
+                onNavigateBack = { navController.popBackStack() }
+            )
+        }
+
+        composable(Screen.WeaponCategory.route) { backStackEntry ->
+            val categoryId = backStackEntry.arguments?.getString("categoryId") ?: ""
+            val category = WeaponCategory(categoryId, "Weapons", "Category weapons", listOf(Color(0xFFFF3B3B), Color(0xFFFF6B6B)))
+            WeaponCategoryScreen(
+                category = category,
+                onWeaponClick = { weapon ->
+                    navController.navigate(Screen.WeaponDetail.createRoute(weapon.id))
+                },
+                onNavigateBack = { navController.popBackStack() }
+            )
+        }
+
+        composable(Screen.WeaponDetail.route) { backStackEntry ->
+            val weaponId = backStackEntry.arguments?.getString("weaponId") ?: ""
+            val weapon = Weapon(weaponId, weaponId.uppercase(), 50, 50, 50, 30, listOf(Color(0xFFFF3B3B), Color(0xFFFF6B6B)))
+            WeaponDetailScreen(
+                weapon = weapon,
                 onNavigateBack = { navController.popBackStack() }
             )
         }

@@ -1,16 +1,79 @@
+<?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <string name="app_name">Guía FF</string>
+    <!-- App Name -->
+    <string name="app_name">FF Guía</string>
+    
+    <!-- Common -->
+    <string name="back">Atrás</string>
+    <string name="advertisement">Publicidad</string>
+    
+    <!-- Language Selection -->
     <string name="select_language">Seleccionar Idioma</string>
-    <string name="continue_btn">Continuar</string>
-    <string name="home_title">Inicio Guía FF</string>
-    <string name="btn_sensitivity">Configuración de Sensibilidad</string>
-    <string name="btn_weapons">Guías de Armas</string>
-    <string name="btn_skins">Guías de Skins</string>
-    <string name="sensitivity_title">Mejores Sensibilidades</string>
-    <string name="general">General</string>
-    <string name="red_dot">Punto Rojo</string>
-    <string name="scope_2x">Mira 2x</string>
-    <string name="scope_4x">Mira 4x</string>
-    <string name="sniper_scope">Mira Francotirador</string>
-    <string name="free_look">Cámara Libre</string>
+    <string name="language_english">English</string>
+    <string name="language_spanish">Español</string>
+    <string name="language_portuguese">Português</string>
+    <string name="language_hindi">हिन्दी</string>
+    
+    <!-- Home Screen -->
+    <string name="home_title">FF Guía</string>
+    <string name="sensitivity">Sensibilidad</string>
+    <string name="sensitivity_subtitle">Ajustes Pro</string>
+    <string name="weapons">Armas</string>
+    <string name="weapons_subtitle">Estadísticas y Guía</string>
+    <string name="skins">Skins</string>
+    <string name="skins_subtitle">Galería</string>
+    <string name="daily_rewards">Recompensas Diarias</string>
+    <string name="daily_rewards_subtitle">¡Reclama Ahora!</string>
+    <string name="mini_games">Mini Juegos</string>
+    <string name="mini_games_subtitle">Juega y Gana</string>
+    <string name="privacy_policy">Política de Privacidad</string>
+    <string name="privacy_policy_subtitle">Términos e Info</string>
+    <string name="characters">Personajes</string>
+    <string name="characters_subtitle">Habilidades</string>
+    <string name="maps">Mapas</string>
+    <string name="maps_subtitle">Estrategias</string>
+    <string name="vehicles">Vehículos</string>
+    <string name="vehicles_subtitle">Estadísticas</string>
+    <string name="pet_skills">Habilidades de Mascotas</string>
+    <string name="pet_skills_subtitle">Habilidades</string>
+    <string name="tips_tricks">Consejos y Trucos</string>
+    <string name="tips_tricks_subtitle">Guía Pro</string>
+    <string name="points">Puntos: %d</string>
+    
+    <!-- Weapons -->
+    <string name="assault_rifles">Rifles de Asalto</string>
+    <string name="assault_rifles_desc">Armas versátiles para combate a media distancia</string>
+    <string name="sniper_rifles">Rifles de Francotirador</string>
+    <string name="sniper_rifles_desc">Armas de precisión de largo alcance</string>
+    <string name="smgs">SMGs</string>
+    <string name="smgs_desc">Armas de corto alcance con alta cadencia de fuego</string>
+    <string name="shotguns">Escopetas</string>
+    <string name="shotguns_desc">Poder devastador a corta distancia</string>
+    <string name="weapon_stats">Estadísticas del Arma</string>
+    <string name="damage">Daño</string>
+    <string name="fire_rate">Cadencia de Fuego</string>
+    <string name="range">Alcance</string>
+    <string name="magazine">Cargador</string>
+    <string name="best_attachments">Mejores Accesorios</string>
+    <string name="pro_tips">Consejos Pro</string>
+    <string name="back_to_weapons">Volver a Armas</string>
+    
+    <!-- Maps -->
+    <string name="hot_drop_zones">Zonas de Caída Caliente</string>
+    <string name="loot_locations">Ubicaciones de Botín</string>
+    <string name="rotation_strategies">Estrategias de Rotación</string>
+    <string name="map_about">Acerca de</string>
+    <string name="back_to_maps">Volver a Mapas</string>
+    <string name="best_landing_spots">Mejores Puntos de Aterrizaje</string>
+    <string name="high_tier_loot">Zonas de Botín de Alto Nivel</string>
+    <string name="safe_zone_strategies">Estrategias de Zona Segura</string>
+    
+    <!-- Characters -->
+    <string name="back_to_characters">Volver a Personajes</string>
+    <string name="ability_description">Descripción de Habilidad</string>
+    
+    <!-- Buttons -->
+    <string name="back_to_home">Volver al Inicio</string>
+    <string name="claim_reward">Reclamar Recompensa</string>
+    <string name="earn_points">Ganar Puntos</string>
 </resources>

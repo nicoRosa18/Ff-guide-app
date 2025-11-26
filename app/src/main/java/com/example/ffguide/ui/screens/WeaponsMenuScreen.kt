@@ -1,0 +1,124 @@
+package com.example.ffguide.ui.screens
+
+import androidx.compose.foundation.background
+import androidx.compose.foundation.clickable
+import androidx.compose.foundation.layout.*
+import androidx.compose.foundation.lazy.LazyColumn
+import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.*
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.unit.dp
+import com.example.ffguide.ui.components.BannerAdView
+
+data class WeaponCategory(
+    val id: String,
+    val name: String,
+    val description: String,
+    val gradient: List<Color>
+)
+
+@Composable
+fun WeaponsMenuScreen(
+    onCategoryClick: (WeaponCategory) -> Unit,
+    onNavigateBack: () -> Unit
+) {
+    val categories = listOf(
+        WeaponCategory(
+            "assault_rifles",
+            "Assault Rifles",
+            "Versatile weapons for mid-range combat",
+            listOf(Color(0xFFFF3B3B), Color(0xFFFF6B6B))
+        ),
+        WeaponCategory(
+            "sniper_rifles",
+            "Sniper Rifles",
+            "Long-range precision weapons",
+            listOf(Color(0xFF00D9FF), Color(0xFF0099FF))
+        ),
+        WeaponCategory(
+            "smgs",
+            "SMGs",
+            "High fire rate close-range weapons",
+            listOf(Color(0xFF39FF14), Color(0xFF00FF88))
+        ),
+        WeaponCategory(
+            "shotguns",
+            "Shotguns",
+            "Devastating close-range power",
+            listOf(Color(0xFFFF9500), Color(0xFFFF6B00))
+        )
+    )
+
+    Column(modifier = Modifier.fillMaxSize()) {
+        Column(modifier = Modifier.weight(1f).padding(16.dp)) {
+            Text(
+                text = "Weapons",
+                style = MaterialTheme.typography.headlineMedium,
+                fontWeight = FontWeight.Bold,
+                modifier = Modifier.padding(bottom = 16.dp)
+            )
+
+            LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                items(categories) { category ->
+                    CategoryCard(category, onClick = { onCategoryClick(category) })
+                }
+                
+                item {
+                    Spacer(modifier = Modifier.height(8.dp))
+                    Button(onClick = onNavigateBack, modifier = Modifier.fillMaxWidth()) {
+                        Text("Back to Home")
+                    }
+                }
+            }
+        }
+        BannerAdView()
+    }
+}
+
+@Composable
+fun CategoryCard(category: WeaponCategory, onClick: () -> Unit) {
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable(onClick = onClick),
+        shape = RoundedCornerShape(16.dp),
+        elevation = CardDefaults.cardElevation(defaultElevation = 8.dp),
+        colors = CardDefaults.cardColors(containerColor = Color.Transparent)
+    ) {
+        Box(modifier = Modifier.fillMaxWidth()) {
+            Box(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(100.dp)
+                    .background(
+                        brush = Brush.horizontalGradient(
+                            colors = category.gradient.map { it.copy(alpha = 0.8f) }
+                        )
+                    )
+            )
+            Column(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(20.dp)
+            ) {
+                Text(
+                    text = category.name,
+                    style = MaterialTheme.typography.titleLarge,
+                    fontWeight = FontWeight.Bold,
+                    color = Color.White
+                )
+                Spacer(modifier = Modifier.height(4.dp))
+                Text(
+                    text = category.description,
+                    style = MaterialTheme.typography.bodyMedium,
+                    color = Color.White.copy(alpha = 0.9f)
+                )
+            }
+        }
+    }
+}

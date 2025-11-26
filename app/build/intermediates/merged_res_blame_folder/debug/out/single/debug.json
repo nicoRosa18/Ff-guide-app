@@ -1,22 +1,70 @@
 [
     {
-        "merged": "com.example.ffguide.app-merged_res-4:/drawable_ic_road_stripe.xml.flat",
-        "source": "com.example.ffguide.app-main-6:/drawable/ic_road_stripe.xml"
+        "merged": "/Users/nicolasrosa/.gradle/daemon/8.5/com.example.ffguide.app-merged_res-66:/drawable_runner_walk_1.png.flat",
+        "source": "/Users/nicolasrosa/.gradle/daemon/8.5/com.example.ffguide.app-main-68:/drawable/runner_walk_1.png"
     },
     {
-        "merged": "/Users/nicolasrosa/.gradle/daemon/8.5/com.example.ffguide.app-merged_res-4:/xml_data_extraction_rules.xml.flat",
-        "source": "/Users/nicolasrosa/.gradle/daemon/8.5/com.example.ffguide.app-main-6:/xml/data_extraction_rules.xml"
+        "merged": "/Users/nicolasrosa/.gradle/daemon/8.5/com.example.ffguide.app-merged_res-66:/drawable_game_background.png.flat",
+        "source": "/Users/nicolasrosa/.gradle/daemon/8.5/com.example.ffguide.app-main-68:/drawable/game_background.png"
     },
     {
-        "merged": "com.example.ffguide.app-merged_res-4:/drawable_ic_runner.xml.flat",
-        "source": "com.example.ffguide.app-main-6:/drawable/ic_runner.xml"
+        "merged": "/Users/nicolasrosa/.gradle/daemon/8.5/com.example.ffguide.app-merged_res-66:/drawable_button_blue.png.flat",
+        "source": "/Users/nicolasrosa/.gradle/daemon/8.5/com.example.ffguide.app-main-68:/drawable/button_blue.png"
     },
     {
-        "merged": "/Users/nicolasrosa/.gradle/daemon/8.5/com.example.ffguide.app-merged_res-4:/drawable_ic_launcher_background.xml.flat",
-        "source": "/Users/nicolasrosa/.gradle/daemon/8.5/com.example.ffguide.app-main-6:/drawable/ic_launcher_background.xml"
+        "merged": "/Users/nicolasrosa/.gradle/daemon/8.5/com.example.ffguide.app-merged_res-66:/drawable_road_texture.png.flat",
+        "source": "/Users/nicolasrosa/.gradle/daemon/8.5/com.example.ffguide.app-main-68:/drawable/road_texture.png"
     },
     {
-        "merged": "/Users/nicolasrosa/.gradle/daemon/8.5/com.example.ffguide.app-merged_res-4:/xml_backup_rules.xml.flat",
-        "source": "/Users/nicolasrosa/.gradle/daemon/8.5/com.example.ffguide.app-main-6:/xml/backup_rules.xml"
+        "merged": "/Users/nicolasrosa/.gradle/daemon/8.5/com.example.ffguide.app-merged_res-66:/drawable_ic_runner.xml.flat",
+        "source": "/Users/nicolasrosa/.gradle/daemon/8.5/com.example.ffguide.app-main-68:/drawable/ic_runner.xml"
+    },
+    {
+        "merged": "/Users/nicolasrosa/.gradle/daemon/8.5/com.example.ffguide.app-merged_res-66:/drawable_button_red.png.flat",
+        "source": "/Users/nicolasrosa/.gradle/daemon/8.5/com.example.ffguide.app-main-68:/drawable/button_red.png"
+    },
+    {
+        "merged": "/Users/nicolasrosa/.gradle/daemon/8.5/com.example.ffguide.app-merged_res-66:/drawable_runner_walk_2.png.flat",
+        "source": "/Users/nicolasrosa/.gradle/daemon/8.5/com.example.ffguide.app-main-68:/drawable/runner_walk_2.png"
+    },
+    {
+        "merged": "/Users/nicolasrosa/.gradle/daemon/8.5/com.example.ffguide.app-merged_res-66:/drawable_glass_panel.png.flat",
+        "source": "/Users/nicolasrosa/.gradle/daemon/8.5/com.example.ffguide.app-main-68:/drawable/glass_panel.png"
+    },
+    {
+        "merged": "/Users/nicolasrosa/.gradle/daemon/8.5/com.example.ffguide.app-merged_res-66:/drawable_ic_launcher_background.xml.flat",
+        "source": "/Users/nicolasrosa/.gradle/daemon/8.5/com.example.ffguide.app-main-68:/drawable/ic_launcher_background.xml"
+    },
+    {
+        "merged": "/Users/nicolasrosa/.gradle/daemon/8.5/com.example.ffguide.app-merged_res-66:/drawable_metal_panel.png.flat",
+        "source": "/Users/nicolasrosa/.gradle/daemon/8.5/com.example.ffguide.app-main-68:/drawable/metal_panel.png"
+    },
+    {
+        "merged": "/Users/nicolasrosa/.gradle/daemon/8.5/com.example.ffguide.app-merged_res-66:/drawable_ic_road_stripe.xml.flat",
+        "source": "/Users/nicolasrosa/.gradle/daemon/8.5/com.example.ffguide.app-main-68:/drawable/ic_road_stripe.xml"
+    },
+    {
+        "merged": "/Users/nicolasrosa/.gradle/daemon/8.5/com.example.ffguide.app-merged_res-66:/xml_data_extraction_rules.xml.flat",
+        "source": "/Users/nicolasrosa/.gradle/daemon/8.5/com.example.ffguide.app-main-68:/xml/data_extraction_rules.xml"
+    },
+    {
+        "merged": "/Users/nicolasrosa/.gradle/daemon/8.5/com.example.ffguide.app-merged_res-66:/drawable_obstacle_spikes.png.flat",
+        "source": "/Users/nicolasrosa/.gradle/daemon/8.5/com.example.ffguide.app-main-68:/drawable/obstacle_spikes.png"
+    },
+    {
+        "merged": "/Users/nicolasrosa/.gradle/daemon/8.5/com.example.ffguide.app-merged_res-66:/drawable_gate_red.png.flat",
+        "source": "/Users/nicolasrosa/.gradle/daemon/8.5/com.example.ffguide.app-main-68:/drawable/gate_red.png"
+    },
+    {
+        "merged": "/Users/nicolasrosa/.gradle/daemon/8.5/com.example.ffguide.app-merged_res-66:/xml_backup_rules.xml.flat",
+        "source": "/Users/nicolasrosa/.gradle/daemon/8.5/com.example.ffguide.app-main-68:/xml/backup_rules.xml"
+    },
+    {
+        "merged": "/Users/nicolasrosa/.gradle/daemon/8.5/com.example.ffguide.app-merged_res-66:/drawable_gate_green.png.flat",
+        "source": "/Users/nicolasrosa/.gradle/daemon/8.5/com.example.ffguide.app-main-68:/drawable/gate_green.png"
+    },
+    {
+        "merged": "com.example.ffguide.app-merged_res-66:/xml_locales_config.xml.flat",
+        "source": "com.example.ffguide.app-main-68:/xml/locales_config.xml"
     }
 ]

@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.example.ffguide.app-mergeDebugResources-2:/values-night-v8/values-night-v8.xml",
+            "outputFile": "com.example.ffguide.app-mergeDebugResources-64:/values-night-v8/values-night-v8.xml",
             "map": [
                 {
                     "source": "/Users/nicolasrosa/.gradle/caches/transforms-3/974277b1a1ce75287f4730770ae50357/transformed/appcompat-1.6.1/res/values-night-v8/values-night-v8.xml",

@@ -22,6 +22,7 @@ import com.example.ffguide.data.DailyRewardManager
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.StateFlow
 import javax.inject.Inject
+import com.example.ffguide.ui.components.BannerAdView
 
 @HiltViewModel
 class DailyRewardViewModel @Inject constructor(
@@ -149,7 +150,10 @@ fun DailyRewardScreen(
             }
         }
 
-        Spacer(modifier = Modifier.height(16.dp))
+        // AdMob Banner (Policy Compliant)
+        BannerAdView()
+        
+        Spacer(modifier = Modifier.height(8.dp))
         Button(onClick = onNavigateBack) {
             Text("Back to Home")
         }

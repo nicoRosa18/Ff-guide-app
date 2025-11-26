@@ -19,7 +19,8 @@ data class Gate(
     val height: Float,
     val type: GateType,
     val value: Int,
-    val color: Color
+    val color: Color,
+    val rowId: Long = 0L // To link paired gates
 )
 
 data class Obstacle(

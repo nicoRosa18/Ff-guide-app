@@ -27,8 +27,6 @@ class AppOpenAdManager @Inject constructor(
     private var loadTime: Long = 0
     private var currentActivity: Activity? = null
 
-    private val adUnitId = "ca-app-pub-3940256099942544/9257395921" // Test App Open Ad
-
     init {
         application.registerActivityLifecycleCallbacks(this)
         ProcessLifecycleOwner.get().lifecycle.addObserver(this)
@@ -43,7 +41,7 @@ class AppOpenAdManager @Inject constructor(
         val request = AdRequest.Builder().build()
         AppOpenAd.load(
             context,
-            adUnitId,
+            AdConfig.APP_OPEN_AD_UNIT_ID,
             request,
             object : AppOpenAd.AppOpenAdLoadCallback() {
                 override fun onAdLoaded(ad: AppOpenAd) {

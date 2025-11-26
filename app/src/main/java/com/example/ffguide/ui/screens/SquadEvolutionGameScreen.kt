@@ -49,12 +49,19 @@ import com.example.ffguide.data.GateType
 import com.example.ffguide.data.Obstacle
 import com.example.ffguide.data.SquadMember
 import com.example.ffguide.data.Point3D
-import androidx.compose.ui.graphics.vector.ImageVector
-import androidx.compose.ui.res.vectorResource
-import androidx.compose.ui.graphics.vector.rememberVectorPainter
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.graphics.drawscope.withTransform
+import androidx.compose.ui.graphics.ImageBitmap
+import androidx.compose.ui.res.imageResource
+import androidx.compose.ui.unit.IntOffset
+import androidx.compose.ui.unit.IntSize
+import kotlin.math.roundToInt
 import com.example.ffguide.R
-import androidx.compose.ui.graphics.drawscope.translate
 import kotlin.math.sin
+import androidx.compose.ui.text.rememberTextMeasurer
+import androidx.compose.ui.text.drawText
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.graphics.drawscope.clipPath
 
 // --- ViewModel ---
 
@@ -144,8 +151,22 @@ class SquadEvolutionViewModel @Inject constructor(
 
         // Spawn new entities
         val lastGateZ = state.gates.maxOfOrNull { it.position.z } ?: 0f
-        val spawnedGates = if (lastGateZ < spawnZ - 15.0f) {
+        val lastObstacleZ = state.obstacles.maxOfOrNull { it.position.z } ?: 0f
+        val lastEntityZ = maxOf(lastGateZ, lastObstacleZ)
+        
+        val spawnedGates = if (lastEntityZ < spawnZ - 15.0f) {
              generateGates(spawnZ)
+        } else emptyList()
+        
+        // Spawn Obstacles (Spikes) occasionally
+        val spawnedObstacles = if (lastEntityZ < spawnZ - 10.0f && Random.nextFloat() < 0.3f) {
+            listOf(
+                Obstacle(
+                    id = Random.nextLong(),
+                    position = Point3D((Random.nextFloat() - 0.5f) * roadWidth * 0.8f, 0f, spawnZ + 7.5f), // Between gates
+                    radius = 0.5f
+                )
+            )
         } else emptyList()
 
         // Collision Detection
@@ -160,13 +181,28 @@ class SquadEvolutionViewModel @Inject constructor(
             // Check Z overlap (depth)
             if (abs(gate.position.z - playerZ) < 0.5f) {
                 // Check X overlap (width)
-                // Gate width is in world units
                 val gateLeft = gate.position.x - gate.width / 2
                 val gateRight = gate.position.x + gate.width / 2
                 
                 if (state.squadPosition.x > gateLeft && state.squadPosition.x < gateRight) {
                      currentSquadSize = applyGateEffect(currentSquadSize, gate)
-                     itGates.remove() // Consume gate
+                     // Remove this gate AND its sibling (same rowId)
+                     itGates.remove()
+                     remainingGates.removeAll { it.rowId == gate.rowId && it.id != gate.id }
+                     break // Only hit one gate per frame/row to avoid double counting
+                }
+            }
+        }
+        
+        // Check Obstacles
+        val remainingObstacles = (newObstacles + spawnedObstacles).toMutableList()
+        val itObstacles = remainingObstacles.iterator()
+        while (itObstacles.hasNext()) {
+            val obs = itObstacles.next()
+            if (abs(obs.position.z - playerZ) < 0.5f) {
+                if (abs(state.squadPosition.x - obs.position.x) < obs.radius + playerRadius) {
+                    currentSquadSize = (currentSquadSize - 5).coerceAtLeast(0) // Spikes kill 5
+                    itObstacles.remove()
                 }
             }
         }
@@ -188,7 +224,7 @@ class SquadEvolutionViewModel @Inject constructor(
         _gameState.value = state.copy(
             squadSize = currentSquadSize,
             gates = remainingGates,
-            obstacles = newObstacles,
+            obstacles = remainingObstacles,
             score = state.score + 1,
             speed = (state.speed + 0.0001f).coerceAtMost(0.8f)
         )
@@ -212,6 +248,7 @@ class SquadEvolutionViewModel @Inject constructor(
     }
 
     private fun generateGates(z: Float): List<Gate> {
+        val rowId = Random.nextLong()
         val type = GateType.values().random()
         val value = when (type) {
             GateType.MULTIPLY -> Random.nextInt(2, 4)
@@ -233,7 +270,8 @@ class SquadEvolutionViewModel @Inject constructor(
             height = 2.0f,
             type = type,
             value = value,
-            color = color
+            color = color,
+            rowId = rowId
         )
         
         val type2 = GateType.values().random()
@@ -248,7 +286,8 @@ class SquadEvolutionViewModel @Inject constructor(
             height = 2.0f,
             type = type2,
             value = value2,
-            color = color2
+            color = color2,
+            rowId = rowId
         )
 
         return listOf(gate1, gate2)
@@ -380,7 +419,15 @@ fun GameCanvas(
     gameState: GameState,
     onMove: (Float) -> Unit
 ) {
-    val runnerPainter = rememberVectorPainter(image = ImageVector.vectorResource(id = R.drawable.ic_runner))
+    // Load Assets
+    val runner1 = ImageBitmap.imageResource(id = R.drawable.runner_walk_1)
+    val runner2 = ImageBitmap.imageResource(id = R.drawable.runner_walk_2)
+    val roadTexture = ImageBitmap.imageResource(id = R.drawable.road_texture)
+    val gateGreen = ImageBitmap.imageResource(id = R.drawable.gate_green)
+    val gateRed = ImageBitmap.imageResource(id = R.drawable.gate_red)
+    val obstacleSpikes = ImageBitmap.imageResource(id = R.drawable.obstacle_spikes)
+    val background = ImageBitmap.imageResource(id = R.drawable.game_background)
+    val textMeasurer = rememberTextMeasurer()
     
     Canvas(
         modifier = Modifier
@@ -430,17 +477,21 @@ fun GameCanvas(
             return (1f - (z / maxViewDistance)).coerceIn(0f, 1f)
         }
 
-        // Draw Sky
-        drawRect(
-            color = Color(0xFF1A1A2E), // Dark Blue
-            topLeft = Offset(0f, 0f),
-            size = Size(width, height)
+        // Draw Background
+        drawImage(
+            image = background,
+            dstSize = IntSize(width.roundToInt(), height.roundToInt())
         )
         
         // Draw Horizon Grid (Retro Style)
         val horizonY = height * 0.3f
         
-        // Draw Ground
+        // Draw Ground (Road)
+        // We'll draw a solid color first, then maybe tile the texture if we can project it
+        // For now, let's just draw the road texture stretched or tiled in 2D for the floor
+        // Since projecting a texture is complex, we'll stick to the grid lines for the "3D" feel
+        // but use the texture for the "ground" color
+        
         val groundPath = Path().apply {
             moveTo(0f, height)
             lineTo(width, height)
@@ -448,7 +499,14 @@ fun GameCanvas(
             lineTo(0f, horizonY)
             close()
         }
-        drawPath(groundPath, Color(0xFF16213E)) // Darker Blue Ground
+        
+        // Draw Textured Road
+        clipPath(groundPath) {
+            drawImage(
+                image = roadTexture,
+                dstSize = IntSize(width.roundToInt(), height.roundToInt())
+            )
+        }
         
         // Draw Moving Grid Lines (Floor)
         val gridSpeed = (System.currentTimeMillis() % 1000) / 1000f
@@ -497,18 +555,61 @@ fun GameCanvas(
                 
                 val topLeft = Offset(pCenter.x - gateW / 2, pCenter.y - gateH)
                 
-                // Draw Gate Frame
-                drawRect(
-                    color = gate.color.copy(alpha = 0.8f * alpha),
-                    topLeft = topLeft,
-                    size = Size(gateW, gateH)
+                // Draw Gate Image
+                val gateImage = if (gate.type == GateType.MULTIPLY || gate.type == GateType.ADD) gateGreen else gateRed
+                
+                drawImage(
+                    image = gateImage,
+                    dstOffset = IntOffset(topLeft.x.roundToInt(), topLeft.y.roundToInt()),
+                    dstSize = IntSize(gateW.roundToInt(), gateH.roundToInt()),
+                    alpha = alpha
                 )
                 
-                // Draw Gate Text/Symbol (Simplified)
-                drawCircle(
-                    color = Color.White.copy(alpha = alpha),
-                    radius = 10f * scale,
-                    center = Offset(pCenter.x, pCenter.y - gateH / 2)
+                // Draw Gate Text
+                val symbol = when (gate.type) {
+                    GateType.MULTIPLY -> "x"
+                    GateType.ADD -> "+"
+                    GateType.SUBTRACT -> "-"
+                    GateType.DIVIDE -> "÷"
+                }
+                val text = "$symbol${gate.value}"
+                
+                val measuredText = textMeasurer.measure(
+                    text = text,
+                    style = TextStyle(
+                        color = Color.White,
+                        fontSize = (24 * scale).sp,
+                        fontWeight = FontWeight.Bold
+                    )
+                )
+                
+                drawText(
+                    textLayoutResult = measuredText,
+                    topLeft = Offset(
+                        pCenter.x - measuredText.size.width / 2,
+                        pCenter.y - gateH / 2 - measuredText.size.height / 2
+                    )
+                )
+            }
+        }
+        
+        // Draw Obstacles
+        gameState.obstacles.sortedByDescending { it.position.z }.forEach { obs ->
+            val obsPos = obs.position
+            val scale = scaleAtZ(obsPos.z)
+            val alpha = getFogAlpha(obsPos.z)
+            
+            if (alpha > 0) {
+                val pCenter = project(obsPos)
+                val obsSize = obs.radius * 2 * width * 0.5f * scale // Scale radius to pixels
+                
+                val topLeft = Offset(pCenter.x - obsSize / 2, pCenter.y - obsSize / 2)
+                
+                drawImage(
+                    image = obstacleSpikes,
+                    dstOffset = IntOffset(topLeft.x.roundToInt(), topLeft.y.roundToInt()),
+                    dstSize = IntSize(obsSize.roundToInt(), obsSize.roundToInt()),
+                    alpha = alpha
                 )
             }
         }
@@ -534,7 +635,7 @@ fun GameCanvas(
             val offsetY = (r.nextFloat() - 0.5f) * 50f * squadScale
             
             // Bobbing Animation
-            val bounce = sin(time + i) * 5f * squadScale
+            val bounce = sin(time + i.toFloat()) * 5f * squadScale
             
             val drawPos = Offset(
                 squadCenter.x + offsetX - memberSize/2,
@@ -548,15 +649,15 @@ fun GameCanvas(
                 size = Size(memberSize, memberSize / 3)
             )
             
-            // Runner Sprite
-            translate(left = drawPos.x, top = drawPos.y) {
-                with(runnerPainter) {
-                    draw(
-                        size = Size(memberSize, memberSize),
-                        alpha = 1.0f
-                    )
-                }
-            }
+            // Runner Sprite Animation
+            val animationFrame = (time * 10).toInt() % 2
+            val currentRunner = if (animationFrame == 0) runner1 else runner2
+            
+            drawImage(
+                image = currentRunner,
+                dstOffset = IntOffset(drawPos.x.roundToInt(), drawPos.y.roundToInt()),
+                dstSize = IntSize(memberSize.roundToInt(), memberSize.roundToInt())
+            )
         }
     }
     

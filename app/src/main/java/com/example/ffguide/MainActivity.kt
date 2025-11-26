@@ -9,20 +9,26 @@ import androidx.compose.material3.Surface
 import androidx.compose.ui.Modifier
 import com.example.ffguide.ui.theme.FFGuideTheme
 import com.example.ffguide.navigation.AppNavigation
-import dagger.hilt.android.AndroidEntryPoint
 import com.google.android.gms.ads.MobileAds
+import com.example.ffguide.data.LanguageManager
+import android.content.Context
+import javax.inject.Inject
+import dagger.hilt.android.AndroidEntryPoint
+import javax.inject.Inject
 
 @AndroidEntryPoint
 class MainActivity : ComponentActivity() {
+    
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         
         // Initialize AdMob
         MobileAds.initialize(this) {}
 
-        setContent {
+        // Clear language selection flag for testing/debugging
+        val prefs = getSharedPreferences("language_prefs", Context.MODE_PRIVATE)
+        prefs.edit().putBoolean("language_selected", false).apply()
             FFGuideTheme {
-                // A surface container using the 'background' color from the theme
                 Surface(
                     modifier = Modifier.fillMaxSize(),
                     color = MaterialTheme.colorScheme.background

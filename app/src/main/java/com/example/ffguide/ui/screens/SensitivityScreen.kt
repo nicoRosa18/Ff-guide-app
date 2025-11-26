@@ -40,6 +40,7 @@ import com.google.android.gms.ads.AdView
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.StateFlow
 import javax.inject.Inject
+import com.example.ffguide.ui.components.BannerAdView
 
 data class SensitivitySetting(val id: String, val name: String, val value: Int, val isPremium: Boolean = false, val cost: Int = 0)
 
@@ -132,17 +133,8 @@ fun SensitivityScreen(
             }
         }
         
-        // AdMob Banner
-        AndroidView(
-            modifier = Modifier.fillMaxWidth(),
-            factory = { context ->
-                AdView(context).apply {
-                    setAdSize(AdSize.BANNER)
-                    adUnitId = "ca-app-pub-3940256099942544/6300978111" // Test Ad Unit ID
-                    loadAd(AdRequest.Builder().build())
-                }
-            }
-        )
+        // AdMob Banner (Policy Compliant)
+        BannerAdView()
     }
 }
 

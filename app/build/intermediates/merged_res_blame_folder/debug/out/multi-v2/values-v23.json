@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.example.ffguide.app-mergeDebugResources-2:/values-v23/values-v23.xml",
+            "outputFile": "com.example.ffguide.app-mergeDebugResources-64:/values-v23/values-v23.xml",
             "map": [
                 {
                     "source": "/Users/nicolasrosa/.gradle/caches/transforms-3/4c46e9d2fbb162e9eb4fb39fe05698f1/transformed/work-runtime-2.7.0/res/values-v23/values-v23.xml",

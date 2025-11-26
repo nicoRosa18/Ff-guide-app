@@ -1,7 +1,9 @@
 package com.example.ffguide;
 
+import com.example.ffguide.navigation.AppNavigationViewModel_HiltModules;
 import com.example.ffguide.ui.screens.DailyRewardViewModel_HiltModules;
 import com.example.ffguide.ui.screens.HomeViewModel_HiltModules;
+import com.example.ffguide.ui.screens.LanguageSelectionViewModel_HiltModules;
 import com.example.ffguide.ui.screens.LootCrateViewModel_HiltModules;
 import com.example.ffguide.ui.screens.MemoryMatchViewModel_HiltModules;
 import com.example.ffguide.ui.screens.SensitivityViewModel_HiltModules;
@@ -147,11 +149,13 @@ public final class FFGuideApp_HiltComponents {
 
   @Subcomponent(
       modules = {
+          AppNavigationViewModel_HiltModules.KeyModule.class,
           DailyRewardViewModel_HiltModules.KeyModule.class,
           ActivityCBuilderModule.class,
           ViewModelCBuilderModule.class,
           HiltWrapper_ActivityRetainedComponentManager_LifecycleModule.class,
           HomeViewModel_HiltModules.KeyModule.class,
+          LanguageSelectionViewModel_HiltModules.KeyModule.class,
           LootCrateViewModel_HiltModules.KeyModule.class,
           MemoryMatchViewModel_HiltModules.KeyModule.class,
           SensitivityViewModel_HiltModules.KeyModule.class,
@@ -192,9 +196,11 @@ public final class FFGuideApp_HiltComponents {
 
   @Subcomponent(
       modules = {
+          AppNavigationViewModel_HiltModules.BindsModule.class,
           DailyRewardViewModel_HiltModules.BindsModule.class,
           HiltWrapper_HiltViewModelFactory_ViewModelModule.class,
           HomeViewModel_HiltModules.BindsModule.class,
+          LanguageSelectionViewModel_HiltModules.BindsModule.class,
           LootCrateViewModel_HiltModules.BindsModule.class,
           MemoryMatchViewModel_HiltModules.BindsModule.class,
           SensitivityViewModel_HiltModules.BindsModule.class,
