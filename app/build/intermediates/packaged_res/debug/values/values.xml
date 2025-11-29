@@ -62,5 +62,5 @@
     <string name="weapon_stats">Weapon Stats</string>
     <string name="weapons">Weapons</string>
     <string name="weapons_subtitle">Stats &amp; Guide</string>
-    <style name="Theme.FFGuideApp" parent="android:Theme.Material.Light.NoActionBar"/>
+    <style name="Theme.FFGuideApp" parent="Theme.AppCompat.Light.NoActionBar"/>
 </resources>

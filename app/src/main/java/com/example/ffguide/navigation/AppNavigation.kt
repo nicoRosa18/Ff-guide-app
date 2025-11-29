@@ -45,8 +45,13 @@ import androidx.hilt.navigation.compose.hiltViewModel
 fun AppNavigation(
     navController: NavHostController = rememberNavController()
 ) {
-    // Force start with language selection screen
-    val startDestination = Screen.LanguageSelection.route
+    // Check if language has been selected
+    val languageManager: LanguageManager = hiltViewModel<AppNavigationViewModel>().languageManager
+    val startDestination = if (languageManager.isLanguageSelected()) {
+        Screen.Home.route
+    } else {
+        Screen.LanguageSelection.route
+    }
     
     NavHost(
         navController = navController,

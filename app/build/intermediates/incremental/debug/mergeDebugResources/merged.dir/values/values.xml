@@ -1950,7 +1950,7 @@
         <item name="windowActionBar">false</item>
         <item name="windowNoTitle">true</item>
     </style>
-    <style name="Theme.FFGuideApp" parent="android:Theme.Material.Light.NoActionBar"/>
+    <style name="Theme.FFGuideApp" parent="Theme.AppCompat.Light.NoActionBar"/>
     <style name="Theme.IAPTheme" parent="android:Theme">
 <item name="android:windowIsTranslucent">true</item>
 <item name="android:windowBackground">@android:color/transparent</item>

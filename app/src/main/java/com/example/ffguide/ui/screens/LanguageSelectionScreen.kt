@@ -26,6 +26,10 @@ class LanguageSelectionViewModel @Inject constructor(
     fun setLanguage(languageCode: String, activity: android.app.Activity) {
         languageManager.setLanguage(languageCode, activity)
     }
+
+    fun confirmSelection() {
+        languageManager.confirmLanguageSelection()
+    }
 }
 
 @Composable
@@ -57,38 +61,35 @@ fun LanguageSelectionScreen(
             text = "🇺🇸 " + stringResource(R.string.language_english),
             languageCode = LanguageManager.LANG_ENGLISH,
             viewModel = viewModel,
-            onLanguageSelected = { selectedLanguage.value = LanguageManager.LANG_ENGLISH }
+            onLanguageSelected = { viewModel.setLanguage(LanguageManager.LANG_ENGLISH, activity!!) }
         )
         Spacer(modifier = Modifier.height(16.dp))
         LanguageButton(
             text = "🇪🇸 " + stringResource(R.string.language_spanish),
             languageCode = LanguageManager.LANG_SPANISH,
             viewModel = viewModel,
-            onLanguageSelected = { selectedLanguage.value = LanguageManager.LANG_SPANISH }
+            onLanguageSelected = { viewModel.setLanguage(LanguageManager.LANG_SPANISH, activity!!) }
         )
         Spacer(modifier = Modifier.height(16.dp))
         LanguageButton(
             text = "🇧🇷 " + stringResource(R.string.language_portuguese),
             languageCode = LanguageManager.LANG_PORTUGUESE,
             viewModel = viewModel,
-            onLanguageSelected = { selectedLanguage.value = LanguageManager.LANG_PORTUGUESE }
+            onLanguageSelected = { viewModel.setLanguage(LanguageManager.LANG_PORTUGUESE, activity!!) }
         )
         Spacer(modifier = Modifier.height(16.dp))
         LanguageButton(
             text = "🇮🇳 " + stringResource(R.string.language_hindi),
             languageCode = LanguageManager.LANG_HINDI,
             viewModel = viewModel,
-            onLanguageSelected = { selectedLanguage.value = LanguageManager.LANG_HINDI }
+            onLanguageSelected = { viewModel.setLanguage(LanguageManager.LANG_HINDI, activity!!) }
         )
         Spacer(modifier = Modifier.height(24.dp))
         // Continue button – apply language and navigate home
         Button(
             onClick = {
-                val lang = selectedLanguage.value
-                if (lang != null && activity != null) {
-                    viewModel.setLanguage(lang, activity)
-                    onLanguageSelected()
-                }
+                viewModel.confirmSelection()
+                onLanguageSelected()
             },
             modifier = Modifier
                 .fillMaxWidth()

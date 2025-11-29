@@ -1,7 +1,7 @@
 package com.example.ffguide
 
 import android.os.Bundle
-import androidx.activity.ComponentActivity
+import androidx.appcompat.app.AppCompatActivity
 import androidx.activity.compose.setContent
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.material3.MaterialTheme
@@ -14,10 +14,10 @@ import com.example.ffguide.data.LanguageManager
 import android.content.Context
 import javax.inject.Inject
 import dagger.hilt.android.AndroidEntryPoint
-import javax.inject.Inject
+
 
 @AndroidEntryPoint
-class MainActivity : ComponentActivity() {
+class MainActivity : AppCompatActivity() {
     
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -25,9 +25,8 @@ class MainActivity : ComponentActivity() {
         // Initialize AdMob
         MobileAds.initialize(this) {}
 
-        // Clear language selection flag for testing/debugging
-        val prefs = getSharedPreferences("language_prefs", Context.MODE_PRIVATE)
-        prefs.edit().putBoolean("language_selected", false).apply()
+
+        setContent {
             FFGuideTheme {
                 Surface(
                     modifier = Modifier.fillMaxSize(),

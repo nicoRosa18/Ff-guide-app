@@ -42,7 +42,6 @@ class LanguageManager @Inject constructor(
         // Save selection
         prefs.edit()
             .putString(KEY_LANGUAGE, languageCode)
-            .putBoolean(KEY_LANGUAGE_SELECTED, true)
             .apply()
         
         // Use AppCompatDelegate for modern locale handling
@@ -51,10 +50,14 @@ class LanguageManager @Inject constructor(
         Log.d(TAG, "AppCompatDelegate locales set to: $appLocale")
         
         // Also apply legacy configuration for immediate effect
-        applyLocale(languageCode, activity)
+        // applyLocale(languageCode, activity)
         
         // Restart activity to apply changes
         activity.recreate()
+    }
+    
+    fun confirmLanguageSelection() {
+        prefs.edit().putBoolean(KEY_LANGUAGE_SELECTED, true).apply()
     }
     
     private fun applyLocale(languageCode: String, activity: Activity) {
