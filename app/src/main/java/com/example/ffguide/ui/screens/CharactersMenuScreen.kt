@@ -1,4 +1,5 @@
 package com.example.ffguide.ui.screens
+import androidx.compose.material.icons.filled.ArrowBack
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -7,6 +8,7 @@ import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
 import androidx.compose.foundation.lazy.grid.items
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material.icons.Icons
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
@@ -15,6 +17,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.stringResource
 import com.example.ffguide.ui.components.BannerAdView
 
 data class Character(
@@ -25,6 +28,7 @@ data class Character(
     val gradient: List<Color>
 )
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun CharactersMenuScreen(
     onCharacterClick: (Character) -> Unit,
@@ -33,92 +37,101 @@ fun CharactersMenuScreen(
     val characters = listOf(
         Character(
             "alok",
-            "DJ Alok",
-            "Drop the Beat",
-            "Creates a 5m aura that increases ally movement speed by 10% and restores 5 HP/s for 5 seconds.",
+            stringResource(com.example.ffguide.R.string.char_alok_name),
+            stringResource(com.example.ffguide.R.string.char_alok_ability),
+            stringResource(com.example.ffguide.R.string.char_alok_desc),
             listOf(Color(0xFF00D9FF), Color(0xFF0099FF))
         ),
         Character(
             "k",
-            "Captain Booyah (K)",
-            "Master of All",
-            "In Jiu-jitsu mode, allies within 6m get a 500% increase in EP conversion rate. In Psychology mode, recover 2 EP every 2 seconds up to 100 EP.",
+            stringResource(com.example.ffguide.R.string.char_k_name),
+            stringResource(com.example.ffguide.R.string.char_k_ability),
+            stringResource(com.example.ffguide.R.string.char_k_desc),
             listOf(Color(0xFFFF9500), Color(0xFFFF6B00))
         ),
         Character(
             "chrono",
-            "Chrono",
-            "Time Turner",
-            "Creates a force field that blocks 600 damage from enemies. Shooting from inside is possible. Allies' movement speed increases by 15%.",
+            stringResource(com.example.ffguide.R.string.char_chrono_name),
+            stringResource(com.example.ffguide.R.string.char_chrono_ability),
+            stringResource(com.example.ffguide.R.string.char_chrono_desc),
             listOf(Color(0xFFBF40BF), Color(0xFFFF10F0))
         ),
         Character(
             "hayato",
-            "Hayato",
-            "Bushido",
-            "Armor penetration increases by 7.5% with every 10% decrease in maximum HP.",
+            stringResource(com.example.ffguide.R.string.char_hayato_name),
+            stringResource(com.example.ffguide.R.string.char_hayato_ability),
+            stringResource(com.example.ffguide.R.string.char_hayato_desc),
             listOf(Color(0xFFFF3B3B), Color(0xFFFF6B6B))
         ),
         Character(
             "kelly",
-            "Kelly",
-            "Dash",
-            "Sprinting speed increased by 1%. Increases by 1% per level.",
+            stringResource(com.example.ffguide.R.string.char_kelly_name),
+            stringResource(com.example.ffguide.R.string.char_kelly_ability),
+            stringResource(com.example.ffguide.R.string.char_kelly_desc),
             listOf(Color(0xFF39FF14), Color(0xFF00FF88))
         ),
         Character(
             "moco",
-            "Moco",
-            "Hacker's Eye",
-            "Tags enemies hit for 2 seconds. Tagged location visible to teammates.",
+            stringResource(com.example.ffguide.R.string.char_moco_name),
+            stringResource(com.example.ffguide.R.string.char_moco_ability),
+            stringResource(com.example.ffguide.R.string.char_moco_desc),
             listOf(Color(0xFFFFD700), Color(0xFFFFA500))
         ),
         Character(
             "wukong",
-            "Wukong",
-            "Camouflage",
-            "Transform into a bush for 10 seconds. Cooldown resets with each kill.",
+            stringResource(com.example.ffguide.R.string.char_wukong_name),
+            stringResource(com.example.ffguide.R.string.char_wukong_ability),
+            stringResource(com.example.ffguide.R.string.char_wukong_desc),
             listOf(Color(0xFF00C9FF), Color(0xFF92FE9D))
         ),
         Character(
             "skyler",
-            "Skyler",
-            "Riptide Rhythm",
-            "Unleashes a sonic wave that damages 5 gloo walls within 50m. Each gloo wall deployed will result in HP recovery.",
+            stringResource(com.example.ffguide.R.string.char_skyler_name),
+            stringResource(com.example.ffguide.R.string.char_skyler_ability),
+            stringResource(com.example.ffguide.R.string.char_skyler_desc),
             listOf(Color(0xFF1E2749), Color(0xFF2A3A5F))
         )
     )
 
-    Column(modifier = Modifier.fillMaxSize()) {
-        Column(modifier = Modifier.weight(1f).padding(16.dp)) {
-            Text(
-                text = "Characters",
-                style = MaterialTheme.typography.headlineMedium,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier.padding(bottom = 16.dp)
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text(stringResource(com.example.ffguide.R.string.characters)) },
+                navigationIcon = {
+                    IconButton(onClick = onNavigateBack) {
+                        Icon(
+                            imageVector = androidx.compose.material.icons.Icons.Default.ArrowBack,
+                            contentDescription = stringResource(com.example.ffguide.R.string.back)
+                        )
+                    }
+                },
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = Color(0xFF1A1A2E),
+                    titleContentColor = Color.White,
+                    navigationIconContentColor = Color.White
+                )
             )
-
-            LazyVerticalGrid(
-                columns = GridCells.Fixed(2),
-                horizontalArrangement = Arrangement.spacedBy(12.dp),
-                verticalArrangement = Arrangement.spacedBy(12.dp)
-            ) {
-                items(characters) { character ->
-                    CharacterCard(character, onClick = { onCharacterClick(character) })
+        }
+    ) { paddingValues ->
+        Column(modifier = Modifier
+            .fillMaxSize()
+            .padding(paddingValues)
+        ) {
+            Column(modifier = Modifier.weight(1f).padding(16.dp)) {
+                LazyVerticalGrid(
+                    columns = GridCells.Fixed(2),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    items(characters) { character ->
+                        CharacterCard(character, onClick = { onCharacterClick(character) })
+                    }
                 }
             }
 
-            Spacer(modifier = Modifier.height(16.dp))
-            Button(
-                onClick = onNavigateBack,
-                modifier = Modifier.fillMaxWidth()
-            ) {
-                Text("Back to Home")
-            }
+            // AdMob Banner (Policy Compliant)
+            BannerAdView()
         }
-
-        // AdMob Banner (Policy Compliant)
-        BannerAdView()
     }
 }
 

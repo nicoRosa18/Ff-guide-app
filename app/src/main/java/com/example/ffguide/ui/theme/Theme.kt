@@ -17,18 +17,19 @@ import androidx.compose.ui.platform.LocalView
 import androidx.core.view.WindowCompat
 
 private val DarkColorScheme = darkColorScheme(
-    primary = NeonGreen,
-    secondary = NeonPurple,
-    tertiary = NeonBlue,
-    background = DarkBackground,
-    surface = DarkSurface,
-    surfaceVariant = DarkCard,
+    primary = FFGold,
+    secondary = FFOrange,
+    tertiary = FFSilver,
+    background = FFBackground,
+    surface = FFCardBackground,
+    surfaceVariant = FFDarkGrey,
     onPrimary = Color.Black,
     onSecondary = Color.Black,
     onTertiary = Color.Black,
     onBackground = Color.White,
     onSurface = Color.White,
-    error = ErrorRed
+    error = ErrorRed,
+    secondaryContainer = FFGold.copy(alpha = 0.2f)
 )
 
 private val LightColorScheme = lightColorScheme(

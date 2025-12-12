@@ -13,6 +13,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import com.example.ffguide.ui.components.BannerAdView
+import androidx.compose.ui.res.stringResource
 
 @Composable
 fun MapDetailScreen(
@@ -61,7 +62,7 @@ fun MapDetailScreen(
                             color = Color.White
                         )
                         Text(
-                            text = "Size: ${map.size}",
+                            text = stringResource(com.example.ffguide.R.string.map_size_format, map.size),
                             style = MaterialTheme.typography.titleMedium,
                             color = Color.White.copy(alpha = 0.9f)
                         )
@@ -78,7 +79,7 @@ fun MapDetailScreen(
             ) {
                 Column(modifier = Modifier.padding(20.dp)) {
                     Text(
-                        text = "About",
+                        text = stringResource(com.example.ffguide.R.string.about),
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold,
                         color = Color.White
@@ -99,7 +100,7 @@ fun MapDetailScreen(
                     .fillMaxWidth()
                     .padding(bottom = 12.dp)
             ) {
-                Text("Hot Drop Zones")
+                Text(stringResource(com.example.ffguide.R.string.btn_hot_drops))
             }
 
             Button(
@@ -108,7 +109,7 @@ fun MapDetailScreen(
                     .fillMaxWidth()
                     .padding(bottom = 12.dp)
             ) {
-                Text("Loot Locations")
+                Text(stringResource(com.example.ffguide.R.string.btn_loot_locations))
             }
 
             Button(
@@ -117,14 +118,14 @@ fun MapDetailScreen(
                     .fillMaxWidth()
                     .padding(bottom = 12.dp)
             ) {
-                Text("Rotation Strategies")
+                Text(stringResource(com.example.ffguide.R.string.btn_rotations))
             }
 
             Button(
                 onClick = onNavigateBack,
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Text("Back to Maps")
+                Text(stringResource(com.example.ffguide.R.string.back_to_maps))
             }
         }
         BannerAdView()
@@ -141,7 +142,7 @@ fun MapHotDropsScreen(mapName: String, onNavigateBack: () -> Unit) {
                 .padding(16.dp)
         ) {
             Text(
-                text = "$mapName - Hot Drop Zones",
+                text = stringResource(com.example.ffguide.R.string.title_hot_drops, mapName),
                 style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.padding(bottom = 16.dp)
@@ -155,14 +156,14 @@ fun MapHotDropsScreen(mapName: String, onNavigateBack: () -> Unit) {
             ) {
                 Column(modifier = Modifier.padding(20.dp)) {
                     Text(
-                        text = "Best Landing Spots",
+                        text = stringResource(com.example.ffguide.R.string.title_best_landing),
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold,
                         color = Color.White
                     )
                     Spacer(modifier = Modifier.height(12.dp))
                     Text(
-                        text = "• Clock Tower - High loot, high risk\n• Mill - Balanced loot and safety\n• Observatory - Good for snipers\n• Factory - Close combat zone\n• Shipyard - Vehicle access",
+                        text = stringResource(com.example.ffguide.R.string.content_hot_drops),
                         style = MaterialTheme.typography.bodyLarge,
                         color = Color.White.copy(alpha = 0.8f)
                     )
@@ -170,7 +171,7 @@ fun MapHotDropsScreen(mapName: String, onNavigateBack: () -> Unit) {
             }
 
             Button(onClick = onNavigateBack, modifier = Modifier.fillMaxWidth()) {
-                Text("Back")
+                Text(stringResource(com.example.ffguide.R.string.back))
             }
         }
         BannerAdView()
@@ -187,7 +188,7 @@ fun MapLootScreen(mapName: String, onNavigateBack: () -> Unit) {
                 .padding(16.dp)
         ) {
             Text(
-                text = "$mapName - Loot Locations",
+                text = stringResource(com.example.ffguide.R.string.title_loot_locations, mapName),
                 style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.padding(bottom = 16.dp)
@@ -201,14 +202,14 @@ fun MapLootScreen(mapName: String, onNavigateBack: () -> Unit) {
             ) {
                 Column(modifier = Modifier.padding(20.dp)) {
                     Text(
-                        text = "High-Tier Loot Zones",
+                        text = stringResource(com.example.ffguide.R.string.title_high_tier_loot),
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold,
                         color = Color.White
                     )
                     Spacer(modifier = Modifier.height(12.dp))
                     Text(
-                        text = "• Military Base - Best weapons\n• Bunkers - Rare items\n• Airdrop zones - Legendary loot\n• Supply crates - Random high-tier",
+                        text = stringResource(com.example.ffguide.R.string.content_loot),
                         style = MaterialTheme.typography.bodyLarge,
                         color = Color.White.copy(alpha = 0.8f)
                     )
@@ -216,7 +217,7 @@ fun MapLootScreen(mapName: String, onNavigateBack: () -> Unit) {
             }
 
             Button(onClick = onNavigateBack, modifier = Modifier.fillMaxWidth()) {
-                Text("Back")
+                Text(stringResource(com.example.ffguide.R.string.back))
             }
         }
         BannerAdView()
@@ -233,7 +234,7 @@ fun MapRotationsScreen(mapName: String, onNavigateBack: () -> Unit) {
                 .padding(16.dp)
         ) {
             Text(
-                text = "$mapName - Rotation Strategies",
+                text = stringResource(com.example.ffguide.R.string.title_rotations, mapName),
                 style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.padding(bottom = 16.dp)
@@ -247,14 +248,14 @@ fun MapRotationsScreen(mapName: String, onNavigateBack: () -> Unit) {
             ) {
                 Column(modifier = Modifier.padding(20.dp)) {
                     Text(
-                        text = "Safe Zone Strategies",
+                        text = stringResource(com.example.ffguide.R.string.title_safe_zone_strategies),
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold,
                         color = Color.White
                     )
                     Spacer(modifier = Modifier.height(12.dp))
                     Text(
-                        text = "• Always rotate early to avoid zone damage\n• Use vehicles for long rotations\n• Stay near cover during rotations\n• Watch for third-party attacks\n• Plan multiple rotation routes",
+                        text = stringResource(com.example.ffguide.R.string.content_rotations),
                         style = MaterialTheme.typography.bodyLarge,
                         color = Color.White.copy(alpha = 0.8f)
                     )
@@ -262,7 +263,7 @@ fun MapRotationsScreen(mapName: String, onNavigateBack: () -> Unit) {
             }
 
             Button(onClick = onNavigateBack, modifier = Modifier.fillMaxWidth()) {
-                Text("Back")
+                Text(stringResource(com.example.ffguide.R.string.back))
             }
         }
         BannerAdView()

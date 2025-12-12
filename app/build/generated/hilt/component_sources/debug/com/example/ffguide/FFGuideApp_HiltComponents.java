@@ -9,6 +9,7 @@ import com.example.ffguide.ui.screens.MemoryMatchViewModel_HiltModules;
 import com.example.ffguide.ui.screens.SensitivityViewModel_HiltModules;
 import com.example.ffguide.ui.screens.SquadEvolutionViewModel_HiltModules;
 import com.example.ffguide.ui.screens.TargetShooterViewModel_HiltModules;
+import com.example.ffguide.ui.screens.UnlockViewModel_HiltModules;
 import dagger.Binds;
 import dagger.Component;
 import dagger.Module;
@@ -160,7 +161,8 @@ public final class FFGuideApp_HiltComponents {
           MemoryMatchViewModel_HiltModules.KeyModule.class,
           SensitivityViewModel_HiltModules.KeyModule.class,
           SquadEvolutionViewModel_HiltModules.KeyModule.class,
-          TargetShooterViewModel_HiltModules.KeyModule.class
+          TargetShooterViewModel_HiltModules.KeyModule.class,
+          UnlockViewModel_HiltModules.KeyModule.class
       }
   )
   @ActivityRetainedScoped
@@ -205,7 +207,8 @@ public final class FFGuideApp_HiltComponents {
           MemoryMatchViewModel_HiltModules.BindsModule.class,
           SensitivityViewModel_HiltModules.BindsModule.class,
           SquadEvolutionViewModel_HiltModules.BindsModule.class,
-          TargetShooterViewModel_HiltModules.BindsModule.class
+          TargetShooterViewModel_HiltModules.BindsModule.class,
+          UnlockViewModel_HiltModules.BindsModule.class
       }
   )
   @ViewModelScoped

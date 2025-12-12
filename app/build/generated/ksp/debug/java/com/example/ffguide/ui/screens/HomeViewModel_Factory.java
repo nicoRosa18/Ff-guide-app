@@ -1,6 +1,7 @@
 package com.example.ffguide.ui.screens;
 
 import com.example.ffguide.data.PointsManager;
+import com.example.ffguide.data.UnlockManager;
 import dagger.internal.DaggerGenerated;
 import dagger.internal.Factory;
 import dagger.internal.QualifierMetadata;
@@ -24,20 +25,26 @@ import javax.inject.Provider;
 public final class HomeViewModel_Factory implements Factory<HomeViewModel> {
   private final Provider<PointsManager> pointsManagerProvider;
 
-  public HomeViewModel_Factory(Provider<PointsManager> pointsManagerProvider) {
+  private final Provider<UnlockManager> unlockManagerProvider;
+
+  public HomeViewModel_Factory(Provider<PointsManager> pointsManagerProvider,
+      Provider<UnlockManager> unlockManagerProvider) {
     this.pointsManagerProvider = pointsManagerProvider;
+    this.unlockManagerProvider = unlockManagerProvider;
   }
 
   @Override
   public HomeViewModel get() {
-    return newInstance(pointsManagerProvider.get());
+    return newInstance(pointsManagerProvider.get(), unlockManagerProvider.get());
   }
 
-  public static HomeViewModel_Factory create(Provider<PointsManager> pointsManagerProvider) {
-    return new HomeViewModel_Factory(pointsManagerProvider);
+  public static HomeViewModel_Factory create(Provider<PointsManager> pointsManagerProvider,
+      Provider<UnlockManager> unlockManagerProvider) {
+    return new HomeViewModel_Factory(pointsManagerProvider, unlockManagerProvider);
   }
 
-  public static HomeViewModel newInstance(PointsManager pointsManager) {
-    return new HomeViewModel(pointsManager);
+  public static HomeViewModel newInstance(PointsManager pointsManager,
+      UnlockManager unlockManager) {
+    return new HomeViewModel(pointsManager, unlockManager);
   }
 }

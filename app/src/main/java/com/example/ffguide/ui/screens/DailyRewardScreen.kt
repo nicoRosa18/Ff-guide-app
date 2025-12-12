@@ -12,6 +12,7 @@ import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
@@ -57,13 +58,13 @@ fun DailyRewardScreen(
         horizontalAlignment = Alignment.CenterHorizontally
     ) {
         Text(
-            text = "Daily Rewards",
+            text = stringResource(com.example.ffguide.R.string.daily_rewards_title),
             style = MaterialTheme.typography.headlineMedium,
             modifier = Modifier.padding(bottom = 8.dp)
         )
         
         Text(
-            text = "Current Streak: $streak days",
+            text = stringResource(com.example.ffguide.R.string.daily_streak, streak),
             style = MaterialTheme.typography.titleMedium,
             color = MaterialTheme.colorScheme.primary,
             modifier = Modifier.padding(bottom = 24.dp)
@@ -84,13 +85,13 @@ fun DailyRewardScreen(
                     horizontalAlignment = Alignment.CenterHorizontally
                 ) {
                     Text(
-                        text = "Today's Reward",
+                        text = stringResource(com.example.ffguide.R.string.daily_today_reward),
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = "${todayReward.points} Points",
+                        text = stringResource(com.example.ffguide.R.string.daily_points_format, todayReward.points),
                         style = MaterialTheme.typography.headlineMedium,
                         color = MaterialTheme.colorScheme.primary
                     )
@@ -103,7 +104,7 @@ fun DailyRewardScreen(
                             }
                         }
                     ) {
-                        Text("Claim Reward")
+                        Text(stringResource(com.example.ffguide.R.string.btn_claim_reward))
                     }
                 }
             }
@@ -125,7 +126,7 @@ fun DailyRewardScreen(
                     )
                     Spacer(modifier = Modifier.height(8.dp))
                     Text(
-                        text = "Come back tomorrow!",
+                        text = stringResource(com.example.ffguide.R.string.daily_come_back),
                         style = MaterialTheme.typography.titleMedium
                     )
                 }
@@ -134,7 +135,7 @@ fun DailyRewardScreen(
 
         // Upcoming Rewards Grid
         Text(
-            text = "Reward Schedule",
+            text = stringResource(com.example.ffguide.R.string.daily_schedule),
             style = MaterialTheme.typography.titleMedium,
             modifier = Modifier.padding(bottom = 16.dp)
         )
@@ -155,18 +156,18 @@ fun DailyRewardScreen(
         
         Spacer(modifier = Modifier.height(8.dp))
         Button(onClick = onNavigateBack) {
-            Text("Back to Home")
+            Text(stringResource(com.example.ffguide.R.string.back_to_home))
         }
     }
 
     if (showClaimedDialog) {
         AlertDialog(
             onDismissRequest = { showClaimedDialog = false },
-            title = { Text("Reward Claimed!") },
-            text = { Text("You earned $claimedPoints points!") },
+            title = { Text(stringResource(com.example.ffguide.R.string.daily_claimed_title)) },
+            text = { Text(stringResource(com.example.ffguide.R.string.daily_claimed_msg, claimedPoints)) },
             confirmButton = {
                 Button(onClick = { showClaimedDialog = false }) {
-                    Text("OK")
+                    Text(stringResource(com.example.ffguide.R.string.btn_ok))
                 }
             }
         )
@@ -192,7 +193,7 @@ fun RewardDayCard(reward: DailyReward) {
             verticalArrangement = Arrangement.Center
         ) {
             Text(
-                text = "Day ${reward.day}",
+                text = stringResource(com.example.ffguide.R.string.daily_day_format, reward.day),
                 style = MaterialTheme.typography.labelSmall
             )
             Spacer(modifier = Modifier.height(4.dp))

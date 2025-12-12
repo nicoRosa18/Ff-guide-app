@@ -1,5 +1,12 @@
 package com.example.ffguide.ui.screens
 
+import android.content.Intent
+import android.net.Uri
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
+import com.example.ffguide.ui.components.BackgroundBox
+import androidx.compose.foundation.Image
+
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Arrangement
@@ -27,6 +34,7 @@ import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.Person
 import androidx.compose.material.icons.filled.Place
 import androidx.compose.material.icons.filled.Favorite
+import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material3.Card
 import androidx.compose.material3.CardDefaults
 import androidx.compose.material3.Icon
@@ -45,6 +53,7 @@ import androidx.compose.foundation.Image
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
 import com.example.ffguide.R
+import com.example.ffguide.data.UnlockManager
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.res.stringResource
@@ -54,12 +63,20 @@ import com.example.ffguide.data.PointsManager
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.StateFlow
 import javax.inject.Inject
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 
 @HiltViewModel
 class HomeViewModel @Inject constructor(
-    private val pointsManager: PointsManager
+    private val pointsManager: PointsManager,
+    private val unlockManager: UnlockManager
 ) : ViewModel() {
     val points: StateFlow<Int> = pointsManager.points
+    val adSkips: StateFlow<Int> = unlockManager.adSkipCredits
+
+    fun grantRateUsReward() {
+        unlockManager.grantAdSkips(3)
+    }
 }
 
 data class MenuItem(
@@ -83,7 +100,8 @@ fun HomeScreen(
     onNavigateToMaps: () -> Unit,
     onNavigateToVehicles: () -> Unit,
     onNavigateToPets: () -> Unit,
-    onNavigateToTips: () -> Unit
+    onNavigateToTips: () -> Unit,
+    onNavigateBack: () -> Unit
 ) {
     val points by viewModel.points.collectAsState()
 
@@ -173,7 +191,7 @@ fun HomeScreen(
             subtitle = stringResource(R.string.vehicles_subtitle),
             icon = Icons.Default.Star,
             gradient = listOf(
-                Color(0xFFFF3B3B),
+                Color(0xFFFF3B3B), // Red
                 Color(0xFFFF6B6B)
             ),
             onClick = onNavigateToVehicles
@@ -183,7 +201,7 @@ fun HomeScreen(
             subtitle = stringResource(R.string.pet_skills_subtitle),
             icon = Icons.Default.Favorite,
             gradient = listOf(
-                Color(0xFFFF69B4),
+                Color(0xFFFF69B4), // Pink
                 Color(0xFFFF1493)
             ),
             onClick = onNavigateToPets
@@ -193,23 +211,25 @@ fun HomeScreen(
             subtitle = stringResource(R.string.tips_tricks_subtitle),
             icon = Icons.Default.Star,
             gradient = listOf(
-                Color(0xFF7B68EE),
+                Color(0xFF7B68EE), // Purple
                 Color(0xFF9370DB)
             ),
             onClick = onNavigateToTips
         )
     )
 
-    Box(
-        modifier = Modifier.fillMaxSize()
-    ) {
-        // Space Background
+
+
+    BackgroundBox {
+        // Space Background removed, using BackgroundBox
+        /*
         Image(
             painter = painterResource(id = R.drawable.game_background),
             contentDescription = null,
             modifier = Modifier.fillMaxSize(),
             contentScale = ContentScale.Crop
         )
+        */
         
         Column(
             modifier = Modifier
@@ -234,9 +254,25 @@ fun HomeScreen(
                     horizontalArrangement = Arrangement.SpaceBetween,
                     verticalAlignment = Alignment.CenterVertically
                 ) {
-                    Column {
+                    // Back Arrow
+                    androidx.compose.material3.IconButton(
+                        onClick = onNavigateBack,
+                        modifier = Modifier.size(32.dp)
+                    ) {
+                        Icon(
+                            imageVector = androidx.compose.material.icons.Icons.Default.ArrowBack,
+                            contentDescription = "Back",
+                            tint = Color.White
+                        )
+                    }
+
+                    Column(
+                        modifier = Modifier
+                            .weight(1f)
+                            .padding(horizontal = 8.dp)
+                    ) {
                         Text(
-                            text = "FF Guide",
+                            text = stringResource(R.string.app_name), // Premios FF
                             style = MaterialTheme.typography.headlineMedium,
                             fontWeight = FontWeight.Bold,
                             color = Color.White
@@ -252,7 +288,6 @@ fun HomeScreen(
                     Surface(
                         shape = RoundedCornerShape(20.dp),
                         color = Color(0xFF00E5FF), // Cyan
-                        modifier = Modifier.padding(start = 8.dp)
                     ) {
                         Row(
                             modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
@@ -276,8 +311,29 @@ fun HomeScreen(
                 }
             }
 
-        // Grid of Menu Items
-        LazyVerticalGrid(
+            // Rate Us Card
+            val adSkips by viewModel.adSkips.collectAsState()
+            val context = androidx.compose.ui.platform.LocalContext.current
+            
+            RateAppCard(
+                adSkips = adSkips,
+                onRateClick = {
+                    val intent = Intent(Intent.ACTION_VIEW).apply {
+                        data = Uri.parse("https://play.google.com/store/apps/details?id=${context.packageName}")
+                    }
+                    try {
+                        context.startActivity(intent)
+                        viewModel.grantRateUsReward()
+                    } catch (e: Exception) {
+                        viewModel.grantRateUsReward()
+                    }
+                }
+            )
+            
+            Spacer(modifier = Modifier.height(16.dp))
+
+            // Grid of Menu Items
+            LazyVerticalGrid(
             columns = GridCells.Fixed(2),
             horizontalArrangement = Arrangement.spacedBy(12.dp),
             verticalArrangement = Arrangement.spacedBy(12.dp),
@@ -360,6 +416,55 @@ fun MenuCard(item: MenuItem) {
                         color = Color.White.copy(alpha = 0.8f)
                     )
                 }
+            }
+        }
+    }
+}
+
+@Composable
+fun RateAppCard(
+    adSkips: Int,
+    onRateClick: () -> Unit
+) {
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 8.dp),
+        shape = RoundedCornerShape(16.dp),
+        colors = CardDefaults.cardColors(containerColor = Color(0xFF2A2A40))
+    ) {
+        Row(
+            modifier = Modifier.padding(16.dp),
+            horizontalArrangement = Arrangement.SpaceBetween,
+            verticalAlignment = Alignment.CenterVertically
+        ) {
+            Column(modifier = Modifier.weight(1f)) {
+                Text(
+                    text = stringResource(R.string.rate_us_title),
+                    style = MaterialTheme.typography.titleMedium,
+                    fontWeight = FontWeight.Bold,
+                    color = Color(0xFFFFD700)
+                )
+                Text(
+                    text = stringResource(R.string.rate_us_subtitle),
+                    style = MaterialTheme.typography.bodySmall,
+                    color = Color.White
+                )
+                if (adSkips > 0) {
+                    Text(
+                        text = stringResource(R.string.skips_balance, adSkips),
+                        style = MaterialTheme.typography.labelSmall,
+                        color = Color.Green,
+                        modifier = Modifier.padding(top = 4.dp)
+                    )
+                }
+            }
+            
+            Button(
+                onClick = onRateClick,
+                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFFFD700))
+            ) {
+                Text(stringResource(R.string.rate_button), color = Color.Black, fontWeight = FontWeight.Bold)
             }
         }
     }

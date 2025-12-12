@@ -13,6 +13,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.stringResource
 import com.example.ffguide.ui.components.BannerAdView
 
 data class FFMap(
@@ -31,37 +32,37 @@ fun MapsMenuScreen(
     val maps = listOf(
         FFMap(
             "bermuda",
-            "Bermuda",
-            "Large",
-            "The classic Free Fire map with diverse terrain including cities, beaches, and mountains.",
+            stringResource(com.example.ffguide.R.string.map_bermuda_name),
+            stringResource(com.example.ffguide.R.string.size_large),
+            stringResource(com.example.ffguide.R.string.map_bermuda_desc),
             listOf(Color(0xFF00D9FF), Color(0xFF0099FF))
         ),
         FFMap(
             "purgatory",
-            "Purgatory",
-            "Large",
-            "Desert-themed map with wide open spaces and industrial areas.",
+            stringResource(com.example.ffguide.R.string.map_purgatory_name),
+            stringResource(com.example.ffguide.R.string.size_large),
+            stringResource(com.example.ffguide.R.string.map_purgatory_desc),
             listOf(Color(0xFFFF9500), Color(0xFFFF6B00))
         ),
         FFMap(
             "kalahari",
-            "Kalahari",
-            "Medium",
-            "African savanna with unique wildlife and scattered settlements.",
+            stringResource(com.example.ffguide.R.string.map_kalahari_name),
+            stringResource(com.example.ffguide.R.string.size_medium),
+            stringResource(com.example.ffguide.R.string.map_kalahari_desc),
             listOf(Color(0xFF39FF14), Color(0xFF00FF88))
         ),
         FFMap(
             "alpine",
-            "Alpine",
-            "Small",
-            "Snowy mountain terrain perfect for close-quarter combat.",
+            stringResource(com.example.ffguide.R.string.map_alpine_name),
+            stringResource(com.example.ffguide.R.string.size_small),
+            stringResource(com.example.ffguide.R.string.map_alpine_desc),
             listOf(Color(0xFFBF40BF), Color(0xFFFF10F0))
         ),
         FFMap(
             "nexterra",
-            "Nexterra",
-            "Large",
-            "Futuristic map with advanced technology and unique structures.",
+            stringResource(com.example.ffguide.R.string.map_nexterra_name),
+            stringResource(com.example.ffguide.R.string.size_large),
+            stringResource(com.example.ffguide.R.string.map_nexterra_desc),
             listOf(Color(0xFF00C9FF), Color(0xFF92FE9D))
         )
     )
@@ -69,7 +70,7 @@ fun MapsMenuScreen(
     Column(modifier = Modifier.fillMaxSize()) {
         Column(modifier = Modifier.weight(1f).padding(16.dp)) {
             Text(
-                text = "Maps",
+                text = stringResource(com.example.ffguide.R.string.maps),
                 style = MaterialTheme.typography.headlineMedium,
                 fontWeight = FontWeight.Bold,
                 modifier = Modifier.padding(bottom = 16.dp)
@@ -88,7 +89,7 @@ fun MapsMenuScreen(
                         onClick = onNavigateBack,
                         modifier = Modifier.fillMaxWidth()
                     ) {
-                        Text("Back to Home")
+                        Text(stringResource(com.example.ffguide.R.string.back_to_home))
                     }
                 }
             }

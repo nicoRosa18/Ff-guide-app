@@ -21,6 +21,7 @@ import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
@@ -105,7 +106,7 @@ fun LootCrateScreen(
                 verticalAlignment = Alignment.CenterVertically
             ) {
                 Text(
-                    text = "Loot Crates",
+                    text = stringResource(com.example.ffguide.R.string.loot_title),
                     style = MaterialTheme.typography.headlineMedium,
                     fontWeight = FontWeight.Bold
                 )
@@ -158,7 +159,7 @@ fun LootCrateScreen(
                     } else if (lastOpenedItem != null) {
                         Column(horizontalAlignment = Alignment.CenterHorizontally) {
                             Text(
-                                text = "You got:",
+                                text = stringResource(com.example.ffguide.R.string.you_got),
                                 style = MaterialTheme.typography.titleMedium
                             )
                             Spacer(modifier = Modifier.height(8.dp))
@@ -175,7 +176,7 @@ fun LootCrateScreen(
                             )
                             Spacer(modifier = Modifier.height(16.dp))
                             Button(onClick = { viewModel.clearLastOpened() }) {
-                                Text("Collect")
+                                Text(stringResource(com.example.ffguide.R.string.collect))
                             }
                         }
                     } else {
@@ -190,7 +191,7 @@ fun LootCrateScreen(
                                     onClick = { viewModel.openCrateWithPoints() },
                                     enabled = points >= 100
                                 ) {
-                                    Text("Open (100 Pts)")
+                                    Text(stringResource(com.example.ffguide.R.string.btn_open_points))
                                 }
                                 Button(
                                     onClick = {
@@ -202,7 +203,7 @@ fun LootCrateScreen(
                                         containerColor = MaterialTheme.colorScheme.secondary
                                     )
                                 ) {
-                                    Text("Watch Ad (Free)")
+                                    Text(stringResource(com.example.ffguide.R.string.btn_watch_ad))
                                 }
                             }
                         }
@@ -213,7 +214,7 @@ fun LootCrateScreen(
             Spacer(modifier = Modifier.height(24.dp))
             
             Text(
-                text = "Inventory (${inventory.size})",
+                text = stringResource(com.example.ffguide.R.string.inventory_label, inventory.size),
                 style = MaterialTheme.typography.titleLarge,
                 modifier = Modifier.padding(bottom = 8.dp)
             )
@@ -235,7 +236,7 @@ fun LootCrateScreen(
                 onClick = onNavigateBack,
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Text("Back")
+                Text(stringResource(com.example.ffguide.R.string.back))
             }
             
             // Banner Ad

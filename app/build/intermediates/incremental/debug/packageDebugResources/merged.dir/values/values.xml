@@ -1,66 +1,314 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <array name="com_google_android_gms_fonts_certs">
+        <item>@array/com_google_android_gms_fonts_certs_dev</item>
+        <item>@array/com_google_android_gms_fonts_certs_prod</item>
+    </array>
+    <string-array name="com_google_android_gms_fonts_certs_dev">
+        <item>
+            MIIEqDCCA5CgAwIBAgIJANWFuGx90071MA0GCSqGSIb3DQEBBAUAMIGUMQswCQYDVQQGEwJVUzETMBEGA1UECBMKQ2FsaWZvcm5pYTEWMBQGA1UEBxMNTW91bnRhaW4gVmlldzEQMA4GA1UEChMHQW5kcm9pZDEQMA4GA1UECxMHQW5kcm9pZDEQMA4GA1UEAxMHQW5kcm9pZDEiMCAGCSqGSIb3DQEJARYTYW5kcm9pZEBhbmRyb2lkLmNvbTAeFw0wODA0MTUyMzM2NTZaFw0zNTA5MTAyMzM2NTZaMIGUMQswCQYDVQQGEwJVUzETMBEGA1UECBMKQ2FsaWZvcm5pYTEWMBQGA1UEBxMNTW91bnRhaW4gVmlldzEQMA4GA1UEChMHQW5kcm9pZDEQMA4GA1UECxMHQW5kcm9pZDEQMA4GA1UEAxMHQW5kcm9pZDEiMCAGCSqGSIb3DQEJARYTYW5kcm9pZEBhbmRyb2lkLmNvbTCCASAwDQYJKoZIhvcNAQEBBQADggENADCCAQgCggEBANbOLggKv+IxTdGNs8/TGFy0PTP6DHThvbbR24kT9ixcOd9W+EaBPww+wPPyV43Cs989oy3481KO0fa8Tok9tlhba4Dz3827nwZ00rAd8TIv4ax31xa0G8F/Gs8wFp1l+t.A9560H1TdxiQL9O+l9msLog9tUsp1dff8yIV.7v0.I8.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.4.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5."
+        </item>
+    </string-array>
+    <string-array name="com_google_android_gms_fonts_certs_prod">
+        <item>
+            MIIEqDCCA5CgAwIBAgIJANWFuGx90071MA0GCSqGSIb3DQEBBAUAMIGUMQswCQYDVQQGEwJVUzETMBEGA1UECBMKQ2FsaWZvcm5pYTEWMBQGA1UEBxMNTW91bnRhaW4gVmlldzEQMA4GA1UEChMHQW5kcm9pZDEQMA4GA1UECxMHQW5kcm9pZDEQMA4GA1UEAxMHQW5kcm9pZDEiMCAGCSqGSIb3DQEJARYTYW5kcm9pZEBhbmRyb2lkLmNvbTAeFw0wODA0MTUyMzM2NTZaFw0zNTA5MTAyMzM2NTZaMIGUMQswCQYDVQQGEwJVUzETMBEGA1UECBMKQ2FsaWZvcm5pYTEWMBQGA1UEBxMNTW91bnRhaW4gVmlldzEQMA4GA1UEChMHQW5kcm9pZDEQMA4GA1UECxMHQW5kcm9pZDEQMA4GA1UEAxMHQW5kcm9pZDEiMCAGCSqGSIb3DQEJARYTYW5kcm9pZEBhbmRyb2lkLmNvbTCCASAwDQYJKoZIhvcNAQEBBQADggENADCCAQgCggEBANbOLggKv+IxTdGNs8/TGFy0PTP6DHThvbbR24kT9ixcOd9W+EaBPww+wPPyV43Cs989oy3481KO0fa8Tok9tlhba4Dz3827nwZ00rAd8TIv4ax31xa0G8F/Gs8wFp1l+t.A9560H1TdxiQL9O+l9msLog9tUsp1dff8yIV.7v0.I8.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.5.52441999"
+        </item>
+    </string-array>
+    <string-array name="tips_combat_list">
+        <item>Always aim for headshots for maximum damage</item>
+        <item>Use cover effectively during firefights</item>
+        <item>Pre-fire around corners when you know enemy location</item>
+        <item>Master recoil control for each weapon</item>
+    </string-array>
+    <string-array name="tips_looting_list">
+        <item>Prioritize armor and helmets first</item>
+        <item>Carry a balanced loadout (AR + Sniper or SMG)</item>
+        <item>Don\'t spend too long looting one area</item>
+        <item>Mark good loot for teammates</item>
+    </string-array>
+    <string-array name="tips_squad_list">
+        <item>Communicate enemy positions clearly</item>
+        <item>Revive teammates when safe</item>
+        <item>Share resources with the team</item>
+        <item>Coordinate pushes and retreats</item>
+    </string-array>
+    <string-array name="tips_survival_list">
+        <item>Stay in the safe zone, plan your rotations early</item>
+        <item>Always carry healing items</item>
+        <item>Use vehicles wisely - they attract attention</item>
+        <item>Listen for footsteps and gunshots</item>
+    </string-array>
     <string name="ability_description">Ability Description</string>
+    <string name="about">About</string>
     <string name="advertisement">Advertisement</string>
-    <string name="app_name">FF Guide</string>
+    <string name="app_name">Premios FF</string>
     <string name="assault_rifles">Assault Rifles</string>
     <string name="assault_rifles_desc">Versatile weapons for mid-range combat</string>
     <string name="back">Back</string>
     <string name="back_to_characters">Back to Characters</string>
+    <string name="back_to_chars">Back to Characters</string>
     <string name="back_to_home">Back to Home</string>
     <string name="back_to_maps">Back to Maps</string>
+    <string name="back_to_menu">Back to Menu</string>
     <string name="back_to_weapons">Back to Weapons</string>
     <string name="best_attachments">Best Attachments</string>
     <string name="best_landing_spots">Best Landing Spots</string>
+    <string name="btn_buy">Buy</string>
+    <string name="btn_claim_reward">Claim Reward</string>
+    <string name="btn_equip">EQUIP</string>
+    <string name="btn_hot_drops">Hot Drop Zones</string>
+    <string name="btn_loot_locations">Loot Locations</string>
+    <string name="btn_ok">OK</string>
+    <string name="btn_open_points">Open (100 Pts)</string>
+    <string name="btn_rotations">Rotation Strategies</string>
+    <string name="btn_unlock_plus">UNLOCK (+1)</string>
+    <string name="btn_watch_ad">Watch Ad (Free)</string>
+    <string name="bundle_crimson_desc">Top Criminal Bundle</string>
+    <string name="bundle_crimson_name">Crimson Criminal</string>
+    <string name="bundle_sakura_desc">Elite Pass Season 1</string>
+    <string name="bundle_sakura_name">Sakura Blossom</string>
+    <string name="char_ability_desc_title">Ability Description</string>
+    <string name="char_alok_ability">Drop the Beat</string>
+    <string name="char_alok_desc">Creates a 5m aura that increases ally movement speed by 10% and restores 5 HP/s for 5 seconds.</string>
+    <string name="char_alok_name">DJ Alok</string>
+    <string name="char_chrono_ability">Time Turner</string>
+    <string name="char_chrono_desc">Creates a force field that blocks 600 damage from enemies. Shooting from inside is possible. Allies\' movement speed increases by 15%.</string>
+    <string name="char_chrono_name">Chrono</string>
+    <string name="char_generic_tips">• Best used in squad mode for maximum team support\n• Combine with healing items for extended survival\n• Activate ability before engaging in fights\n• Works well with aggressive playstyle</string>
+    <string name="char_hayato_ability">Bushido</string>
+    <string name="char_hayato_desc">Armor penetration increases by 7.5% with every 10% decrease in maximum HP.</string>
+    <string name="char_hayato_name">Hayato</string>
+    <string name="char_k_ability">Master of All</string>
+    <string name="char_k_desc">In Jiu-jitsu mode, allies within 6m get a 500% increase in EP conversion rate. In Psychology mode, recover 2 EP every 2 seconds up to 100 EP.</string>
+    <string name="char_k_name">Captain Booyah (K)</string>
+    <string name="char_kelly_ability">Dash</string>
+    <string name="char_kelly_desc">Sprinting speed increased by 1%. Increases by 1% per level.</string>
+    <string name="char_kelly_name">Kelly</string>
+    <string name="char_moco_ability">Hacker\'s Eye</string>
+    <string name="char_moco_desc">Tags enemies hit for 2 seconds. Tagged location visible to teammates.</string>
+    <string name="char_moco_name">Moco</string>
+    <string name="char_pro_tips_title">Pro Tips</string>
+    <string name="char_skyler_ability">Riptide Rhythm</string>
+    <string name="char_skyler_desc">Unleashes a sonic wave that damages 5 gloo walls within 50m. Each gloo wall deployed will result in HP recovery.</string>
+    <string name="char_skyler_name">Skyler</string>
+    <string name="char_wukong_ability">Camouflage</string>
+    <string name="char_wukong_desc">Transform into a bush for 10 seconds. Cooldown resets with each kill.</string>
+    <string name="char_wukong_name">Wukong</string>
     <string name="characters">Characters</string>
     <string name="characters_subtitle">Abilities</string>
     <string name="claim_reward">Claim Reward</string>
+    <string name="collect">Collect</string>
+    <string name="content_hot_drops">• Clock Tower - High loot, high risk\n• Mill - Balanced loot and safety\n• Observatory - Good for snipers\n• Factory - Close combat zone\n• Shipyard - Vehicle access</string>
+    <string name="content_loot">• Military Base - Best weapons\n• Bunkers - Rare items\n• Airdrop zones - Legendary loot\n• Supply crates - Random high-tier</string>
+    <string name="content_rotations">• Always rotate early to avoid zone damage\n• Use vehicles for long rotations\n• Stay near cover during rotations\n• Watch for third-party attacks\n• Plan multiple rotation routes</string>
     <string name="continue_label">Continue</string>
+    <string name="daily_claimed_msg">You earned %d points!</string>
+    <string name="daily_claimed_title">Reward Claimed!</string>
+    <string name="daily_come_back">Come back tomorrow!</string>
+    <string name="daily_day_format">Day %d</string>
+    <string name="daily_points_format">%d Points</string>
     <string name="daily_rewards">Daily Rewards</string>
     <string name="daily_rewards_subtitle">Claim Now!</string>
+    <string name="daily_rewards_title">Daily Rewards</string>
+    <string name="daily_schedule">Reward Schedule</string>
+    <string name="daily_streak">Current Streak: %d days</string>
+    <string name="daily_today_reward">Today\'s Reward</string>
     <string name="damage">Damage</string>
     <string name="earn_points">Earn Points</string>
+    <string name="emote_cobra_desc">Special dance move</string>
+    <string name="emote_cobra_name">Cobra Dance</string>
+    <string name="emote_lol_desc">Laugh at your enemies</string>
+    <string name="emote_lol_name">LOL Emote</string>
+    <string name="exit">Exit</string>
+    <string name="final_score_format">Final Score: %d</string>
     <string name="fire_rate">Fire Rate</string>
+    <string name="game_loot">Loot Crate</string>
+    <string name="game_loot_desc">Open &amp; Collect</string>
+    <string name="game_memory">Memory Match</string>
+    <string name="game_memory_desc">Test Your Memory</string>
+    <string name="game_over">Game Over</string>
+    <string name="game_over_excl">Game Over!</string>
+    <string name="game_reflex">Reflex Test</string>
+    <string name="game_reflex_desc">Speed Challenge</string>
+    <string name="game_squad">Squad Evolution</string>
+    <string name="game_squad_desc">Grow &amp; Survive</string>
+    <string name="game_target">Target Shooter</string>
+    <string name="game_target_desc">Aim &amp; Shoot</string>
+    <string name="game_won_msg">Game Won! +100 Points</string>
+    <string name="games_subtitle">Play, Earn Points &amp; Have Fun!</string>
+    <string name="games_title">Mini Games</string>
+    <string name="get_ready">Get Ready...</string>
     <string name="high_tier_loot">High-Tier Loot Zones</string>
     <string name="home_title">FF Guide</string>
     <string name="hot_drop_zones">Hot Drop Zones</string>
+    <string name="instruction_title">How to Play</string>
+    <string name="inventory_label">Inventory (%d)</string>
+    <string name="label_locked">Locked</string>
+    <string name="label_seats">Seats:</string>
+    <string name="label_speed">Speed:</string>
+    <string name="label_terrain">Terrain:</string>
+    <string name="label_value">Value:</string>
+    <string name="label_vault">VAULT</string>
     <string name="language_english">English</string>
     <string name="language_hindi">हिन्दी</string>
     <string name="language_portuguese">Português</string>
     <string name="language_spanish">Español</string>
+    <string name="loot_instruction">Tap \'Open\' to reveal your reward. Collect items for your inventory!</string>
     <string name="loot_locations">Loot Locations</string>
+    <string name="loot_title">Loot Crates</string>
     <string name="magazine">Magazine</string>
     <string name="map_about">About</string>
+    <string name="map_alpine_desc">Snowy mountain terrain perfect for close-quarter combat.</string>
+    <string name="map_alpine_name">Alpine</string>
+    <string name="map_bermuda_desc">The classic Free Fire map with diverse terrain including cities, beaches, and mountains.</string>
+    <string name="map_bermuda_name">Bermuda</string>
+    <string name="map_kalahari_desc">African savanna with unique wildlife and scattered settlements.</string>
+    <string name="map_kalahari_name">Kalahari</string>
+    <string name="map_nexterra_desc">Futuristic map with advanced technology and unique structures.</string>
+    <string name="map_nexterra_name">Nexterra</string>
+    <string name="map_purgatory_desc">Desert-themed map with wide open spaces and industrial areas.</string>
+    <string name="map_purgatory_name">Purgatory</string>
+    <string name="map_size_format">Size: %s</string>
     <string name="maps">Maps</string>
     <string name="maps_subtitle">Strategies</string>
+    <string name="memory_instruction">Find all matching pairs of cards to win points!</string>
     <string name="mini_games">Mini Games</string>
     <string name="mini_games_subtitle">Play &amp; Earn</string>
+    <string name="msg_earned_points">Earned 100 Points!</string>
+    <string name="msg_low_points">Not enough points! Watch ads to earn more.</string>
+    <string name="msg_unlocked">Unlocked!</string>
+    <string name="no_plays">No plays remaining today!</string>
+    <string name="pet_falco_desc">Increases gliding speed and diving speed</string>
+    <string name="pet_falco_name">Falco</string>
+    <string name="pet_falco_skill">Skyline Spree</string>
+    <string name="pet_hop_desc">Increases EP conversion rate</string>
+    <string name="pet_hop_name">Agent Hop</string>
+    <string name="pet_hop_skill">Bouncing Bonus</string>
+    <string name="pet_ottero_desc">Reduces damage taken while using medkits and treatment guns</string>
+    <string name="pet_ottero_name">Ottero</string>
+    <string name="pet_ottero_skill">Double Blubber</string>
+    <string name="pet_poring_desc">Restores armor durability after using medkits</string>
+    <string name="pet_poring_name">Poring</string>
+    <string name="pet_poring_skill">Stitch and Patch</string>
+    <string name="pet_rockie_desc">Reduces cooldown time of active skills</string>
+    <string name="pet_rockie_name">Rockie</string>
+    <string name="pet_rockie_skill">Stay Chill</string>
+    <string name="pet_sensei_desc">Reduces damage taken from falls</string>
+    <string name="pet_sensei_name">Sensei Tig</string>
+    <string name="pet_sensei_skill">Nimble Ninja</string>
     <string name="pet_skills">Pet Skills</string>
     <string name="pet_skills_subtitle">Abilities</string>
+    <string name="play_again">Play Again</string>
+    <string name="plays_remaining">Plays remaining: %d</string>
     <string name="points">Points: %d</string>
+    <string name="points_earned">Points Earned: %d</string>
     <string name="privacy_policy">Privacy Policy</string>
+    <string name="privacy_policy_content">Last updated: November 23, 2025\n\nThis Privacy Policy describes Our policies and procedures on the collection, use and disclosure of Your information when You use the Service and tells You about Your privacy rights and how the law protects You.\n\nWe use Your Personal data to provide and improve the Service. By using the Service, You agree to the collection and use of information in accordance with this Privacy Policy.\n\nInterpretation and Definitions\n------------------------------\n\nInterpretation\n~~~~~~~~~~~~~~\n\nThe words of which the initial letter is capitalized have meanings defined under the following conditions. The following definitions shall have the same meaning regardless of whether they appear in singular or in plural.\n\nDefinitions\n~~~~~~~~~~~\n\nFor the purposes of this Privacy Policy:\n\n* Account means a unique account created for You to access our Service or parts of our Service.\n* Affiliate means an entity that controls, is controlled by or is under common control with a party, where \"control\" means ownership of 50% or more of the shares, equity interest or other securities entitled to vote for election of directors or other managing authority.\n* Application means the software program provided by the Company downloaded by You on any electronic device, named FF Guide App\n* Company (referred to as either \"the Company\", \"We\", \"Us\" or \"Our\" in this Agreement) refers to FF Guide App.\n* Country refers to: California, United States\n* Device means any device that can access the Service such as a computer, a cellphone or a digital tablet.\n* Personal Data is any information that relates to an identified or identifiable individual.\n* Service refers to the Application.\n* Service Provider means any natural or legal person who processes the data on behalf of the Company. It refers to third-party companies or individuals employed by the Company to facilitate the Service, to provide the Service on behalf of the Company, to perform services related to the Service or to assist the Company in analyzing how the Service is used.\n* Usage Data refers to data collected automatically, either generated by the use of the Service or from the Service infrastructure itself (for example, the duration of a page visit).\n* You means the individual accessing or using the Service, or the company, or other legal entity on behalf of which such individual is accessing or using the Service, as applicable.\n\nCollecting and Using Your Personal Data\n---------------------------------------\n\nTypes of Data Collected\n~~~~~~~~~~~~~~~~~~~~~~~\n\nPersonal Data\n*************\n\nWhile using Our Service, We may ask You to provide Us with certain personally identifiable information that can be used to contact or identify You. Personally identifiable information may include, but is not limited to:\n\n* Usage Data\n\nUsage Data\n**********\n\nUsage Data is collected automatically when using the Service.\n\nUsage Data may include information such as Your Device\'s Internet Protocol address (e.g. IP address), browser type, browser version, the pages of our Service that You visit, the time and date of Your visit, the time spent on those pages, unique device identifiers and other diagnostic data.\n\nWhen You access the Service by or through a mobile device, We may collect certain information automatically, including, but not limited to, the type of mobile device You use, Your mobile device unique ID, the IP address of Your mobile device, Your mobile operating system, the type of mobile Internet browser You use, unique device identifiers and other diagnostic data.\n\nWe may also collect information that Your browser sends whenever You visit our Service or when You access the Service by or through a mobile device.</string>
     <string name="privacy_policy_subtitle">Terms &amp; Info</string>
+    <string name="privacy_title">Privacy Policy</string>
     <string name="pro_tips">Pro Tips</string>
     <string name="range">Range</string>
+    <string name="rarity_common">Common</string>
+    <string name="rarity_epic">Epic</string>
+    <string name="rarity_legendary">Legendary</string>
+    <string name="rarity_mythic">Mythic</string>
+    <string name="rarity_rare">Rare</string>
+    <string name="rate_button">RATE</string>
+    <string name="rate_us_subtitle">Get 3 AD SKIPS instantly!</string>
+    <string name="rate_us_title">RATE US 5 STARS</string>
+    <string name="reaction_time">Reaction Time</string>
+    <string name="reflex_instruction">Tap the screen as fast as possible when it turns GREEN!</string>
     <string name="rotation_strategies">Rotation Strategies</string>
     <string name="safe_zone_strategies">Safe Zone Strategies</string>
+    <string name="score_format">Score: %d</string>
     <string name="select_language">Select Language</string>
+    <string name="sens_2x">2x Scope</string>
+    <string name="sens_4x">4x Scope</string>
+    <string name="sens_general">General</string>
+    <string name="sens_pro">Pro Sensitivity (Headshot)</string>
+    <string name="sens_red_dot">Red Dot</string>
     <string name="sensitivity">Sensitivity</string>
     <string name="sensitivity_subtitle">Pro Settings</string>
+    <string name="sensitivity_title">Sensitivity Settings</string>
     <string name="shotguns">Shotguns</string>
     <string name="shotguns_desc">Devastating close-range power</string>
+    <string name="size_large">Large</string>
+    <string name="size_medium">Medium</string>
+    <string name="size_small">Small</string>
+    <string name="skin_cobra_desc">Legendary SMG Skin</string>
+    <string name="skin_cobra_name">Cobra MP40</string>
+    <string name="skin_draco_desc">Evolves with kills</string>
+    <string name="skin_draco_name">Blue Draco AK</string>
     <string name="skins">Skins</string>
     <string name="skins_subtitle">Gallery</string>
+    <string name="skips_balance">You have %d skips</string>
     <string name="smgs">SMGs</string>
     <string name="smgs_desc">High fire rate close-range weapons</string>
     <string name="sniper_rifles">Sniper Rifles</string>
     <string name="sniper_rifles_desc">Long-range precision weapons</string>
+    <string name="speed_fast">Fast</string>
+    <string name="speed_med">Medium</string>
+    <string name="speed_vfast">Very Fast</string>
+    <string name="squad_instruction">Swipe to move. Pass through green gates to grow your squad. Avoid red gates and obstacles!</string>
+    <string name="start">Start</string>
+    <string name="start_game">Start Game</string>
+    <string name="tap">TAP!</string>
+    <string name="target_instructions">Tap the targets before they disappear!</string>
+    <string name="target_rules">30 seconds • 10 points per target</string>
+    <string name="targets_hit">Targets Hit: %d</string>
+    <string name="terr_all">All-terrain</string>
+    <string name="terr_land_water">Land &amp; Water</string>
+    <string name="terr_road">Road</string>
+    <string name="terr_snow">Snow</string>
+    <string name="time_format">Time: %ds</string>
+    <string name="tips_combat_title">Combat</string>
+    <string name="tips_looting_title">Looting</string>
+    <string name="tips_squad_title">Squad Play</string>
+    <string name="tips_survival_title">Survival</string>
     <string name="tips_tricks">Tips &amp; Tricks</string>
     <string name="tips_tricks_subtitle">Pro Guide</string>
+    <string name="title_best_landing">Best Landing Spots</string>
+    <string name="title_high_tier_loot">High-Tier Loot Zones</string>
+    <string name="title_hot_drops">%s - Hot Drop Zones</string>
+    <string name="title_loot_locations">%s - Loot Locations</string>
+    <string name="title_rotations">%s - Rotation Strategies</string>
+    <string name="title_safe_zone_strategies">Safe Zone Strategies</string>
+    <string name="type_backpacks">Backpacks</string>
+    <string name="type_bundles">Bundles</string>
+    <string name="type_emotes">Emotes</string>
+    <string name="type_gun_skins">Gun Skins</string>
+    <string name="veh_amph">Amphibious</string>
+    <string name="veh_monster">Monster Truck</string>
+    <string name="veh_moto">Motorcycle</string>
+    <string name="veh_snow">Snowboard</string>
+    <string name="veh_sports">Sports Car</string>
+    <string name="veh_tuk">Tuk Tuk</string>
     <string name="vehicles">Vehicles</string>
     <string name="vehicles_subtitle">Stats</string>
+    <string name="vehicles_title">Vehicles</string>
+    <string name="watch_ad_extra">Watch Ad for Extra Play</string>
+    <string name="weapon_ak47">AK47</string>
+    <string name="weapon_an94">AN94</string>
+    <string name="weapon_awm">AWM</string>
+    <string name="weapon_generic_attachments">• Muzzle: Suppressor\n• Foregrip: Vertical Grip\n• Magazine: Extended Mag\n• Scope: 2x/4x Scope</string>
+    <string name="weapon_generic_tips">• Best for mid-range engagements\n• Control recoil with burst fire\n• Pair with SMG for close combat\n• Use cover while reloading</string>
+    <string name="weapon_groza">GROZA</string>
+    <string name="weapon_kar98k">Kar98k</string>
+    <string name="weapon_m1014">M1014</string>
+    <string name="weapon_m14">M14</string>
+    <string name="weapon_m1887">M1887</string>
+    <string name="weapon_m4a1">M4A1</string>
+    <string name="weapon_m82b">M82B</string>
+    <string name="weapon_mp40">MP40</string>
+    <string name="weapon_mp5">MP5</string>
+    <string name="weapon_scar">SCAR</string>
+    <string name="weapon_spas12">SPAS12</string>
     <string name="weapon_stats">Weapon Stats</string>
+    <string name="weapon_svd">SVD</string>
+    <string name="weapon_thompson">Thompson</string>
+    <string name="weapon_vector">Vector</string>
     <string name="weapons">Weapons</string>
     <string name="weapons_subtitle">Stats &amp; Guide</string>
+    <string name="you_got">You got:</string>
     <style name="Theme.FFGuideApp" parent="Theme.AppCompat.Light.NoActionBar"/>
 </resources>

@@ -50,6 +50,7 @@ import com.example.ffguide.data.Obstacle
 import com.example.ffguide.data.SquadMember
 import com.example.ffguide.data.Point3D
 import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.graphics.drawscope.withTransform
 import androidx.compose.ui.graphics.ImageBitmap
 import androidx.compose.ui.res.imageResource
@@ -326,7 +327,7 @@ fun SquadEvolutionGameScreen(
             
             // Score Display
             Text(
-                text = "Score: ${gameState.score}",
+                text = stringResource(com.example.ffguide.R.string.score_format, gameState.score),
                 style = MaterialTheme.typography.headlineMedium,
                 color = Color.White,
                 modifier = Modifier
@@ -346,15 +347,26 @@ fun SquadEvolutionGameScreen(
                     verticalArrangement = Arrangement.spacedBy(16.dp)
                 ) {
                     Text(
-                        text = if (gameState.isGameOver) "GAME OVER" else "SQUAD EVOLUTION",
+                        text = if (gameState.isGameOver) stringResource(com.example.ffguide.R.string.game_over) else stringResource(com.example.ffguide.R.string.game_squad),
                         style = MaterialTheme.typography.displayMedium,
                         color = Color.White,
                         fontWeight = FontWeight.Bold
                     )
                     
+                    // Instructions
+                    if (!gameState.isGameOver) {
+                        Text(
+                            text = stringResource(com.example.ffguide.R.string.squad_instruction),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = Color.White.copy(alpha = 0.8f),
+                            modifier = Modifier.padding(horizontal = 32.dp),
+                            textAlign = androidx.compose.ui.text.style.TextAlign.Center
+                        )
+                    }
+                    
                     if (gameState.isGameOver) {
                         Text(
-                            text = "Final Score: ${gameState.score}",
+                            text = stringResource(com.example.ffguide.R.string.final_score_format, gameState.score),
                             style = MaterialTheme.typography.headlineSmall,
                             color = Color.Yellow
                         )
@@ -365,15 +377,15 @@ fun SquadEvolutionGameScreen(
                             onClick = { viewModel.startGame() },
                             modifier = Modifier.width(200.dp)
                         ) {
-                            Text(if (gameState.isGameOver) "Play Again" else "Start Game")
+                            Text(if (gameState.isGameOver) stringResource(com.example.ffguide.R.string.play_again) else stringResource(com.example.ffguide.R.string.start_game))
                         }
                         Text(
-                            text = "Plays remaining: ${dailyLimitState.remainingPlays}",
+                            text = stringResource(com.example.ffguide.R.string.plays_remaining, dailyLimitState.remainingPlays),
                             color = Color.Gray
                         )
                     } else {
                         Text(
-                            text = "No plays remaining today!",
+                            text = stringResource(com.example.ffguide.R.string.no_plays),
                             color = Color.Red
                         )
                         Button(
@@ -384,7 +396,7 @@ fun SquadEvolutionGameScreen(
                             },
                             colors = ButtonDefaults.buttonColors(containerColor = Color(0xFF4CAF50))
                         ) {
-                            Text("Watch Ad for Extra Play")
+                            Text(stringResource(com.example.ffguide.R.string.watch_ad_extra))
                         }
                     }
                     
@@ -392,7 +404,7 @@ fun SquadEvolutionGameScreen(
                         onClick = onNavigateBack,
                         colors = ButtonDefaults.buttonColors(containerColor = Color.Gray)
                     ) {
-                        Text("Exit")
+                        Text(stringResource(com.example.ffguide.R.string.exit))
                     }
                 }
             }

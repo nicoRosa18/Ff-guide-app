@@ -4,6 +4,8 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -14,10 +16,12 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
 import com.example.ffguide.R
 import com.example.ffguide.data.LanguageManager
+import com.example.ffguide.ui.theme.FFGold
+import com.example.ffguide.ui.theme.FFSilver
+import androidx.compose.ui.platform.LocalContext
+import com.example.ffguide.ui.components.BackgroundBox
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
-import androidx.compose.runtime.*
-import androidx.compose.ui.platform.LocalContext
 
 @HiltViewModel
 class LanguageSelectionViewModel @Inject constructor(
@@ -37,18 +41,21 @@ fun LanguageSelectionScreen(
     onLanguageSelected: () -> Unit,
     viewModel: LanguageSelectionViewModel = hiltViewModel()
 ) {
-    // State to hold selected language code
-    val selectedLanguage = remember { mutableStateOf<String?>(null) }
     val context = LocalContext.current
     val activity = context as? android.app.Activity
 
-    Column(
-        modifier = Modifier
-            .fillMaxSize()
-            .padding(24.dp),
-        horizontalAlignment = Alignment.CenterHorizontally,
-        verticalArrangement = Arrangement.Center
-    ) {
+
+
+    BackgroundBox {
+        // Background Image managed by component
+
+        Column(
+            modifier = Modifier
+                .fillMaxSize()
+                .padding(24.dp),
+            horizontalAlignment = Alignment.CenterHorizontally,
+            verticalArrangement = Arrangement.Center
+        ) {
         Text(
             text = stringResource(R.string.select_language),
             style = MaterialTheme.typography.headlineMedium,
@@ -56,88 +63,92 @@ fun LanguageSelectionScreen(
         )
         Spacer(modifier = Modifier.height(48.dp))
 
-        // Language options – set selectedLanguage state
+        // Language options - 2 Yellow, 2 Gray
+        
+        // English - Yellow
         LanguageButton(
             text = "🇺🇸 " + stringResource(R.string.language_english),
-            languageCode = LanguageManager.LANG_ENGLISH,
-            viewModel = viewModel,
-            onLanguageSelected = { viewModel.setLanguage(LanguageManager.LANG_ENGLISH, activity!!) }
+            backgroundColor = FFGold,
+            textColor = Color.Black,
+            onClick = {
+                activity?.let {
+                    viewModel.setLanguage(LanguageManager.LANG_ENGLISH, it)
+                    viewModel.confirmSelection()
+                    onLanguageSelected()
+                }
+            }
         )
         Spacer(modifier = Modifier.height(16.dp))
+
+        // Spanish - Yellow
         LanguageButton(
             text = "🇪🇸 " + stringResource(R.string.language_spanish),
-            languageCode = LanguageManager.LANG_SPANISH,
-            viewModel = viewModel,
-            onLanguageSelected = { viewModel.setLanguage(LanguageManager.LANG_SPANISH, activity!!) }
+            backgroundColor = FFSilver,
+            textColor = Color.Black,
+            onClick = {
+                activity?.let {
+                    viewModel.setLanguage(LanguageManager.LANG_SPANISH, it)
+                    viewModel.confirmSelection()
+                    onLanguageSelected()
+                }
+            }
         )
         Spacer(modifier = Modifier.height(16.dp))
+
+        // Portuguese - Gray
         LanguageButton(
             text = "🇧🇷 " + stringResource(R.string.language_portuguese),
-            languageCode = LanguageManager.LANG_PORTUGUESE,
-            viewModel = viewModel,
-            onLanguageSelected = { viewModel.setLanguage(LanguageManager.LANG_PORTUGUESE, activity!!) }
+            backgroundColor = FFGold,
+            textColor = Color.Black,
+            onClick = {
+                activity?.let {
+                    viewModel.setLanguage(LanguageManager.LANG_PORTUGUESE, it)
+                    viewModel.confirmSelection()
+                    onLanguageSelected()
+                }
+            }
         )
         Spacer(modifier = Modifier.height(16.dp))
+
+        // Hindi - Gray
         LanguageButton(
             text = "🇮🇳 " + stringResource(R.string.language_hindi),
-            languageCode = LanguageManager.LANG_HINDI,
-            viewModel = viewModel,
-            onLanguageSelected = { viewModel.setLanguage(LanguageManager.LANG_HINDI, activity!!) }
-        )
-        Spacer(modifier = Modifier.height(24.dp))
-        // Continue button – apply language and navigate home
-        Button(
+            backgroundColor = FFSilver,
+            textColor = Color.Black,
             onClick = {
-                viewModel.confirmSelection()
-                onLanguageSelected()
-            },
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(60.dp),
-            shape = RoundedCornerShape(12.dp),
-            colors = ButtonDefaults.buttonColors(
-                containerColor = Color(0xFF4CAF50) // green
-            )
-        ) {
-            Text(
-                text = stringResource(R.string.continue_label),
-                style = MaterialTheme.typography.titleMedium,
-                fontWeight = FontWeight.Bold,
-                color = Color.White
-            )
-        }
+                activity?.let {
+                    viewModel.setLanguage(LanguageManager.LANG_HINDI, it)
+                    viewModel.confirmSelection()
+                    onLanguageSelected()
+                }
+            }
+        )
+    }
     }
 }
 
 @Composable
 fun LanguageButton(
     text: String,
-    languageCode: String,
-    viewModel: LanguageSelectionViewModel,
-    onLanguageSelected: () -> Unit
+    backgroundColor: Color,
+    textColor: Color,
+    onClick: () -> Unit
 ) {
-    val context = androidx.compose.ui.platform.LocalContext.current
-    
     Button(
-        onClick = {
-            val activity = context as? android.app.Activity
-            if (activity != null) {
-                // Trigger the provided lambda to handle language selection
-                onLanguageSelected()
-            }
-        },
+        onClick = onClick,
         modifier = Modifier
             .fillMaxWidth()
             .height(60.dp),
-        shape = RoundedCornerShape(12.dp),
+        shape = RoundedCornerShape(2.dp), // Sharp corners as requested
         colors = ButtonDefaults.buttonColors(
-            containerColor = Color(0xFF1A1A2E)
+            containerColor = backgroundColor
         )
     ) {
         Text(
             text = text,
             style = MaterialTheme.typography.titleMedium,
-            fontWeight = FontWeight.Bold
+            fontWeight = FontWeight.Bold,
+            color = textColor
         )
     }
 }

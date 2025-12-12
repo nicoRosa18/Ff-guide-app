@@ -11,7 +11,7 @@ import javax.inject.Inject
 import javax.inject.Singleton
 import kotlin.random.Random
 
-enum class Rarity(val label: String, val color: Long, val weight: Int) {
+enum class LootRarity(val label: String, val color: Long, val weight: Int) {
     COMMON("Common", 0xFFB0B0B0, 60),
     RARE("Rare", 0xFF00D9FF, 30),
     EPIC("Epic", 0xFFBF40BF, 9),
@@ -21,7 +21,7 @@ enum class Rarity(val label: String, val color: Long, val weight: Int) {
 data class LootItem(
     val id: String,
     val name: String,
-    val rarity: Rarity,
+    val rarity: LootRarity,
     val imageRes: Int = 0 // Placeholder for now
 )
 
@@ -38,23 +38,23 @@ class LootCrateManager @Inject constructor(
 
     private val possibleItems = listOf(
         // Common
-        LootItem("c1", "Basic Shirt", Rarity.COMMON),
-        LootItem("c2", "Combat Pants", Rarity.COMMON),
-        LootItem("c3", "Standard Boots", Rarity.COMMON),
-        LootItem("c4", "Cap", Rarity.COMMON),
+        LootItem("c1", "Basic Shirt", LootRarity.COMMON),
+        LootItem("c2", "Combat Pants", LootRarity.COMMON),
+        LootItem("c3", "Standard Boots", LootRarity.COMMON),
+        LootItem("c4", "Cap", LootRarity.COMMON),
         
         // Rare
-        LootItem("r1", "Camo Jacket", Rarity.RARE),
-        LootItem("r2", "Tactical Mask", Rarity.RARE),
-        LootItem("r3", "Golden Eagle", Rarity.RARE),
+        LootItem("r1", "Camo Jacket", LootRarity.RARE),
+        LootItem("r2", "Tactical Mask", LootRarity.RARE),
+        LootItem("r3", "Golden Eagle", LootRarity.RARE),
         
         // Epic
-        LootItem("e1", "Neon Samurai", Rarity.EPIC),
-        LootItem("e2", "Cyber Punk Set", Rarity.EPIC),
+        LootItem("e1", "Neon Samurai", LootRarity.EPIC),
+        LootItem("e2", "Cyber Punk Set", LootRarity.EPIC),
         
         // Legendary
-        LootItem("l1", "Dragon Master", Rarity.LEGENDARY),
-        LootItem("l2", "Phoenix Wings", Rarity.LEGENDARY)
+        LootItem("l1", "Dragon Master", LootRarity.LEGENDARY),
+        LootItem("l2", "Phoenix Wings", LootRarity.LEGENDARY)
     )
 
     fun openCrate(cost: Int = 0): LootItem? {
@@ -70,11 +70,11 @@ class LootCrateManager @Inject constructor(
     }
 
     private fun generateRandomItem(): LootItem {
-        val totalWeight = Rarity.values().sumOf { it.weight }
+        val totalWeight = LootRarity.values().sumOf { it.weight }
         var randomValue = Random.nextInt(totalWeight)
         
-        var selectedRarity = Rarity.COMMON
-        for (rarity in Rarity.values()) {
+        var selectedRarity = LootRarity.COMMON
+        for (rarity in LootRarity.values()) {
             randomValue -= rarity.weight
             if (randomValue < 0) {
                 selectedRarity = rarity

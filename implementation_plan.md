@@ -52,12 +52,35 @@ We will create the standard Android project structure.
 3.  **Rewarded Ads**: Required to unlock "Pro Sensitivity" or "Secret Tricks".
 4.  **Mini-games**: Simple reflex or memory games. Winning unlocks content (alternative to watching ads, or combined).
 
+### [NEW] Interactive Unlock System (Free Fire Theme)
+**Objective**: Create an engaging "Unlock" mechanic where users watch ads to unlock specific Free Fire items (Skins, Bundles, Emotes).
+**Aesthetics**: 
+- **Theme**: Dark, battle-royale inspired. Colors: Black, Gold, Neon Yellow.
+- **Fonts**: Bold, aggressive typography.
+
+#### Components
+1.  **Sections**: Split content into "Bundles", "Gun Skins", "Emotes".
+2.  **Item State**:
+    -   `LOCKED`: Initial state.
+    -   `UNLOCKING`: Progress bar (e.g., "15/20 Ads Watched").
+    -   `UNLOCKED`: Item fully visible/usable.
+3.  **Persistence**: Save progress in `DataStore`.
+
+#### [MODIFY] app/src/main/java/com/example/ffguide/ui/theme/Theme.kt
+- Updates colors to match Free Fire style (Dark background, Gold accents).
+
+#### [MODIFY] app/src/main/java/com/example/ffguide/ui/screens/SkinsScreen.kt
+-   Reimplement as `UnlockableContentScreen`.
+-   Add Tabs/Sections.
+-   Add logic for "Watch Ad" -> Decrement counter.
+
+#### [NEW] app/src/main/java/com/example/ffguide/data/UnlockRepository.kt
+-   Manage the state of unlockable items.
+
 ## Verification Plan
 ### Automated Tests
-- Unit tests for ViewModels (especially the unlocking logic).
-- UI Tests for navigation.
+- Test that unlocking progress persists.
 
 ### Manual Verification
-- Build the project in Android Studio.
-- Verify AdMob test ads are showing.
-- Verify "Unlock" logic persists across app restarts.
+- Verify the "Watch Ad" button decrements the counter.
+- Verify items show "Unlocked" when counter reaches 0.

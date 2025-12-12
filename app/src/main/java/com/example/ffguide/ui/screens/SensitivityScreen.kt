@@ -40,6 +40,7 @@ import com.google.android.gms.ads.AdView
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.StateFlow
 import javax.inject.Inject
+import androidx.compose.ui.res.stringResource
 import com.example.ffguide.ui.components.BannerAdView
 
 data class SensitivitySetting(val id: String, val name: String, val value: Int, val isPremium: Boolean = false, val cost: Int = 0)
@@ -61,16 +62,16 @@ class SensitivityViewModel @Inject constructor(
     fun buyItem(context: Context, itemId: String, cost: Int) {
         if (pointsManager.spendPoints(cost)) {
             unlockManager.unlockItem(itemId)
-            Toast.makeText(context, "Unlocked!", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, context.getString(com.example.ffguide.R.string.msg_unlocked), Toast.LENGTH_SHORT).show()
         } else {
-            Toast.makeText(context, "Not enough points! Watch ads to earn more.", Toast.LENGTH_SHORT).show()
+            Toast.makeText(context, context.getString(com.example.ffguide.R.string.msg_low_points), Toast.LENGTH_SHORT).show()
         }
     }
 
     fun watchAdToEarnPoints(activity: Activity) {
         adMobManager.showRewardedAd(activity) {
             pointsManager.earnPoints(100) // Earn 100 points per ad
-            Toast.makeText(activity, "Earned 100 Points!", Toast.LENGTH_SHORT).show()
+            Toast.makeText(activity, activity.getString(com.example.ffguide.R.string.msg_earned_points), Toast.LENGTH_SHORT).show()
         }
     }
 }
@@ -84,11 +85,11 @@ fun SensitivityScreen(
     val points by viewModel.points.collectAsState()
 
     val settings = listOf(
-        SensitivitySetting("gen", "General", 100),
-        SensitivitySetting("red", "Red Dot", 95),
-        SensitivitySetting("2x", "2x Scope", 90),
-        SensitivitySetting("4x", "4x Scope", 85),
-        SensitivitySetting("pro_sens", "Pro Sensitivity (Headshot)", 100, isPremium = true, cost = 500)
+        SensitivitySetting("gen", stringResource(com.example.ffguide.R.string.sens_general), 100),
+        SensitivitySetting("red", stringResource(com.example.ffguide.R.string.sens_red_dot), 95),
+        SensitivitySetting("2x", stringResource(com.example.ffguide.R.string.sens_2x), 90),
+        SensitivitySetting("4x", stringResource(com.example.ffguide.R.string.sens_4x), 85),
+        SensitivitySetting("pro_sens", stringResource(com.example.ffguide.R.string.sens_pro), 100, isPremium = true, cost = 500)
     )
 
     Column(modifier = Modifier.fillMaxSize()) {
@@ -101,17 +102,17 @@ fun SensitivityScreen(
             horizontalArrangement = Arrangement.SpaceBetween
         ) {
             Text(
-                text = "Sensitivity Settings",
+                text = stringResource(com.example.ffguide.R.string.sensitivity_title),
                 style = MaterialTheme.typography.headlineMedium
             )
             Column(horizontalAlignment = Alignment.End) {
-                Text(text = "Points: $points", style = MaterialTheme.typography.titleMedium)
+                Text(text = stringResource(com.example.ffguide.R.string.points, points), style = MaterialTheme.typography.titleMedium)
                 Button(onClick = {
                     if (context is Activity) {
                         viewModel.watchAdToEarnPoints(context)
                     }
                 }) {
-                    Text("Earn Points")
+                    Text(stringResource(com.example.ffguide.R.string.earn_points))
                 }
             }
         }
@@ -158,9 +159,9 @@ fun SensitivityItem(
             Column(modifier = Modifier.weight(1f)) {
                 Text(text = setting.name, style = MaterialTheme.typography.titleMedium)
                 if (!isLocked) {
-                    Text(text = "Value: ${setting.value}", style = MaterialTheme.typography.bodyMedium)
+                    Text(text = "${stringResource(com.example.ffguide.R.string.label_value)} ${setting.value}", style = MaterialTheme.typography.bodyMedium)
                 } else {
-                    Text(text = "Locked (${setting.cost} pts)", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error)
+                    Text(text = "${stringResource(com.example.ffguide.R.string.label_locked)} (${setting.cost} pts)", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error)
                 }
             }
             
@@ -168,7 +169,7 @@ fun SensitivityItem(
                 Button(onClick = onUnlockClick) {
                     Icon(imageVector = Icons.Default.ShoppingCart, contentDescription = "Buy")
                     Spacer(modifier = Modifier.width(4.dp))
-                    Text("Buy")
+                    Text(stringResource(com.example.ffguide.R.string.btn_buy))
                 }
             }
         }

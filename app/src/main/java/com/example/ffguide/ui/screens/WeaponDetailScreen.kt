@@ -12,6 +12,7 @@ import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.stringResource
 import com.example.ffguide.ui.components.BannerAdView
 
 @Composable
@@ -54,7 +55,7 @@ fun WeaponDetailScreen(
                         verticalArrangement = Arrangement.Center
                     ) {
                         Text(
-                            text = weapon.name,
+                            text = stringResource(weapon.nameRes),
                             style = MaterialTheme.typography.headlineLarge,
                             fontWeight = FontWeight.Bold,
                             color = Color.White
@@ -72,16 +73,16 @@ fun WeaponDetailScreen(
             ) {
                 Column(modifier = Modifier.padding(20.dp)) {
                     Text(
-                        text = "Weapon Stats",
+                        text = stringResource(com.example.ffguide.R.string.weapon_stats),
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold,
                         color = Color.White
                     )
                     Spacer(modifier = Modifier.height(12.dp))
-                    StatRow("Damage", weapon.damage.toString())
-                    StatRow("Fire Rate", weapon.fireRate.toString())
-                    StatRow("Range", weapon.range.toString())
-                    StatRow("Magazine", weapon.magazine.toString())
+                    StatRow(stringResource(com.example.ffguide.R.string.damage), weapon.damage.toString())
+                    StatRow(stringResource(com.example.ffguide.R.string.fire_rate), weapon.fireRate.toString())
+                    StatRow(stringResource(com.example.ffguide.R.string.range), weapon.range.toString())
+                    StatRow(stringResource(com.example.ffguide.R.string.magazine), weapon.magazine.toString())
                 }
             }
 
@@ -94,14 +95,14 @@ fun WeaponDetailScreen(
             ) {
                 Column(modifier = Modifier.padding(20.dp)) {
                     Text(
-                        text = "Best Attachments",
+                        text = stringResource(com.example.ffguide.R.string.best_attachments),
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold,
                         color = Color.White
                     )
                     Spacer(modifier = Modifier.height(12.dp))
                     Text(
-                        text = "• Muzzle: Suppressor\n• Foregrip: Vertical Grip\n• Magazine: Extended Mag\n• Scope: 2x/4x Scope",
+                        text = stringResource(com.example.ffguide.R.string.weapon_generic_attachments),
                         style = MaterialTheme.typography.bodyLarge,
                         color = Color.White.copy(alpha = 0.8f)
                     )
@@ -117,14 +118,14 @@ fun WeaponDetailScreen(
             ) {
                 Column(modifier = Modifier.padding(20.dp)) {
                     Text(
-                        text = "Pro Tips",
+                        text = stringResource(com.example.ffguide.R.string.pro_tips),
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold,
                         color = Color.White
                     )
                     Spacer(modifier = Modifier.height(12.dp))
                     Text(
-                        text = "• Best for mid-range engagements\n• Control recoil with burst fire\n• Pair with SMG for close combat\n• Use cover while reloading",
+                        text = stringResource(com.example.ffguide.R.string.weapon_generic_tips),
                         style = MaterialTheme.typography.bodyLarge,
                         color = Color.White.copy(alpha = 0.8f)
                     )
@@ -132,7 +133,7 @@ fun WeaponDetailScreen(
             }
 
             Button(onClick = onNavigateBack, modifier = Modifier.fillMaxWidth()) {
-                Text("Back")
+                Text(stringResource(com.example.ffguide.R.string.back))
             }
         }
         BannerAdView()

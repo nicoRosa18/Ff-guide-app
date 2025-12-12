@@ -8,6 +8,7 @@ import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.*
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.font.FontWeight
@@ -85,7 +86,7 @@ fun CharacterDetailScreen(
             ) {
                 Column(modifier = Modifier.padding(20.dp)) {
                     Text(
-                        text = "Ability Description",
+                        text = stringResource(com.example.ffguide.R.string.char_ability_desc_title),
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold,
                         color = Color.White
@@ -110,17 +111,14 @@ fun CharacterDetailScreen(
             ) {
                 Column(modifier = Modifier.padding(20.dp)) {
                     Text(
-                        text = "Pro Tips",
+                        text = stringResource(com.example.ffguide.R.string.char_pro_tips_title),
                         style = MaterialTheme.typography.titleLarge,
                         fontWeight = FontWeight.Bold,
                         color = Color.White
                     )
                     Spacer(modifier = Modifier.height(12.dp))
                     Text(
-                        text = "• Best used in squad mode for maximum team support\n" +
-                                "• Combine with healing items for extended survival\n" +
-                                "• Activate ability before engaging in fights\n" +
-                                "• Works well with aggressive playstyle",
+                        text = stringResource(com.example.ffguide.R.string.char_generic_tips),
                         style = MaterialTheme.typography.bodyLarge,
                         color = Color.White.copy(alpha = 0.8f)
                     )
@@ -131,7 +129,7 @@ fun CharacterDetailScreen(
                 onClick = onNavigateBack,
                 modifier = Modifier.fillMaxWidth()
             ) {
-                Text("Back to Characters")
+                Text(stringResource(com.example.ffguide.R.string.back_to_chars))
             }
         }
 

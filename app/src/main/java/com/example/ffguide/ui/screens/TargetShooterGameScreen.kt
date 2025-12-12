@@ -1,4 +1,5 @@
 package com.example.ffguide.ui.screens
+import androidx.compose.material.icons.filled.ArrowBack
 
 import android.app.Activity
 import androidx.compose.animation.core.*
@@ -25,6 +26,7 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.launch
 import javax.inject.Inject
 import kotlin.random.Random
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.viewinterop.AndroidView
 import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.AdSize
@@ -75,9 +77,11 @@ class TargetShooterViewModel @Inject constructor(
     }
 }
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun TargetShooterGameScreen(
-    viewModel: TargetShooterViewModel = hiltViewModel()
+    viewModel: TargetShooterViewModel = hiltViewModel(),
+    onNavigateBack: () -> Unit = {}
 ) {
     val context = LocalContext.current
     var gameState by remember { mutableStateOf<TargetGameState>(TargetGameState.Menu) }
@@ -124,52 +128,75 @@ fun TargetShooterGameScreen(
         }
     }
 
-    when (val state = gameState) {
-        is TargetGameState.Menu -> {
-            MenuScreen(
-                remainingPlays = remainingPlays,
-                onStartGame = {
-                    if (viewModel.canPlay()) {
-                        viewModel.usePlay()
-                        gameState = TargetGameState.Playing
-                        score = 0
-                        timeLeft = TargetShooterViewModel.GAME_DURATION
-                        targets = emptyList()
-                        remainingPlays = viewModel.getRemainingPlays()
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text(stringResource(com.example.ffguide.R.string.game_target)) },
+                navigationIcon = {
+                    IconButton(onClick = onNavigateBack) {
+                        Icon(
+                            imageVector = androidx.compose.material.icons.Icons.Default.ArrowBack,
+                            contentDescription = stringResource(com.example.ffguide.R.string.back)
+                        )
                     }
                 },
-                onWatchAd = {
-                    if (context is Activity) {
-                        viewModel.watchAdForExtraPlay(context) {
-                            remainingPlays = viewModel.getRemainingPlays()
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = Color(0xFF1A1A2E),
+                    titleContentColor = Color.White,
+                    navigationIconContentColor = Color.White
+                )
+            )
+        }
+    ) { paddingValues ->
+        Box(modifier = Modifier.padding(paddingValues)) {
+            when (val state = gameState) {
+                is TargetGameState.Menu -> {
+                    MenuScreen(
+                        remainingPlays = remainingPlays,
+                        onStartGame = {
+                            if (viewModel.canPlay()) {
+                                viewModel.usePlay()
+                                gameState = TargetGameState.Playing
+                                score = 0
+                                timeLeft = TargetShooterViewModel.GAME_DURATION
+                                targets = emptyList()
+                                remainingPlays = viewModel.getRemainingPlays()
+                            }
+                        },
+                        onWatchAd = {
+                            if (context is Activity) {
+                                viewModel.watchAdForExtraPlay(context) {
+                                    remainingPlays = viewModel.getRemainingPlays()
+                                }
+                            }
                         }
-                    }
+                    )
                 }
-            )
-        }
-        is TargetGameState.Playing -> {
-            PlayingScreen(
-                score = score,
-                timeLeft = timeLeft,
-                targets = targets,
-                onTargetHit = { target ->
-                    if (!target.isHit) {
-                        target.isHit = true
-                        score++
-                        targets = targets.filter { it.id != target.id }
-                    }
+                is TargetGameState.Playing -> {
+                    PlayingScreen(
+                        score = score,
+                        timeLeft = timeLeft,
+                        targets = targets,
+                        onTargetHit = { target ->
+                            if (!target.isHit) {
+                                target.isHit = true
+                                score++
+                                targets = targets.filter { it.id != target.id }
+                            }
+                        }
+                    )
                 }
-            )
-        }
-        is TargetGameState.GameOver -> {
-            GameOverScreen(
-                score = state.score,
-                pointsEarned = state.score * TargetShooterViewModel.POINTS_PER_TARGET,
-                onPlayAgain = {
-                    remainingPlays = viewModel.getRemainingPlays()
-                    gameState = TargetGameState.Menu
+                is TargetGameState.GameOver -> {
+                    GameOverScreen(
+                        score = state.score,
+                        pointsEarned = state.score * TargetShooterViewModel.POINTS_PER_TARGET,
+                        onPlayAgain = {
+                            remainingPlays = viewModel.getRemainingPlays()
+                            gameState = TargetGameState.Menu
+                        }
+                    )
                 }
-            )
+            }
         }
     }
 }
@@ -193,25 +220,21 @@ fun MenuScreen(
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
-        Text(
-            text = "Target Shooter",
-            style = MaterialTheme.typography.headlineMedium
-        )
         Spacer(modifier = Modifier.height(16.dp))
         Text(
-            text = "Tap the targets before they disappear!",
+            text = stringResource(com.example.ffguide.R.string.target_instructions),
             style = MaterialTheme.typography.bodyLarge
         )
         Spacer(modifier = Modifier.height(8.dp))
         Text(
-            text = "30 seconds • 10 points per target",
+            text = stringResource(com.example.ffguide.R.string.target_rules),
             style = MaterialTheme.typography.bodyMedium,
             color = MaterialTheme.colorScheme.secondary
         )
         Spacer(modifier = Modifier.height(32.dp))
         
         Text(
-            text = "Plays remaining today: $remainingPlays",
+            text = stringResource(com.example.ffguide.R.string.plays_remaining, remainingPlays),
             style = MaterialTheme.typography.titleMedium,
             color = if (remainingPlays > 0) MaterialTheme.colorScheme.primary else MaterialTheme.colorScheme.error
         )
@@ -221,13 +244,13 @@ fun MenuScreen(
             onClick = onStartGame,
             enabled = remainingPlays > 0
         ) {
-            Text("Start Game")
+            Text(stringResource(com.example.ffguide.R.string.start_game))
         }
         
         if (remainingPlays == 0) {
             Spacer(modifier = Modifier.height(16.dp))
             Button(onClick = onWatchAd) {
-                Text("Watch Ad for Extra Play")
+                Text(stringResource(com.example.ffguide.R.string.watch_ad_extra))
             }
         }
 
@@ -268,12 +291,12 @@ fun PlayingScreen(
                 horizontalArrangement = Arrangement.SpaceBetween
             ) {
                 Text(
-                    text = "Score: $score",
+                    text = stringResource(com.example.ffguide.R.string.score_format, score),
                     style = MaterialTheme.typography.titleLarge,
                     color = MaterialTheme.colorScheme.primary
                 )
                 Text(
-                    text = "Time: ${timeLeft}s",
+                    text = stringResource(com.example.ffguide.R.string.time_format, timeLeft),
                     style = MaterialTheme.typography.titleLarge,
                     color = if (timeLeft <= 10) MaterialTheme.colorScheme.error else MaterialTheme.colorScheme.onBackground
                 )
@@ -344,24 +367,24 @@ fun GameOverScreen(
         verticalArrangement = Arrangement.Center
     ) {
         Text(
-            text = "Game Over!",
+            text = stringResource(com.example.ffguide.R.string.game_over_excl),
             style = MaterialTheme.typography.headlineLarge
         )
         Spacer(modifier = Modifier.height(24.dp))
         Text(
-            text = "Targets Hit: $score",
+            text = stringResource(com.example.ffguide.R.string.targets_hit, score),
             style = MaterialTheme.typography.headlineMedium,
             color = MaterialTheme.colorScheme.primary
         )
         Spacer(modifier = Modifier.height(8.dp))
         Text(
-            text = "Points Earned: $pointsEarned",
+            text = stringResource(com.example.ffguide.R.string.points_earned, pointsEarned),
             style = MaterialTheme.typography.titleLarge,
             color = MaterialTheme.colorScheme.secondary
         )
         Spacer(modifier = Modifier.height(32.dp))
         Button(onClick = onPlayAgain) {
-            Text("Back to Menu")
+            Text(stringResource(com.example.ffguide.R.string.back_to_menu))
         }
 
         Spacer(modifier = Modifier.weight(1f))

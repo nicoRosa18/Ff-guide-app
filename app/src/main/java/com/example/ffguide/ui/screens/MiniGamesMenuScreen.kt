@@ -1,4 +1,5 @@
 package com.example.ffguide.ui.screens
+import androidx.compose.material.icons.filled.ArrowBack
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -11,6 +12,7 @@ import androidx.compose.material.icons.filled.Done
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
@@ -31,6 +33,7 @@ data class MiniGameItem(
     val onClick: () -> Unit
 )
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun MiniGamesMenuScreen(
     onNavigateToMemoryMatch: () -> Unit,
@@ -42,8 +45,8 @@ fun MiniGamesMenuScreen(
 ) {
     val games = listOf(
         MiniGameItem(
-            title = "Memory Match",
-            subtitle = "Test Your Memory",
+            title = stringResource(com.example.ffguide.R.string.game_memory),
+            subtitle = stringResource(com.example.ffguide.R.string.game_memory_desc),
             icon = Icons.Default.Star,
             gradient = listOf(
                 Color(0xFFFF10F0), // Neon Pink
@@ -52,8 +55,8 @@ fun MiniGamesMenuScreen(
             onClick = onNavigateToMemoryMatch
         ),
         MiniGameItem(
-            title = "Reflex Test",
-            subtitle = "Speed Challenge",
+            title = stringResource(com.example.ffguide.R.string.game_reflex),
+            subtitle = stringResource(com.example.ffguide.R.string.game_reflex_desc),
             icon = Icons.Default.Done,
             gradient = listOf(
                 Color(0xFF00FF88), // Success Green
@@ -62,8 +65,8 @@ fun MiniGamesMenuScreen(
             onClick = onNavigateToReflexTest
         ),
         MiniGameItem(
-            title = "Target Shooter",
-            subtitle = "Aim & Shoot",
+            title = stringResource(com.example.ffguide.R.string.game_target),
+            subtitle = stringResource(com.example.ffguide.R.string.game_target_desc),
             icon = Icons.Default.Star,
             gradient = listOf(
                 Color(0xFFFF3B3B), // Error Red
@@ -72,8 +75,8 @@ fun MiniGamesMenuScreen(
             onClick = onNavigateToTargetShooter
         ),
         MiniGameItem(
-            title = "Loot Crate",
-            subtitle = "Open & Collect",
+            title = stringResource(com.example.ffguide.R.string.game_loot),
+            subtitle = stringResource(com.example.ffguide.R.string.game_loot_desc),
             icon = Icons.Default.Star,
             gradient = listOf(
                 Color(0xFFFFD700), // Gold
@@ -82,9 +85,9 @@ fun MiniGamesMenuScreen(
             onClick = onNavigateToLootCrate
         ),
         MiniGameItem(
-            title = "Squad Evolution",
-            subtitle = "Grow & Survive",
-            icon = Icons.Default.Star, // Placeholder until extended icons added
+            title = stringResource(com.example.ffguide.R.string.game_squad),
+            subtitle = stringResource(com.example.ffguide.R.string.game_squad_desc),
+            icon = Icons.Default.Star,
             gradient = listOf(
                 Color(0xFF00C9FF), // Light Blue
                 Color(0xFF92FE9D)  // Light Green
@@ -93,77 +96,81 @@ fun MiniGamesMenuScreen(
         )
     )
 
-    Box(
-        modifier = Modifier.fillMaxSize()
-    ) {
-        // Space Background
-        Image(
-            painter = painterResource(id = R.drawable.game_background),
-            contentDescription = null,
-            modifier = Modifier.fillMaxSize(),
-            contentScale = ContentScale.Crop
-        )
-        
-        Column(
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text(stringResource(com.example.ffguide.R.string.games_title)) },
+                navigationIcon = {
+                    IconButton(onClick = onNavigateBack) {
+                        Icon(
+                            imageVector = androidx.compose.material.icons.Icons.Default.ArrowBack,
+                            contentDescription = stringResource(com.example.ffguide.R.string.back)
+                        )
+                    }
+                },
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = Color(0xFF1A1A2E).copy(alpha = 0.8f),
+                    titleContentColor = Color.White,
+                    navigationIconContentColor = Color.White
+                )
+            )
+        }
+    ) { paddingValues ->
+        Box(
             modifier = Modifier
                 .fillMaxSize()
-                .padding(16.dp)
+                .padding(paddingValues)
         ) {
-            // Header Card
-            Card(
+            // Space Background
+            Image(
+                painter = painterResource(id = R.drawable.game_background),
+                contentDescription = null,
+                modifier = Modifier.fillMaxSize(),
+                contentScale = ContentScale.Crop
+            )
+            
+            Column(
                 modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(bottom = 16.dp),
-                shape = RoundedCornerShape(16.dp),
-                elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
-                colors = CardDefaults.cardColors(
-                    containerColor = Color(0xFF1A1A2E)
-                )
+                    .fillMaxSize()
+                    .padding(16.dp)
             ) {
-                Column(
+                // Header Card - optional now that we have TopBar, but keeping for subtitle
+                Card(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(20.dp)
+                        .padding(bottom = 16.dp),
+                    shape = RoundedCornerShape(16.dp),
+                    elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
+                    colors = CardDefaults.cardColors(
+                        containerColor = Color(0xFF1A1A2E).copy(alpha = 0.9f)
+                    )
                 ) {
-                    Text(
-                        text = "🎮 Mini Games",
-                        style = MaterialTheme.typography.headlineMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = Color.White
-                    )
-                    Text(
-                        text = "Play, Earn Points & Have Fun!",
-                        style = MaterialTheme.typography.bodyMedium,
-                        color = Color.White.copy(alpha = 0.7f)
-                    )
+                    Column(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(20.dp)
+                    ) {
+                        Text(
+                            text = stringResource(com.example.ffguide.R.string.games_subtitle),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = Color.White.copy(alpha = 0.9f)
+                        )
+                    }
+                }
+
+                // Games Grid
+                LazyVerticalGrid(
+                    columns = GridCells.Fixed(2),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp),
+                    verticalArrangement = Arrangement.spacedBy(12.dp),
+                    modifier = Modifier.weight(1f)
+                ) {
+                    items(games.size) { index ->
+                        GameCard(games[index])
+                    }
                 }
             }
-
-        // Games Grid
-        LazyVerticalGrid(
-            columns = GridCells.Fixed(2),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-            modifier = Modifier.weight(1f)
-        ) {
-            items(games.size) { index ->
-                GameCard(games[index])
-            }
         }
-
-        Spacer(modifier = Modifier.height(16.dp))
-
-        // Back Button
-        Button(
-            onClick = onNavigateBack,
-            modifier = Modifier.fillMaxWidth(),
-            colors = ButtonDefaults.buttonColors(
-                containerColor = MaterialTheme.colorScheme.surfaceVariant
-            )
-        ) {
-            Text("Back to Home")
-        }
-    }
     }
 }
 

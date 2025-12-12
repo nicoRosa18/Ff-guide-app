@@ -1,4 +1,5 @@
 package com.example.ffguide.ui.screens
+import androidx.compose.material.icons.filled.ArrowBack
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -11,8 +12,10 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
+import androidx.compose.material.icons.Icons
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.res.stringResource
 import com.example.ffguide.ui.components.BannerAdView
 
 data class WeaponCategory(
@@ -22,6 +25,7 @@ data class WeaponCategory(
     val gradient: List<Color>
 )
 
+@OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun WeaponsMenuScreen(
     onCategoryClick: (WeaponCategory) -> Unit,
@@ -30,53 +34,63 @@ fun WeaponsMenuScreen(
     val categories = listOf(
         WeaponCategory(
             "assault_rifles",
-            "Assault Rifles",
-            "Versatile weapons for mid-range combat",
+            stringResource(com.example.ffguide.R.string.assault_rifles),
+            stringResource(com.example.ffguide.R.string.assault_rifles_desc),
             listOf(Color(0xFFFF3B3B), Color(0xFFFF6B6B))
         ),
         WeaponCategory(
             "sniper_rifles",
-            "Sniper Rifles",
-            "Long-range precision weapons",
+            stringResource(com.example.ffguide.R.string.sniper_rifles),
+            stringResource(com.example.ffguide.R.string.sniper_rifles_desc),
             listOf(Color(0xFF00D9FF), Color(0xFF0099FF))
         ),
         WeaponCategory(
             "smgs",
-            "SMGs",
-            "High fire rate close-range weapons",
+            stringResource(com.example.ffguide.R.string.smgs),
+            stringResource(com.example.ffguide.R.string.smgs_desc),
             listOf(Color(0xFF39FF14), Color(0xFF00FF88))
         ),
         WeaponCategory(
             "shotguns",
-            "Shotguns",
-            "Devastating close-range power",
+            stringResource(com.example.ffguide.R.string.shotguns),
+            stringResource(com.example.ffguide.R.string.shotguns_desc),
             listOf(Color(0xFFFF9500), Color(0xFFFF6B00))
         )
     )
 
-    Column(modifier = Modifier.fillMaxSize()) {
-        Column(modifier = Modifier.weight(1f).padding(16.dp)) {
-            Text(
-                text = "Weapons",
-                style = MaterialTheme.typography.headlineMedium,
-                fontWeight = FontWeight.Bold,
-                modifier = Modifier.padding(bottom = 16.dp)
+    Scaffold(
+        topBar = {
+            TopAppBar(
+                title = { Text(stringResource(com.example.ffguide.R.string.weapons)) },
+                navigationIcon = {
+                    IconButton(onClick = onNavigateBack) {
+                        Icon(
+                            imageVector = androidx.compose.material.icons.Icons.Default.ArrowBack,
+                            contentDescription = stringResource(com.example.ffguide.R.string.back)
+                        )
+                    }
+                },
+                colors = TopAppBarDefaults.topAppBarColors(
+                    containerColor = Color(0xFF1A1A2E),
+                    titleContentColor = Color.White,
+                    navigationIconContentColor = Color.White
+                )
             )
-
-            LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
-                items(categories) { category ->
-                    CategoryCard(category, onClick = { onCategoryClick(category) })
-                }
-                
-                item {
-                    Spacer(modifier = Modifier.height(8.dp))
-                    Button(onClick = onNavigateBack, modifier = Modifier.fillMaxWidth()) {
-                        Text("Back to Home")
+        }
+    ) { paddingValues ->
+        Column(modifier = Modifier
+            .fillMaxSize()
+            .padding(paddingValues)
+        ) {
+            Column(modifier = Modifier.weight(1f).padding(16.dp)) {
+                LazyColumn(verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                    items(categories) { category ->
+                        CategoryCard(category, onClick = { onCategoryClick(category) })
                     }
                 }
             }
+            BannerAdView()
         }
-        BannerAdView()
     }
 }
 
