@@ -629,8 +629,8 @@ public final class DaggerFFGuideApp_HiltComponents_SingletonC {
     }
 
     @Override
-    public void injectFFGuideApp(FFGuideApp fFGuideApp) {
-      injectFFGuideApp2(fFGuideApp);
+    public void injectFFGuideApp(FFGuideApp arg0) {
+      injectFFGuideApp2(arg0);
     }
 
     @Override

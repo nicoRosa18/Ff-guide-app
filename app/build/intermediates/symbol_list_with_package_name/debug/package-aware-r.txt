@@ -673,6 +673,7 @@ drawable abc_vector_test
 drawable admob_close_button_black_circle_white_cross
 drawable admob_close_button_white_circle_black_cross
 drawable app_bg
+drawable armas
 drawable btn_checkbox_checked_mtrl
 drawable btn_checkbox_checked_to_unchecked_mtrl_animation
 drawable btn_checkbox_unchecked_mtrl
@@ -702,6 +703,7 @@ drawable common_google_signin_btn_text_light
 drawable common_google_signin_btn_text_light_focused
 drawable common_google_signin_btn_text_light_normal
 drawable common_google_signin_btn_text_light_normal_background
+drawable dailyrewards
 drawable game_background
 drawable gate_green
 drawable gate_red
@@ -735,6 +737,9 @@ drawable obstacle_spikes
 drawable road_texture
 drawable runner_walk_1
 drawable runner_walk_2
+drawable sensibilidad
+drawable skin_cobra
+drawable skins
 drawable test_level_drawable
 drawable tooltip_frame_dark
 drawable tooltip_frame_light

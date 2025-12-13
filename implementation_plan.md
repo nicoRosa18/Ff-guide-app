@@ -1,86 +1,47 @@
-# Implementation Plan - Free Fire Guide App
+# Implementation Plan - AdMob Integration (Interstitial & Rewarded)
 
 ## Goal Description
-Create a comprehensive Android application serving as a guide for "Free Fire". The app will provide sensitivity settings, controls, weapon guides, and skin information.
-**Key Objective**: Maximize revenue via AdMob (Banners, Interstitials, Rewarded Ads) and increase retention through mini-games required to unlock premium configurations.
-**Collaboration**: The project is structured for collaboration between two developers (User + Colleague + AI).
+Complete the AdMob integration by implementing **Interstitial Ads** (for screen transitions) and **Rewarded Ads** (for unlocking content). This builds upon the existing Banner and App Open Ad infrastructure.
 
 ## User Review Required
 > [!IMPORTANT]
-> **Google Play Policies**: We must be very careful not to violate "Invalid Traffic" or "Disruptive Ads" policies. Rewarded ads for unlocking content are generally safe, but forcing ads too aggressively can lead to bans.
-> **Copyright**: We must ensure we don't use protected assets from Garena Free Fire in a way that violates their IP rights (e.g., claiming to be the official app). The app should be clearly marked as a "Guide" or "Fan App".
-
-## Tech Stack
-- **Language**: Kotlin
-- **UI Framework**: Jetpack Compose (Material 3)
-- **Architecture**: MVVM (Model-View-ViewModel)
-- **Navigation**: Jetpack Navigation Compose
-- **Dependency Injection**: Hilt (Standard for Android)
-- **Ads**: Google Mobile Ads SDK (AdMob)
-- **Local Storage**: DataStore (for unlocking status)
+> **Ad Frequency**: We must ensure Interstitial ads don't annoy users. I will implement a cooldown mechanism (defined in `AdConfig`).
+> **Testing**: We will continue using Test IDs. Real IDs must be swapped before release.
 
 ## Proposed Changes
 
-### Project Structure (Skeleton)
-We will create the standard Android project structure.
+### [NEW] Ad Management Infrastructure
+We will create dedicated managers for each ad format to keep the code clean and reusable.
 
-#### [NEW] Root Project Files
-- `build.gradle.kts` (Project level)
-- `settings.gradle.kts`
-- `gradle.properties`
-- `.gitignore`
+#### [NEW] `app/src/main/java/com/example/ffguide/data/InterstitialAdManager.kt`
+-   **Responsibility**: Load and show Interstitial Ads.
+-   **Features**:
+    -   `loadAd(context)`: Pre-loads an ad.
+    -   `showAd(activity)`: Shows the ad if available and respects the cooldown timer.
+    -   `AdCallback`: Optional callback to know when ad triggers/dismisses (useful for navigation).
 
-#### [NEW] App Module
-- `app/build.gradle.kts`
-- `app/src/main/AndroidManifest.xml`
-- `app/src/main/java/com/example/ffguide/MainActivity.kt`
-- `app/src/main/java/com/example/ffguide/ui/theme/...` (Theme files)
-- `app/src/main/java/com/example/ffguide/navigation/AppNavigation.kt`
-- `app/src/main/java/com/example/ffguide/ui/screens/LanguageSelectionScreen.kt`
-- `app/src/main/res/values/strings.xml` (English)
-- `app/src/main/res/values-es/strings.xml` (Spanish)
-- `app/src/main/res/values-hi/strings.xml` (Hindi)
+#### [NEW] `app/src/main/java/com/example/ffguide/data/RewardedAdManager.kt`
+-   **Responsibility**: Load and show Rewarded Ads.
+-   **Features**:
+    -   `loadAd(context)`: Pre-loads an ad.
+    -   `showAd(activity, onUserEarnedReward: () -> Unit)`: Shows ad and executes callback if user watches successfully.
 
-### Internationalization
-- **Languages**: English (en), Spanish (es), Hindi (hi).
-- **Selection**: A dedicated screen on first launch to select the preferred language.
-- **Implementation**: Use `AppCompatDelegate.setApplicationLocales` for modern per-app language preferences.
+### [MODIFY] Dependency Injection
+Ensure these managers are available via Hilt. They are already `@Singleton` with `@Inject` constructors, so they should be automatically providing themselves, but we'll verify if `AppModule` needs any explicit bindings (likely not).
 
-### Monetization Strategy
-1.  **Banner Ads**: Bottom of the screen in main menu and guide details.
-2.  **Interstitial Ads**: Shown between major navigation transitions (e.g., exiting a guide).
-3.  **Rewarded Ads**: Required to unlock "Pro Sensitivity" or "Secret Tricks".
-4.  **Mini-games**: Simple reflex or memory games. Winning unlocks content (alternative to watching ads, or combined).
-
-### [NEW] Interactive Unlock System (Free Fire Theme)
-**Objective**: Create an engaging "Unlock" mechanic where users watch ads to unlock specific Free Fire items (Skins, Bundles, Emotes).
-**Aesthetics**: 
-- **Theme**: Dark, battle-royale inspired. Colors: Black, Gold, Neon Yellow.
-- **Fonts**: Bold, aggressive typography.
-
-#### Components
-1.  **Sections**: Split content into "Bundles", "Gun Skins", "Emotes".
-2.  **Item State**:
-    -   `LOCKED`: Initial state.
-    -   `UNLOCKING`: Progress bar (e.g., "15/20 Ads Watched").
-    -   `UNLOCKED`: Item fully visible/usable.
-3.  **Persistence**: Save progress in `DataStore`.
-
-#### [MODIFY] app/src/main/java/com/example/ffguide/ui/theme/Theme.kt
-- Updates colors to match Free Fire style (Dark background, Gold accents).
-
-#### [MODIFY] app/src/main/java/com/example/ffguide/ui/screens/SkinsScreen.kt
--   Reimplement as `UnlockableContentScreen`.
--   Add Tabs/Sections.
--   Add logic for "Watch Ad" -> Decrement counter.
-
-#### [NEW] app/src/main/java/com/example/ffguide/data/UnlockRepository.kt
--   Manage the state of unlockable items.
+### [MODIFY] `app/src/main/java/com/example/ffguide/ui/screens/SettingsScreen.kt` (or similar)
+-   Add temporary "Test Ad" buttons or integration points to verify they work if no natural trigger exists yet.
+-   *Actually, I will integrate Interstitial Ad into the `MainActivity` or `AppNavigation` later in the Verification phase or subsequent task.*
 
 ## Verification Plan
-### Automated Tests
-- Test that unlocking progress persists.
 
 ### Manual Verification
-- Verify the "Watch Ad" button decrements the counter.
-- Verify items show "Unlocked" when counter reaches 0.
+1.  **Interstitial Ad**:
+    -   Trigger an action (e.g., navigating back from a Detail screen).
+    -   Verify the full-screen ad appears.
+    -   Verify "Test Ad" label.
+    -   Verify closing it resumes the app.
+2.  **Rewarded Ad**:
+    -   Trigger a "Unlock" action.
+    -   Verify the ad plays.
+    -   Verify the "Reward Granted" callback fires (logs or UI update).

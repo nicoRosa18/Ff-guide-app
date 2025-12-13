@@ -82,7 +82,8 @@ class HomeViewModel @Inject constructor(
 data class MenuItem(
     val title: String,
     val subtitle: String,
-    val icon: ImageVector,
+    val icon: ImageVector? = null,
+    val iconRes: Int? = null,
     val gradient: List<Color>,
     val onClick: () -> Unit
 )
@@ -109,7 +110,7 @@ fun HomeScreen(
         MenuItem(
             title = stringResource(R.string.sensitivity),
             subtitle = stringResource(R.string.sensitivity_subtitle),
-            icon = Icons.Default.Settings,
+            iconRes = R.drawable.sensibilidad,
             gradient = listOf(
                 Color(0xFF39FF14), // Neon Green
                 Color(0xFF00FF88)
@@ -119,7 +120,7 @@ fun HomeScreen(
         MenuItem(
             title = stringResource(R.string.weapons),
             subtitle = stringResource(R.string.weapons_subtitle),
-            icon = Icons.Default.Star,
+            iconRes = R.drawable.armas,
             gradient = listOf(
                 Color(0xFFBF40BF), // Neon Purple
                 Color(0xFFFF10F0)
@@ -129,7 +130,7 @@ fun HomeScreen(
         MenuItem(
             title = stringResource(R.string.skins),
             subtitle = stringResource(R.string.skins_subtitle),
-            icon = Icons.Default.Face,
+            iconRes = R.drawable.skins,
             gradient = listOf(
                 Color(0xFF00D9FF), // Neon Blue
                 Color(0xFF0099FF)
@@ -139,7 +140,7 @@ fun HomeScreen(
         MenuItem(
             title = stringResource(R.string.daily_rewards),
             subtitle = stringResource(R.string.daily_rewards_subtitle),
-            icon = Icons.Default.DateRange,
+            iconRes = R.drawable.dailyrewards,
             gradient = listOf(
                 Color(0xFFFF9500), // Orange
                 Color(0xFFFF6B00)
@@ -363,31 +364,54 @@ fun MenuCard(item: MenuItem) {
         Box(
             modifier = Modifier.fillMaxSize()
         ) {
-            // Dark semi-transparent background
-            Box(
-                modifier = Modifier
-                    .fillMaxSize()
-                    .background(
-                        brush = Brush.verticalGradient(
-                            colors = listOf(
-                                Color(0xCC1A1A2E), // Dark blue-grey
-                                Color(0xCC0F0F1E)
+            // Background Image (if valid)
+            if (item.iconRes != null) {
+                Image(
+                    painter = painterResource(id = item.iconRes),
+                    contentDescription = null,
+                    modifier = Modifier.fillMaxSize(),
+                    contentScale = ContentScale.Crop
+                )
+                // Scrim for readability
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .background(
+                            brush = Brush.verticalGradient(
+                                colors = listOf(
+                                    Color.Transparent,
+                                    Color.Black.copy(alpha = 0.8f)
+                                )
                             )
                         )
-                    )
-            )
-            
-            // Gradient accent on top
-            Box(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .height(80.dp)
-                    .background(
-                        brush = Brush.verticalGradient(
-                            colors = item.gradient.map { it.copy(alpha = 0.6f) }
+                )
+            } else {
+                 // Standard Dark Background (only if no image)
+                Box(
+                    modifier = Modifier
+                        .fillMaxSize()
+                        .background(
+                            brush = Brush.verticalGradient(
+                                colors = listOf(
+                                    Color(0xCC1A1A2E), // Dark blue-grey
+                                    Color(0xCC0F0F1E)
+                                )
+                            )
                         )
-                    )
-            )
+                )
+                
+                // Header Gradient (only if no image)
+                Box(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(80.dp)
+                        .background(
+                            brush = Brush.verticalGradient(
+                                colors = item.gradient.map { it.copy(alpha = 0.6f) }
+                            )
+                        )
+                )
+            }
             
             // Content
             Column(
@@ -396,12 +420,20 @@ fun MenuCard(item: MenuItem) {
                     .padding(16.dp),
                 verticalArrangement = Arrangement.SpaceBetween
             ) {
-                Icon(
-                    imageVector = item.icon,
-                    contentDescription = item.title,
-                    tint = Color.White,
-                    modifier = Modifier.size(36.dp)
-                )
+                if (item.iconRes != null) {
+                    // Empty spacer to push text down, or nothing if we want title top/bottom?
+                    // User probably wants the image visible. 
+                    // Let's keep the standard layout but maybe add an icon overlay or just text at bottom.
+                    // If full image, maybe we don't need top icon overlap.
+                    Spacer(modifier = Modifier.weight(1f)) // Push text to bottom
+                } else if (item.icon != null) {
+                    Icon(
+                        imageVector = item.icon,
+                        contentDescription = item.title,
+                        tint = Color.White,
+                        modifier = Modifier.size(36.dp)
+                    )
+                }
                 
                 Column {
                     Text(

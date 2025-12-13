@@ -8,10 +8,12 @@
     - [x] Setup Navigation (Jetpack Navigation) <!-- id: 5 -->
     - [x] Setup Dependency Injection (Hilt/Koin) <!-- id: 6 -->
     - [x] Setup UI Theme (Material 3) <!-- id: 7 -->
-- [/] **Content Features (The Guide)** <!-- id: 8 -->
+- [x] **Content Features (The Guide)** <!-- id: 8 -->
     - [x] Sensitivity Settings Screen <!-- id: 9 -->
-    - [ ] Weapon Guides Screen <!-- id: 10 -->
-    - [ ] Skin Guides Screen <!-- id: 11 -->
+    - [x] Weapon Guides Screen <!-- id: 10 -->
+    - [x] Skin Guides Screen <!-- id: 11 -->
+        - [x] Add support for Skin Images <!-- id: 11.1 -->
+        - [/] Add all skin assets (Sample added) <!-- id: 11.2 -->
 - [ ] **Monetization & Retention** <!-- id: 12 -->
     - [ ] Integrate AdMob SDK (Banner, Interstitial, Rewarded) <!-- id: 13 -->
     - [ ] Implement "Unlock Content" Logic (Mini-games/Ads) <!-- id: 14 -->

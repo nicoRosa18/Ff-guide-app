@@ -46,7 +46,7 @@ class UnlockViewModel @Inject constructor(
 
     // Mock Data for Layout
     val items = listOf(
-        UnlockableItem("skin_cobra", com.example.ffguide.R.string.skin_cobra_name, com.example.ffguide.R.string.skin_cobra_desc, ContentType.GUN_SKIN, Rarity.LEGENDARY, 20),
+        UnlockableItem("skin_cobra", com.example.ffguide.R.string.skin_cobra_name, com.example.ffguide.R.string.skin_cobra_desc, ContentType.GUN_SKIN, Rarity.LEGENDARY, 20, com.example.ffguide.R.drawable.skin_cobra),
         UnlockableItem("skin_draco", com.example.ffguide.R.string.skin_draco_name, com.example.ffguide.R.string.skin_draco_desc, ContentType.GUN_SKIN, Rarity.MYTHIC, 30),
         UnlockableItem("bundle_crimson", com.example.ffguide.R.string.bundle_crimson_name, com.example.ffguide.R.string.bundle_crimson_desc, ContentType.BUNDLE, Rarity.RARE, 15),
         UnlockableItem("bundle_sakura", com.example.ffguide.R.string.bundle_sakura_name, com.example.ffguide.R.string.bundle_sakura_desc, ContentType.BUNDLE, Rarity.EPIC, 25),
@@ -203,14 +203,25 @@ fun UnlockItemCard(
                 modifier = Modifier.align(Alignment.Start)
             )
 
-            // Placeholder Image/Icon
-            Box(
-                modifier = Modifier
-                    .size(80.dp)
-                    .background(Color.Black.copy(alpha = 0.3f), shape = MaterialTheme.shapes.medium),
-                contentAlignment = Alignment.Center
-            ) {
-                Text(stringResource(item.nameRes).take(1), style = MaterialTheme.typography.displayMedium, color = Color.White)
+            // Item Image
+            if (item.imageRes != null) {
+                androidx.compose.foundation.Image(
+                    painter = androidx.compose.ui.res.painterResource(id = item.imageRes),
+                    contentDescription = stringResource(item.nameRes),
+                    modifier = Modifier
+                        .size(80.dp)
+                        .padding(4.dp),
+                    contentScale = androidx.compose.ui.layout.ContentScale.Fit
+                )
+            } else {
+                Box(
+                    modifier = Modifier
+                        .size(80.dp)
+                        .background(Color.Black.copy(alpha = 0.3f), shape = MaterialTheme.shapes.medium),
+                    contentAlignment = Alignment.Center
+                ) {
+                    Text(stringResource(item.nameRes).take(1), style = MaterialTheme.typography.displayMedium, color = Color.White)
+                }
             }
 
             // Name

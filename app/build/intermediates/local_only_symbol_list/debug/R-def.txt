@@ -8,8 +8,10 @@ array tips_looting_list
 array tips_squad_list
 array tips_survival_list
 drawable app_bg
+drawable armas
 drawable button_blue
 drawable button_red
+drawable dailyrewards
 drawable game_background
 drawable gate_green
 drawable gate_red
@@ -22,6 +24,9 @@ drawable obstacle_spikes
 drawable road_texture
 drawable runner_walk_1
 drawable runner_walk_2
+drawable sensibilidad
+drawable skin_cobra
+drawable skins
 font ff_font
 string ability_description
 string about
