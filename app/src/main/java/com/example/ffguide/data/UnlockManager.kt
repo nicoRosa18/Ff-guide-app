@@ -66,6 +66,13 @@ class UnlockManager @Inject constructor(
         }
     }
 
+    fun resetProgress(itemId: String) {
+        val currentMap = _unlockProgress.value.toMutableMap()
+        currentMap.remove(itemId)
+        _unlockProgress.value = currentMap
+        prefs.edit().remove("progress_$itemId").apply()
+    }
+
     // JSON-like string storage "id:count,id:count" for simplicity or individual keys
     // Storing as individual keys "progress_ItemID" is easier
     

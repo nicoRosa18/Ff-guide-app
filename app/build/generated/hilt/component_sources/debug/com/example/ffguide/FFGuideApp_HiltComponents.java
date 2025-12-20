@@ -2,11 +2,14 @@ package com.example.ffguide;
 
 import com.example.ffguide.navigation.AppNavigationViewModel_HiltModules;
 import com.example.ffguide.ui.screens.DailyRewardViewModel_HiltModules;
+import com.example.ffguide.ui.screens.DiamondsViewModel_HiltModules;
 import com.example.ffguide.ui.screens.HomeViewModel_HiltModules;
 import com.example.ffguide.ui.screens.LanguageSelectionViewModel_HiltModules;
 import com.example.ffguide.ui.screens.LootCrateViewModel_HiltModules;
+import com.example.ffguide.ui.screens.MacrosViewModel_HiltModules;
 import com.example.ffguide.ui.screens.MemoryMatchViewModel_HiltModules;
 import com.example.ffguide.ui.screens.RankingViewModel_HiltModules;
+import com.example.ffguide.ui.screens.RecoveryViewModel_HiltModules;
 import com.example.ffguide.ui.screens.ReflexViewModel_HiltModules;
 import com.example.ffguide.ui.screens.SensitivityViewModel_HiltModules;
 import com.example.ffguide.ui.screens.SquadEvolutionViewModel_HiltModules;
@@ -154,14 +157,17 @@ public final class FFGuideApp_HiltComponents {
       modules = {
           AppNavigationViewModel_HiltModules.KeyModule.class,
           DailyRewardViewModel_HiltModules.KeyModule.class,
+          DiamondsViewModel_HiltModules.KeyModule.class,
           ActivityCBuilderModule.class,
           ViewModelCBuilderModule.class,
           HiltWrapper_ActivityRetainedComponentManager_LifecycleModule.class,
           HomeViewModel_HiltModules.KeyModule.class,
           LanguageSelectionViewModel_HiltModules.KeyModule.class,
           LootCrateViewModel_HiltModules.KeyModule.class,
+          MacrosViewModel_HiltModules.KeyModule.class,
           MemoryMatchViewModel_HiltModules.KeyModule.class,
           RankingViewModel_HiltModules.KeyModule.class,
+          RecoveryViewModel_HiltModules.KeyModule.class,
           ReflexViewModel_HiltModules.KeyModule.class,
           SensitivityViewModel_HiltModules.KeyModule.class,
           SquadEvolutionViewModel_HiltModules.KeyModule.class,
@@ -204,12 +210,15 @@ public final class FFGuideApp_HiltComponents {
       modules = {
           AppNavigationViewModel_HiltModules.BindsModule.class,
           DailyRewardViewModel_HiltModules.BindsModule.class,
+          DiamondsViewModel_HiltModules.BindsModule.class,
           HiltWrapper_HiltViewModelFactory_ViewModelModule.class,
           HomeViewModel_HiltModules.BindsModule.class,
           LanguageSelectionViewModel_HiltModules.BindsModule.class,
           LootCrateViewModel_HiltModules.BindsModule.class,
+          MacrosViewModel_HiltModules.BindsModule.class,
           MemoryMatchViewModel_HiltModules.BindsModule.class,
           RankingViewModel_HiltModules.BindsModule.class,
+          RecoveryViewModel_HiltModules.BindsModule.class,
           ReflexViewModel_HiltModules.BindsModule.class,
           SensitivityViewModel_HiltModules.BindsModule.class,
           SquadEvolutionViewModel_HiltModules.BindsModule.class,

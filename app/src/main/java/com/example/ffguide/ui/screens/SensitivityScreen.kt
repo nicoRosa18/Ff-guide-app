@@ -1,24 +1,23 @@
 package com.example.ffguide.ui.screens
 
 import android.app.Activity
-import android.content.Context
-import android.widget.Toast
+import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
-import androidx.compose.material.icons.Icons
-import androidx.compose.material.icons.filled.Lock
-import androidx.compose.material.icons.filled.ShoppingCart
 import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.Card
-import androidx.compose.material3.Icon
+import androidx.compose.material3.CardDefaults
+import androidx.compose.material3.LinearProgressIndicator
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -26,53 +25,62 @@ import androidx.compose.runtime.collectAsState
 import androidx.compose.runtime.getValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.viewinterop.AndroidView
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
+import androidx.lifecycle.viewModelScope
 import com.example.ffguide.data.AdMobManager
-import com.example.ffguide.data.PointsManager
 import com.example.ffguide.data.UnlockManager
-import com.google.android.gms.ads.AdRequest
-import com.google.android.gms.ads.AdSize
-import com.google.android.gms.ads.AdView
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.launch
 import javax.inject.Inject
 import androidx.compose.ui.res.stringResource
 import com.example.ffguide.ui.components.BannerAdView
+import com.example.ffguide.ui.theme.*
 
-data class SensitivitySetting(val id: String, val name: String, val value: Int, val isPremium: Boolean = false, val cost: Int = 0)
+data class SensitivitySetting(
+    val id: String, 
+    val name: String, 
+    val value: Int, 
+    val isPremium: Boolean = false, 
+    val requiredAds: Int = 0
+)
 
 @HiltViewModel
 class SensitivityViewModel @Inject constructor(
     private val unlockManager: UnlockManager,
-    private val adMobManager: AdMobManager,
-    private val pointsManager: PointsManager
+    private val adMobManager: AdMobManager
 ) : ViewModel() {
     
-    val unlockedItems: StateFlow<Set<String>> = unlockManager.unlockedItems
-    val points: StateFlow<Int> = pointsManager.points
+    val unlockProgress: StateFlow<Map<String, Int>> = unlockManager.unlockProgress
 
     init {
         adMobManager.loadRewardedAd()
     }
 
-    fun buyItem(context: Context, itemId: String, cost: Int) {
-        if (pointsManager.spendPoints(cost)) {
-            unlockManager.unlockItem(itemId)
-            Toast.makeText(context, context.getString(com.example.ffguide.R.string.msg_unlocked), Toast.LENGTH_SHORT).show()
-        } else {
-            Toast.makeText(context, context.getString(com.example.ffguide.R.string.msg_low_points), Toast.LENGTH_SHORT).show()
+    fun requestUnlock(activity: Activity, itemId: String, requiredAds: Int) {
+        // Try to use Skip Credit first
+        if (unlockManager.consumeAdSkip()) {
+            viewModelScope.launch {
+                unlockManager.incrementProgress(itemId, requiredAds)
+            }
+            return
+        }
+
+        // Show Rewarded Ad
+        adMobManager.showRewardedAd(activity) {
+            viewModelScope.launch {
+                unlockManager.incrementProgress(itemId, requiredAds)
+            }
         }
     }
-
-    fun watchAdToEarnPoints(activity: Activity) {
-        adMobManager.showRewardedAd(activity) {
-            pointsManager.earnPoints(100) // Earn 100 points per ad
-            Toast.makeText(activity, activity.getString(com.example.ffguide.R.string.msg_earned_points), Toast.LENGTH_SHORT).show()
-        }
+    
+    fun getProgress(itemId: String): Int {
+        return unlockManager.getProgress(itemId)
     }
 }
 
@@ -81,40 +89,31 @@ fun SensitivityScreen(
     viewModel: SensitivityViewModel = hiltViewModel()
 ) {
     val context = LocalContext.current
-    val unlockedItems by viewModel.unlockedItems.collectAsState()
-    val points by viewModel.points.collectAsState()
+    val progressMap by viewModel.unlockProgress.collectAsState()
 
     val settings = listOf(
         SensitivitySetting("gen", stringResource(com.example.ffguide.R.string.sens_general), 100),
         SensitivitySetting("red", stringResource(com.example.ffguide.R.string.sens_red_dot), 95),
         SensitivitySetting("2x", stringResource(com.example.ffguide.R.string.sens_2x), 90),
         SensitivitySetting("4x", stringResource(com.example.ffguide.R.string.sens_4x), 85),
-        SensitivitySetting("pro_sens", stringResource(com.example.ffguide.R.string.sens_pro), 100, isPremium = true, cost = 500)
+        SensitivitySetting("pro_sens", stringResource(com.example.ffguide.R.string.sens_pro), 100, isPremium = true, requiredAds =15)
     )
 
     Column(modifier = Modifier.fillMaxSize()) {
-        // Points Header
+        // Header
         Row(
             modifier = Modifier
                 .fillMaxWidth()
                 .padding(16.dp),
             verticalAlignment = Alignment.CenterVertically,
-            horizontalArrangement = Arrangement.SpaceBetween
+            horizontalArrangement = Arrangement.Center
         ) {
             Text(
                 text = stringResource(com.example.ffguide.R.string.sensitivity_title),
-                style = MaterialTheme.typography.headlineMedium
+                style = MaterialTheme.typography.headlineMedium,
+                color = FFGold,
+                fontWeight = FontWeight.Bold
             )
-            Column(horizontalAlignment = Alignment.End) {
-                Text(text = stringResource(com.example.ffguide.R.string.points, points), style = MaterialTheme.typography.titleMedium)
-                Button(onClick = {
-                    if (context is Activity) {
-                        viewModel.watchAdToEarnPoints(context)
-                    }
-                }) {
-                    Text(stringResource(com.example.ffguide.R.string.earn_points))
-                }
-            }
         }
 
         LazyColumn(
@@ -123,12 +122,17 @@ fun SensitivityScreen(
                 .padding(horizontal = 16.dp)
         ) {
             items(settings) { setting ->
-                val isLocked = setting.isPremium && !unlockedItems.contains(setting.id)
+                val currentProgress = progressMap[setting.id] ?: 0
+                val isUnlocked = !setting.isPremium || currentProgress >= setting.requiredAds
+                
                 SensitivityItem(
                     setting = setting,
-                    isLocked = isLocked,
-                    onUnlockClick = {
-                        viewModel.buyItem(context, setting.id, setting.cost)
+                    isUnlocked = isUnlocked,
+                    currentProgress = currentProgress,
+                    onWatchAd = {
+                        if (context is Activity) {
+                            viewModel.requestUnlock(context, setting.id, setting.requiredAds)
+                        }
                     }
                 )
             }
@@ -142,13 +146,22 @@ fun SensitivityScreen(
 @Composable
 fun SensitivityItem(
     setting: SensitivitySetting,
-    isLocked: Boolean,
-    onUnlockClick: () -> Unit
+    isUnlocked: Boolean,
+    currentProgress: Int,
+    onWatchAd: () -> Unit
 ) {
+    val progressPercent = if (setting.isPremium) {
+        currentProgress.toFloat() / setting.requiredAds.toFloat()
+    } else {
+        1f
+    }
+
     Card(
         modifier = Modifier
             .fillMaxWidth()
-            .padding(vertical = 8.dp)
+            .padding(vertical = 8.dp),
+        colors = CardDefaults.cardColors(containerColor = FFCardBackground),
+        border = BorderStroke(1.dp, if (isUnlocked) FFGold else FFOrange.copy(alpha = 0.5f))
     ) {
         Row(
             modifier = Modifier
@@ -157,19 +170,58 @@ fun SensitivityItem(
             verticalAlignment = Alignment.CenterVertically
         ) {
             Column(modifier = Modifier.weight(1f)) {
-                Text(text = setting.name, style = MaterialTheme.typography.titleMedium)
-                if (!isLocked) {
-                    Text(text = "${stringResource(com.example.ffguide.R.string.label_value)} ${setting.value}", style = MaterialTheme.typography.bodyMedium)
+                Text(
+                    text = setting.name, 
+                    style = MaterialTheme.typography.titleMedium,
+                    color = Color.White,
+                    fontWeight = FontWeight.Bold
+                )
+                if (isUnlocked) {
+                    Text(
+                        text = "${stringResource(com.example.ffguide.R.string.label_value)} ${setting.value}", 
+                        style = MaterialTheme.typography.bodyMedium,
+                        color = FFGold
+                    )
                 } else {
-                    Text(text = "${stringResource(com.example.ffguide.R.string.label_locked)} (${setting.cost} pts)", style = MaterialTheme.typography.bodyMedium, color = MaterialTheme.colorScheme.error)
+                    Text(
+                        text = "${stringResource(com.example.ffguide.R.string.label_locked)}", 
+                        style = MaterialTheme.typography.bodyMedium, 
+                        color = FFOrange
+                    )
                 }
             }
             
-            if (isLocked) {
-                Button(onClick = onUnlockClick) {
-                    Icon(imageVector = Icons.Default.ShoppingCart, contentDescription = "Buy")
-                    Spacer(modifier = Modifier.width(4.dp))
-                    Text(stringResource(com.example.ffguide.R.string.btn_buy))
+            if (!isUnlocked && setting.isPremium) {
+                Column(
+                    horizontalAlignment = Alignment.End,
+                    modifier = Modifier.padding(start = 8.dp)
+                ) {
+                    Text(
+                        text = "$currentProgress / ${setting.requiredAds}",
+                        color = Color.Gray,
+                        style = MaterialTheme.typography.labelSmall
+                    )
+                    LinearProgressIndicator(
+                        progress = progressPercent,
+                        trackColor = Color.DarkGray,
+                        color = FFOrange,
+                        modifier = Modifier
+                            .fillMaxWidth(0.3f)
+                            .padding(vertical = 4.dp)
+                            .height(4.dp)
+                    )
+                    Button(
+                        onClick = onWatchAd,
+                        colors = ButtonDefaults.buttonColors(containerColor = FFDarkGrey),
+                        border = BorderStroke(1.dp, FFOrange),
+                        contentPadding = PaddingValues(horizontal = 12.dp, vertical = 8.dp)
+                    ) {
+                        Text(
+                            stringResource(com.example.ffguide.R.string.btn_unlock_plus), 
+                            color = FFOrange, 
+                            style = MaterialTheme.typography.labelMedium
+                        )
+                    }
                 }
             }
         }

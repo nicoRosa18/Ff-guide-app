@@ -118,6 +118,7 @@ fun HomeScreen(
     onNavigateToTips: () -> Unit,
     onNavigateToDiamonds: () -> Unit,
     onNavigateToMacros: () -> Unit,
+    onNavigateToRecovery: () -> Unit,
     onNavigateBack: () -> Unit
 ) {
     val points by viewModel.points.collectAsState()
@@ -154,6 +155,7 @@ fun HomeScreen(
         onNavigateToTips = onNavigateToTips,
         onNavigateToDiamonds = onNavigateToDiamonds,
         onNavigateToMacros = onNavigateToMacros,
+        onNavigateToRecovery = onNavigateToRecovery,
         onNavigateBack = onNavigateBack
     )
 }
@@ -178,6 +180,7 @@ fun HomeScreenContent(
     onNavigateToTips: () -> Unit,
     onNavigateToDiamonds: () -> Unit,
     onNavigateToMacros: () -> Unit,
+    onNavigateToRecovery: () -> Unit,
     onNavigateBack: () -> Unit
 ) {
 
@@ -304,6 +307,16 @@ fun HomeScreenContent(
                 Color(0xFF9370DB)
             ),
             onClick = onNavigateToTips
+        ),
+        MenuItem(
+            title = stringResource(R.string.recovery_title),
+            subtitle = stringResource(R.string.recovery_subtitle),
+            icon = Icons.Default.Person,
+            gradient = listOf(
+                Color(0xFF8E2DE2),
+                Color(0xFF4A00E0)
+            ),
+            onClick = onNavigateToRecovery
         )
     )
 
@@ -479,6 +492,16 @@ fun HomeScreenContent(
                     )
                     Spacer(modifier = Modifier.height(16.dp))
                 }
+            }
+
+            // Daily Code Featured Button
+            item(span = { GridItemSpan(2) }) {
+                DailyCodeFeaturedCard(onClick = onNavigateToMacros)
+            }
+
+            // Account Recovery Featured Button
+            item(span = { GridItemSpan(2) }) {
+                RecoveryFeaturedCard(onClick = onNavigateToRecovery)
             }
 
             // Menu Items
@@ -761,7 +784,167 @@ fun HomeScreenPreview() {
             onNavigateToTips = {},
             onNavigateToDiamonds = {},
             onNavigateToMacros = {},
+            onNavigateToRecovery = {},
             onNavigateBack = {}
         )
+    }
+}
+
+@Composable
+fun DailyCodeFeaturedCard(onClick: () -> Unit) {
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 8.dp)
+            .clickable(onClick = onClick),
+        shape = RoundedCornerShape(20.dp),
+        elevation = CardDefaults.cardElevation(defaultElevation = 12.dp)
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(
+                    brush = Brush.horizontalGradient(
+                        colors = listOf(
+                            Color(0xFFFF6B00), // Vibrant Orange
+                            Color(0xFFFF0080), // Hot Pink
+                            Color(0xFFFF00FF)  // Magenta
+                        )
+                    )
+                )
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(20.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                // Left Side - Text
+                Column(
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Text(
+                        text = stringResource(R.string.daily_code_featured_title),
+                        style = MaterialTheme.typography.titleLarge,
+                        fontWeight = FontWeight.Black,
+                        color = Color.White,
+                        fontSize = 20.sp
+                    )
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text(
+                        text = stringResource(R.string.daily_code_featured_subtitle),
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = Color.White.copy(alpha = 0.95f),
+                        fontSize = 13.sp
+                    )
+                }
+                
+                Spacer(modifier = Modifier.width(12.dp))
+                
+                // Right Side - Button
+                Surface(
+                    shape = RoundedCornerShape(12.dp),
+                    color = Color.White,
+                    modifier = Modifier
+                        .height(50.dp)
+                        .width(140.dp)
+                ) {
+                    Box(
+                        contentAlignment = Alignment.Center,
+                        modifier = Modifier.fillMaxSize()
+                    ) {
+                        Text(
+                            text = stringResource(R.string.btn_get_code),
+                            fontWeight = FontWeight.Black,
+                            style = MaterialTheme.typography.titleSmall,
+                            color = Color(0xFFFF0080),
+                            fontSize = 14.sp,
+                            textAlign = androidx.compose.ui.text.style.TextAlign.Center
+                        )
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun RecoveryFeaturedCard(onClick: () -> Unit) {
+    Card(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(vertical = 8.dp)
+            .clickable(onClick = onClick),
+        shape = RoundedCornerShape(20.dp),
+        elevation = CardDefaults.cardElevation(defaultElevation = 12.dp)
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(
+                    brush = Brush.horizontalGradient(
+                        colors = listOf(
+                            Color(0xFF8E2DE2), // Deep Purple
+                            Color(0xFF4A00E0)  // Intense Blue/Violet
+                        )
+                    )
+                )
+        ) {
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(20.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                // Left Side - Text
+                Column(
+                    modifier = Modifier.weight(1f)
+                ) {
+                    Text(
+                        text = stringResource(R.string.recovery_featured_title),
+                        style = MaterialTheme.typography.titleLarge,
+                        fontWeight = FontWeight.Black,
+                        color = Color.White,
+                        fontSize = 20.sp
+                    )
+                    Spacer(modifier = Modifier.height(4.dp))
+                    Text(
+                        text = stringResource(R.string.recovery_featured_subtitle),
+                        style = MaterialTheme.typography.bodyMedium,
+                        fontWeight = FontWeight.Bold,
+                        color = Color.White.copy(alpha = 0.95f),
+                        fontSize = 13.sp
+                    )
+                }
+                
+                Spacer(modifier = Modifier.width(12.dp))
+                
+                // Right Side - Button
+                Surface(
+                    shape = RoundedCornerShape(12.dp),
+                    color = Color.White,
+                    modifier = Modifier
+                        .height(50.dp)
+                        .width(140.dp)
+                ) {
+                    Box(
+                        contentAlignment = Alignment.Center,
+                        modifier = Modifier.fillMaxSize()
+                    ) {
+                        Text(
+                            text = stringResource(R.string.btn_recover_now),
+                            fontWeight = FontWeight.Black,
+                            style = MaterialTheme.typography.titleSmall,
+                            color = Color(0xFF4A00E0),
+                            fontSize = 14.sp,
+                            textAlign = androidx.compose.ui.text.style.TextAlign.Center
+                        )
+                    }
+                }
+            }
+        }
     }
 }

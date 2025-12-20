@@ -20,16 +20,22 @@ import com.example.ffguide.navigation.AppNavigationViewModel;
 import com.example.ffguide.navigation.AppNavigationViewModel_HiltModules_KeyModule_ProvideFactory;
 import com.example.ffguide.ui.screens.DailyRewardViewModel;
 import com.example.ffguide.ui.screens.DailyRewardViewModel_HiltModules_KeyModule_ProvideFactory;
+import com.example.ffguide.ui.screens.DiamondsViewModel;
+import com.example.ffguide.ui.screens.DiamondsViewModel_HiltModules_KeyModule_ProvideFactory;
 import com.example.ffguide.ui.screens.HomeViewModel;
 import com.example.ffguide.ui.screens.HomeViewModel_HiltModules_KeyModule_ProvideFactory;
 import com.example.ffguide.ui.screens.LanguageSelectionViewModel;
 import com.example.ffguide.ui.screens.LanguageSelectionViewModel_HiltModules_KeyModule_ProvideFactory;
 import com.example.ffguide.ui.screens.LootCrateViewModel;
 import com.example.ffguide.ui.screens.LootCrateViewModel_HiltModules_KeyModule_ProvideFactory;
+import com.example.ffguide.ui.screens.MacrosViewModel;
+import com.example.ffguide.ui.screens.MacrosViewModel_HiltModules_KeyModule_ProvideFactory;
 import com.example.ffguide.ui.screens.MemoryMatchViewModel;
 import com.example.ffguide.ui.screens.MemoryMatchViewModel_HiltModules_KeyModule_ProvideFactory;
 import com.example.ffguide.ui.screens.RankingViewModel;
 import com.example.ffguide.ui.screens.RankingViewModel_HiltModules_KeyModule_ProvideFactory;
+import com.example.ffguide.ui.screens.RecoveryViewModel;
+import com.example.ffguide.ui.screens.RecoveryViewModel_HiltModules_KeyModule_ProvideFactory;
 import com.example.ffguide.ui.screens.ReflexViewModel;
 import com.example.ffguide.ui.screens.ReflexViewModel_HiltModules_KeyModule_ProvideFactory;
 import com.example.ffguide.ui.screens.SensitivityViewModel;
@@ -393,7 +399,7 @@ public final class DaggerFFGuideApp_HiltComponents_SingletonC {
 
     @Override
     public Set<String> getViewModelKeys() {
-      return ImmutableSet.<String>of(AppNavigationViewModel_HiltModules_KeyModule_ProvideFactory.provide(), DailyRewardViewModel_HiltModules_KeyModule_ProvideFactory.provide(), HomeViewModel_HiltModules_KeyModule_ProvideFactory.provide(), LanguageSelectionViewModel_HiltModules_KeyModule_ProvideFactory.provide(), LootCrateViewModel_HiltModules_KeyModule_ProvideFactory.provide(), MemoryMatchViewModel_HiltModules_KeyModule_ProvideFactory.provide(), RankingViewModel_HiltModules_KeyModule_ProvideFactory.provide(), ReflexViewModel_HiltModules_KeyModule_ProvideFactory.provide(), SensitivityViewModel_HiltModules_KeyModule_ProvideFactory.provide(), SquadEvolutionViewModel_HiltModules_KeyModule_ProvideFactory.provide(), TargetShooterViewModel_HiltModules_KeyModule_ProvideFactory.provide(), UnlockViewModel_HiltModules_KeyModule_ProvideFactory.provide());
+      return ImmutableSet.<String>of(AppNavigationViewModel_HiltModules_KeyModule_ProvideFactory.provide(), DailyRewardViewModel_HiltModules_KeyModule_ProvideFactory.provide(), DiamondsViewModel_HiltModules_KeyModule_ProvideFactory.provide(), HomeViewModel_HiltModules_KeyModule_ProvideFactory.provide(), LanguageSelectionViewModel_HiltModules_KeyModule_ProvideFactory.provide(), LootCrateViewModel_HiltModules_KeyModule_ProvideFactory.provide(), MacrosViewModel_HiltModules_KeyModule_ProvideFactory.provide(), MemoryMatchViewModel_HiltModules_KeyModule_ProvideFactory.provide(), RankingViewModel_HiltModules_KeyModule_ProvideFactory.provide(), RecoveryViewModel_HiltModules_KeyModule_ProvideFactory.provide(), ReflexViewModel_HiltModules_KeyModule_ProvideFactory.provide(), SensitivityViewModel_HiltModules_KeyModule_ProvideFactory.provide(), SquadEvolutionViewModel_HiltModules_KeyModule_ProvideFactory.provide(), TargetShooterViewModel_HiltModules_KeyModule_ProvideFactory.provide(), UnlockViewModel_HiltModules_KeyModule_ProvideFactory.provide());
     }
 
     @Override
@@ -423,15 +429,21 @@ public final class DaggerFFGuideApp_HiltComponents_SingletonC {
 
     private Provider<DailyRewardViewModel> dailyRewardViewModelProvider;
 
+    private Provider<DiamondsViewModel> diamondsViewModelProvider;
+
     private Provider<HomeViewModel> homeViewModelProvider;
 
     private Provider<LanguageSelectionViewModel> languageSelectionViewModelProvider;
 
     private Provider<LootCrateViewModel> lootCrateViewModelProvider;
 
+    private Provider<MacrosViewModel> macrosViewModelProvider;
+
     private Provider<MemoryMatchViewModel> memoryMatchViewModelProvider;
 
     private Provider<RankingViewModel> rankingViewModelProvider;
+
+    private Provider<RecoveryViewModel> recoveryViewModelProvider;
 
     private Provider<ReflexViewModel> reflexViewModelProvider;
 
@@ -458,21 +470,24 @@ public final class DaggerFFGuideApp_HiltComponents_SingletonC {
         final ViewModelLifecycle viewModelLifecycleParam) {
       this.appNavigationViewModelProvider = new SwitchingProvider<>(singletonCImpl, activityRetainedCImpl, viewModelCImpl, 0);
       this.dailyRewardViewModelProvider = new SwitchingProvider<>(singletonCImpl, activityRetainedCImpl, viewModelCImpl, 1);
-      this.homeViewModelProvider = new SwitchingProvider<>(singletonCImpl, activityRetainedCImpl, viewModelCImpl, 2);
-      this.languageSelectionViewModelProvider = new SwitchingProvider<>(singletonCImpl, activityRetainedCImpl, viewModelCImpl, 3);
-      this.lootCrateViewModelProvider = new SwitchingProvider<>(singletonCImpl, activityRetainedCImpl, viewModelCImpl, 4);
-      this.memoryMatchViewModelProvider = new SwitchingProvider<>(singletonCImpl, activityRetainedCImpl, viewModelCImpl, 5);
-      this.rankingViewModelProvider = new SwitchingProvider<>(singletonCImpl, activityRetainedCImpl, viewModelCImpl, 6);
-      this.reflexViewModelProvider = new SwitchingProvider<>(singletonCImpl, activityRetainedCImpl, viewModelCImpl, 7);
-      this.sensitivityViewModelProvider = new SwitchingProvider<>(singletonCImpl, activityRetainedCImpl, viewModelCImpl, 8);
-      this.squadEvolutionViewModelProvider = new SwitchingProvider<>(singletonCImpl, activityRetainedCImpl, viewModelCImpl, 9);
-      this.targetShooterViewModelProvider = new SwitchingProvider<>(singletonCImpl, activityRetainedCImpl, viewModelCImpl, 10);
-      this.unlockViewModelProvider = new SwitchingProvider<>(singletonCImpl, activityRetainedCImpl, viewModelCImpl, 11);
+      this.diamondsViewModelProvider = new SwitchingProvider<>(singletonCImpl, activityRetainedCImpl, viewModelCImpl, 2);
+      this.homeViewModelProvider = new SwitchingProvider<>(singletonCImpl, activityRetainedCImpl, viewModelCImpl, 3);
+      this.languageSelectionViewModelProvider = new SwitchingProvider<>(singletonCImpl, activityRetainedCImpl, viewModelCImpl, 4);
+      this.lootCrateViewModelProvider = new SwitchingProvider<>(singletonCImpl, activityRetainedCImpl, viewModelCImpl, 5);
+      this.macrosViewModelProvider = new SwitchingProvider<>(singletonCImpl, activityRetainedCImpl, viewModelCImpl, 6);
+      this.memoryMatchViewModelProvider = new SwitchingProvider<>(singletonCImpl, activityRetainedCImpl, viewModelCImpl, 7);
+      this.rankingViewModelProvider = new SwitchingProvider<>(singletonCImpl, activityRetainedCImpl, viewModelCImpl, 8);
+      this.recoveryViewModelProvider = new SwitchingProvider<>(singletonCImpl, activityRetainedCImpl, viewModelCImpl, 9);
+      this.reflexViewModelProvider = new SwitchingProvider<>(singletonCImpl, activityRetainedCImpl, viewModelCImpl, 10);
+      this.sensitivityViewModelProvider = new SwitchingProvider<>(singletonCImpl, activityRetainedCImpl, viewModelCImpl, 11);
+      this.squadEvolutionViewModelProvider = new SwitchingProvider<>(singletonCImpl, activityRetainedCImpl, viewModelCImpl, 12);
+      this.targetShooterViewModelProvider = new SwitchingProvider<>(singletonCImpl, activityRetainedCImpl, viewModelCImpl, 13);
+      this.unlockViewModelProvider = new SwitchingProvider<>(singletonCImpl, activityRetainedCImpl, viewModelCImpl, 14);
     }
 
     @Override
     public Map<String, Provider<ViewModel>> getHiltViewModelMap() {
-      return ImmutableMap.<String, Provider<ViewModel>>builderWithExpectedSize(12).put("com.example.ffguide.navigation.AppNavigationViewModel", ((Provider) appNavigationViewModelProvider)).put("com.example.ffguide.ui.screens.DailyRewardViewModel", ((Provider) dailyRewardViewModelProvider)).put("com.example.ffguide.ui.screens.HomeViewModel", ((Provider) homeViewModelProvider)).put("com.example.ffguide.ui.screens.LanguageSelectionViewModel", ((Provider) languageSelectionViewModelProvider)).put("com.example.ffguide.ui.screens.LootCrateViewModel", ((Provider) lootCrateViewModelProvider)).put("com.example.ffguide.ui.screens.MemoryMatchViewModel", ((Provider) memoryMatchViewModelProvider)).put("com.example.ffguide.ui.screens.RankingViewModel", ((Provider) rankingViewModelProvider)).put("com.example.ffguide.ui.screens.ReflexViewModel", ((Provider) reflexViewModelProvider)).put("com.example.ffguide.ui.screens.SensitivityViewModel", ((Provider) sensitivityViewModelProvider)).put("com.example.ffguide.ui.screens.SquadEvolutionViewModel", ((Provider) squadEvolutionViewModelProvider)).put("com.example.ffguide.ui.screens.TargetShooterViewModel", ((Provider) targetShooterViewModelProvider)).put("com.example.ffguide.ui.screens.UnlockViewModel", ((Provider) unlockViewModelProvider)).build();
+      return ImmutableMap.<String, Provider<ViewModel>>builderWithExpectedSize(15).put("com.example.ffguide.navigation.AppNavigationViewModel", ((Provider) appNavigationViewModelProvider)).put("com.example.ffguide.ui.screens.DailyRewardViewModel", ((Provider) dailyRewardViewModelProvider)).put("com.example.ffguide.ui.screens.DiamondsViewModel", ((Provider) diamondsViewModelProvider)).put("com.example.ffguide.ui.screens.HomeViewModel", ((Provider) homeViewModelProvider)).put("com.example.ffguide.ui.screens.LanguageSelectionViewModel", ((Provider) languageSelectionViewModelProvider)).put("com.example.ffguide.ui.screens.LootCrateViewModel", ((Provider) lootCrateViewModelProvider)).put("com.example.ffguide.ui.screens.MacrosViewModel", ((Provider) macrosViewModelProvider)).put("com.example.ffguide.ui.screens.MemoryMatchViewModel", ((Provider) memoryMatchViewModelProvider)).put("com.example.ffguide.ui.screens.RankingViewModel", ((Provider) rankingViewModelProvider)).put("com.example.ffguide.ui.screens.RecoveryViewModel", ((Provider) recoveryViewModelProvider)).put("com.example.ffguide.ui.screens.ReflexViewModel", ((Provider) reflexViewModelProvider)).put("com.example.ffguide.ui.screens.SensitivityViewModel", ((Provider) sensitivityViewModelProvider)).put("com.example.ffguide.ui.screens.SquadEvolutionViewModel", ((Provider) squadEvolutionViewModelProvider)).put("com.example.ffguide.ui.screens.TargetShooterViewModel", ((Provider) targetShooterViewModelProvider)).put("com.example.ffguide.ui.screens.UnlockViewModel", ((Provider) unlockViewModelProvider)).build();
     }
 
     private static final class SwitchingProvider<T> implements Provider<T> {
@@ -502,34 +517,43 @@ public final class DaggerFFGuideApp_HiltComponents_SingletonC {
           case 1: // com.example.ffguide.ui.screens.DailyRewardViewModel 
           return (T) new DailyRewardViewModel(singletonCImpl.dailyRewardManagerProvider.get());
 
-          case 2: // com.example.ffguide.ui.screens.HomeViewModel 
+          case 2: // com.example.ffguide.ui.screens.DiamondsViewModel 
+          return (T) new DiamondsViewModel(singletonCImpl.adMobManagerProvider.get(), singletonCImpl.pointsManagerProvider.get(), singletonCImpl.unlockManagerProvider.get());
+
+          case 3: // com.example.ffguide.ui.screens.HomeViewModel 
           return (T) new HomeViewModel(singletonCImpl.pointsManagerProvider.get(), singletonCImpl.unlockManagerProvider.get());
 
-          case 3: // com.example.ffguide.ui.screens.LanguageSelectionViewModel 
+          case 4: // com.example.ffguide.ui.screens.LanguageSelectionViewModel 
           return (T) new LanguageSelectionViewModel(singletonCImpl.languageManagerProvider.get());
 
-          case 4: // com.example.ffguide.ui.screens.LootCrateViewModel 
+          case 5: // com.example.ffguide.ui.screens.LootCrateViewModel 
           return (T) new LootCrateViewModel(singletonCImpl.lootCrateManagerProvider.get(), singletonCImpl.pointsManagerProvider.get(), singletonCImpl.adMobManagerProvider.get());
 
-          case 5: // com.example.ffguide.ui.screens.MemoryMatchViewModel 
+          case 6: // com.example.ffguide.ui.screens.MacrosViewModel 
+          return (T) new MacrosViewModel(singletonCImpl.adMobManagerProvider.get());
+
+          case 7: // com.example.ffguide.ui.screens.MemoryMatchViewModel 
           return (T) new MemoryMatchViewModel(singletonCImpl.adMobManagerProvider.get(), singletonCImpl.pointsManagerProvider.get());
 
-          case 6: // com.example.ffguide.ui.screens.RankingViewModel 
-          return (T) new RankingViewModel(singletonCImpl.rankingManagerProvider.get());
+          case 8: // com.example.ffguide.ui.screens.RankingViewModel 
+          return (T) new RankingViewModel(singletonCImpl.rankingManagerProvider.get(), singletonCImpl.adMobManagerProvider.get(), singletonCImpl.pointsManagerProvider.get());
 
-          case 7: // com.example.ffguide.ui.screens.ReflexViewModel 
+          case 9: // com.example.ffguide.ui.screens.RecoveryViewModel 
+          return (T) new RecoveryViewModel(singletonCImpl.adMobManagerProvider.get());
+
+          case 10: // com.example.ffguide.ui.screens.ReflexViewModel 
           return (T) new ReflexViewModel(singletonCImpl.adMobManagerProvider.get());
 
-          case 8: // com.example.ffguide.ui.screens.SensitivityViewModel 
-          return (T) new SensitivityViewModel(singletonCImpl.unlockManagerProvider.get(), singletonCImpl.adMobManagerProvider.get(), singletonCImpl.pointsManagerProvider.get());
+          case 11: // com.example.ffguide.ui.screens.SensitivityViewModel 
+          return (T) new SensitivityViewModel(singletonCImpl.unlockManagerProvider.get(), singletonCImpl.adMobManagerProvider.get());
 
-          case 9: // com.example.ffguide.ui.screens.SquadEvolutionViewModel 
+          case 12: // com.example.ffguide.ui.screens.SquadEvolutionViewModel 
           return (T) new SquadEvolutionViewModel(singletonCImpl.pointsManagerProvider.get(), singletonCImpl.dailyLimitManagerProvider.get(), singletonCImpl.adMobManagerProvider.get());
 
-          case 10: // com.example.ffguide.ui.screens.TargetShooterViewModel 
+          case 13: // com.example.ffguide.ui.screens.TargetShooterViewModel 
           return (T) new TargetShooterViewModel(singletonCImpl.dailyLimitManagerProvider.get(), singletonCImpl.pointsManagerProvider.get(), singletonCImpl.adMobManagerProvider.get());
 
-          case 11: // com.example.ffguide.ui.screens.UnlockViewModel 
+          case 14: // com.example.ffguide.ui.screens.UnlockViewModel 
           return (T) new UnlockViewModel(singletonCImpl.unlockManagerProvider.get(), singletonCImpl.adMobManagerProvider.get());
 
           default: throw new AssertionError(id);
@@ -619,11 +643,11 @@ public final class DaggerFFGuideApp_HiltComponents_SingletonC {
 
     private Provider<DailyRewardManager> dailyRewardManagerProvider;
 
+    private Provider<AdMobManager> adMobManagerProvider;
+
     private Provider<UnlockManager> unlockManagerProvider;
 
     private Provider<LootCrateManager> lootCrateManagerProvider;
-
-    private Provider<AdMobManager> adMobManagerProvider;
 
     private Provider<RankingManager> rankingManagerProvider;
 
@@ -641,16 +665,16 @@ public final class DaggerFFGuideApp_HiltComponents_SingletonC {
       this.languageManagerProvider = DoubleCheck.provider(new SwitchingProvider<LanguageManager>(singletonCImpl, 1));
       this.pointsManagerProvider = DoubleCheck.provider(new SwitchingProvider<PointsManager>(singletonCImpl, 3));
       this.dailyRewardManagerProvider = DoubleCheck.provider(new SwitchingProvider<DailyRewardManager>(singletonCImpl, 2));
-      this.unlockManagerProvider = DoubleCheck.provider(new SwitchingProvider<UnlockManager>(singletonCImpl, 4));
-      this.lootCrateManagerProvider = DoubleCheck.provider(new SwitchingProvider<LootCrateManager>(singletonCImpl, 5));
-      this.adMobManagerProvider = DoubleCheck.provider(new SwitchingProvider<AdMobManager>(singletonCImpl, 6));
+      this.adMobManagerProvider = DoubleCheck.provider(new SwitchingProvider<AdMobManager>(singletonCImpl, 4));
+      this.unlockManagerProvider = DoubleCheck.provider(new SwitchingProvider<UnlockManager>(singletonCImpl, 5));
+      this.lootCrateManagerProvider = DoubleCheck.provider(new SwitchingProvider<LootCrateManager>(singletonCImpl, 6));
       this.rankingManagerProvider = DoubleCheck.provider(new SwitchingProvider<RankingManager>(singletonCImpl, 7));
       this.dailyLimitManagerProvider = DoubleCheck.provider(new SwitchingProvider<DailyLimitManager>(singletonCImpl, 8));
     }
 
     @Override
-    public void injectFFGuideApp(FFGuideApp fFGuideApp) {
-      injectFFGuideApp2(fFGuideApp);
+    public void injectFFGuideApp(FFGuideApp arg0) {
+      injectFFGuideApp2(arg0);
     }
 
     @Override
@@ -701,14 +725,14 @@ public final class DaggerFFGuideApp_HiltComponents_SingletonC {
           case 3: // com.example.ffguide.data.PointsManager 
           return (T) new PointsManager(ApplicationContextModule_ProvideContextFactory.provideContext(singletonCImpl.applicationContextModule));
 
-          case 4: // com.example.ffguide.data.UnlockManager 
+          case 4: // com.example.ffguide.data.AdMobManager 
+          return (T) new AdMobManager(ApplicationContextModule_ProvideContextFactory.provideContext(singletonCImpl.applicationContextModule));
+
+          case 5: // com.example.ffguide.data.UnlockManager 
           return (T) new UnlockManager(ApplicationContextModule_ProvideContextFactory.provideContext(singletonCImpl.applicationContextModule));
 
-          case 5: // com.example.ffguide.data.LootCrateManager 
+          case 6: // com.example.ffguide.data.LootCrateManager 
           return (T) new LootCrateManager(ApplicationContextModule_ProvideContextFactory.provideContext(singletonCImpl.applicationContextModule), singletonCImpl.pointsManagerProvider.get());
-
-          case 6: // com.example.ffguide.data.AdMobManager 
-          return (T) new AdMobManager(ApplicationContextModule_ProvideContextFactory.provideContext(singletonCImpl.applicationContextModule));
 
           case 7: // com.example.ffguide.data.RankingManager 
           return (T) new RankingManager(ApplicationContextModule_ProvideContextFactory.provideContext(singletonCImpl.applicationContextModule));

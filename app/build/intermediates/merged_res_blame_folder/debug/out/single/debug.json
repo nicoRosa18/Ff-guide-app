@@ -1,130 +1,182 @@
 [
     {
-        "merged": "C:\\Users\\Nicolas Garcia\\.gradle\\daemon\\8.5\\com.example.ffguide.app-merged_res-67:\\drawable_skin_cobra.png.flat",
-        "source": "C:\\Users\\Nicolas Garcia\\.gradle\\daemon\\8.5\\com.example.ffguide.app-main-69:\\drawable\\skin_cobra.png"
+        "merged": "com.example.ffguide.app-merged_res-67:/drawable_item_angelic_pants.png.flat",
+        "source": "com.example.ffguide.app-main-69:/drawable/item_angelic_pants.png"
     },
     {
-        "merged": "C:\\Users\\Nicolas Garcia\\.gradle\\daemon\\8.5\\com.example.ffguide.app-merged_res-67:\\drawable_runner_walk_2.png.flat",
-        "source": "C:\\Users\\Nicolas Garcia\\.gradle\\daemon\\8.5\\com.example.ffguide.app-main-69:\\drawable\\runner_walk_2.png"
+        "merged": "com.example.ffguide.app-merged_res-67:/drawable_runner_walk_1.png.flat",
+        "source": "com.example.ffguide.app-main-69:/drawable/runner_walk_1.png"
     },
     {
-        "merged": "C:\\Users\\Nicolas Garcia\\.gradle\\daemon\\8.5\\com.example.ffguide.app-merged_res-67:\\font_ff_font.otf.flat",
-        "source": "C:\\Users\\Nicolas Garcia\\.gradle\\daemon\\8.5\\com.example.ffguide.app-main-69:\\font\\ff_font.otf"
-    },
-    {
-        "merged": "C:\\Users\\Nicolas Garcia\\.gradle\\daemon\\8.5\\com.example.ffguide.app-merged_res-67:\\drawable_ic_launcher_background.xml.flat",
-        "source": "C:\\Users\\Nicolas Garcia\\.gradle\\daemon\\8.5\\com.example.ffguide.app-main-69:\\drawable\\ic_launcher_background.xml"
-    },
-    {
-        "merged": "C:\\Users\\Nicolas Garcia\\.gradle\\daemon\\8.5\\com.example.ffguide.app-merged_res-67:\\drawable_macros.png.flat",
-        "source": "C:\\Users\\Nicolas Garcia\\.gradle\\daemon\\8.5\\com.example.ffguide.app-main-69:\\drawable\\macros.png"
-    },
-    {
-        "merged": "C:\\Users\\Nicolas Garcia\\.gradle\\daemon\\8.5\\com.example.ffguide.app-merged_res-67:\\drawable_vehiculos.png.flat",
-        "source": "C:\\Users\\Nicolas Garcia\\.gradle\\daemon\\8.5\\com.example.ffguide.app-main-69:\\drawable\\vehiculos.png"
+        "merged": "com.example.ffguide.app-merged_res-67:/drawable_ic_launcher_background.xml.flat",
+        "source": "com.example.ffguide.app-main-69:/drawable/ic_launcher_background.xml"
     },
     {
         "merged": "com.example.ffguide.app-merged_res-67:/drawable_logo.png.flat",
         "source": "com.example.ffguide.app-main-69:/drawable/logo.png"
     },
     {
-        "merged": "C:\\Users\\Nicolas Garcia\\.gradle\\daemon\\8.5\\com.example.ffguide.app-merged_res-67:\\drawable_ic_road_stripe.xml.flat",
-        "source": "C:\\Users\\Nicolas Garcia\\.gradle\\daemon\\8.5\\com.example.ffguide.app-main-69:\\drawable\\ic_road_stripe.xml"
+        "merged": "com.example.ffguide.app-merged_res-67:/drawable_game_background.png.flat",
+        "source": "com.example.ffguide.app-main-69:/drawable/game_background.png"
     },
     {
-        "merged": "C:\\Users\\Nicolas Garcia\\.gradle\\daemon\\8.5\\com.example.ffguide.app-merged_res-67:\\drawable_glass_panel.png.flat",
-        "source": "C:\\Users\\Nicolas Garcia\\.gradle\\daemon\\8.5\\com.example.ffguide.app-main-69:\\drawable\\glass_panel.png"
+        "merged": "com.example.ffguide.app-merged_res-67:/drawable_airspeedacebundle.png.flat",
+        "source": "com.example.ffguide.app-main-69:/drawable/airspeedacebundle.png"
     },
     {
-        "merged": "C:\\Users\\Nicolas Garcia\\.gradle\\daemon\\8.5\\com.example.ffguide.app-merged_res-67:\\drawable_diamantes.png.flat",
-        "source": "C:\\Users\\Nicolas Garcia\\.gradle\\daemon\\8.5\\com.example.ffguide.app-main-69:\\drawable\\diamantes.png"
+        "merged": "com.example.ffguide.app-merged_res-67:/drawable_saitamapajama.png.flat",
+        "source": "com.example.ffguide.app-main-69:/drawable/saitamapajama.png"
     },
     {
-        "merged": "C:\\Users\\Nicolas Garcia\\.gradle\\daemon\\8.5\\com.example.ffguide.app-merged_res-67:\\drawable_button_blue.png.flat",
-        "source": "C:\\Users\\Nicolas Garcia\\.gradle\\daemon\\8.5\\com.example.ffguide.app-main-69:\\drawable\\button_blue.png"
+        "merged": "com.example.ffguide.app-merged_res-67:/drawable_bluedracoak.png.flat",
+        "source": "com.example.ffguide.app-main-69:/drawable/bluedracoak.png"
     },
     {
-        "merged": "C:\\Users\\Nicolas Garcia\\.gradle\\daemon\\8.5\\com.example.ffguide.app-merged_res-67:\\drawable_road_texture.png.flat",
-        "source": "C:\\Users\\Nicolas Garcia\\.gradle\\daemon\\8.5\\com.example.ffguide.app-main-69:\\drawable\\road_texture.png"
+        "merged": "com.example.ffguide.app-merged_res-67:/drawable_bundle_criminal_green.png.flat",
+        "source": "com.example.ffguide.app-main-69:/drawable/bundle_criminal_green.png"
     },
     {
-        "merged": "C:\\Users\\Nicolas Garcia\\.gradle\\daemon\\8.5\\com.example.ffguide.app-merged_res-67:\\drawable_game_background.png.flat",
-        "source": "C:\\Users\\Nicolas Garcia\\.gradle\\daemon\\8.5\\com.example.ffguide.app-main-69:\\drawable\\game_background.png"
+        "merged": "com.example.ffguide.app-merged_res-67:/drawable_ump_booyah_day.png.flat",
+        "source": "com.example.ffguide.app-main-69:/drawable/ump_booyah_day.png"
     },
     {
-        "merged": "C:\\Users\\Nicolas Garcia\\.gradle\\daemon\\8.5\\com.example.ffguide.app-merged_res-67:\\drawable_ic_runner.xml.flat",
-        "source": "C:\\Users\\Nicolas Garcia\\.gradle\\daemon\\8.5\\com.example.ffguide.app-main-69:\\drawable\\ic_runner.xml"
+        "merged": "com.example.ffguide.app-merged_res-67:/xml_locales_config.xml.flat",
+        "source": "com.example.ffguide.app-main-69:/xml/locales_config.xml"
     },
     {
-        "merged": "C:\\Users\\Nicolas Garcia\\.gradle\\daemon\\8.5\\com.example.ffguide.app-merged_res-67:\\drawable_personajes.png.flat",
-        "source": "C:\\Users\\Nicolas Garcia\\.gradle\\daemon\\8.5\\com.example.ffguide.app-main-69:\\drawable\\personajes.png"
+        "merged": "com.example.ffguide.app-merged_res-67:/drawable_glass_panel.png.flat",
+        "source": "com.example.ffguide.app-main-69:/drawable/glass_panel.png"
     },
     {
-        "merged": "C:\\Users\\Nicolas Garcia\\.gradle\\daemon\\8.5\\com.example.ffguide.app-merged_res-67:\\drawable_mascotas.png.flat",
-        "source": "C:\\Users\\Nicolas Garcia\\.gradle\\daemon\\8.5\\com.example.ffguide.app-main-69:\\drawable\\mascotas.png"
+        "merged": "com.example.ffguide.app-merged_res-67:/drawable_metal_panel.png.flat",
+        "source": "com.example.ffguide.app-main-69:/drawable/metal_panel.png"
     },
     {
-        "merged": "C:\\Users\\Nicolas Garcia\\.gradle\\daemon\\8.5\\com.example.ffguide.app-merged_res-67:\\drawable_armas.png.flat",
-        "source": "C:\\Users\\Nicolas Garcia\\.gradle\\daemon\\8.5\\com.example.ffguide.app-main-69:\\drawable\\armas.png"
+        "merged": "com.example.ffguide.app-merged_res-67:/drawable_vehiculos.png.flat",
+        "source": "com.example.ffguide.app-main-69:/drawable/vehiculos.png"
     },
     {
-        "merged": "C:\\Users\\Nicolas Garcia\\.gradle\\daemon\\8.5\\com.example.ffguide.app-merged_res-67:\\drawable_gate_green.png.flat",
-        "source": "C:\\Users\\Nicolas Garcia\\.gradle\\daemon\\8.5\\com.example.ffguide.app-main-69:\\drawable\\gate_green.png"
+        "merged": "com.example.ffguide.app-merged_res-67:/font_ff_font.otf.flat",
+        "source": "com.example.ffguide.app-main-69:/font/ff_font.otf"
     },
     {
-        "merged": "C:\\Users\\Nicolas Garcia\\.gradle\\daemon\\8.5\\com.example.ffguide.app-merged_res-67:\\drawable_metal_panel.png.flat",
-        "source": "C:\\Users\\Nicolas Garcia\\.gradle\\daemon\\8.5\\com.example.ffguide.app-main-69:\\drawable\\metal_panel.png"
+        "merged": "com.example.ffguide.app-merged_res-67:/drawable_shadowearth.png.flat",
+        "source": "com.example.ffguide.app-main-69:/drawable/shadowearth.png"
     },
     {
-        "merged": "C:\\Users\\Nicolas Garcia\\.gradle\\daemon\\8.5\\com.example.ffguide.app-merged_res-67:\\drawable_gate_red.png.flat",
-        "source": "C:\\Users\\Nicolas Garcia\\.gradle\\daemon\\8.5\\com.example.ffguide.app-main-69:\\drawable\\gate_red.png"
+        "merged": "com.example.ffguide.app-merged_res-67:/drawable_button_blue.png.flat",
+        "source": "com.example.ffguide.app-main-69:/drawable/button_blue.png"
     },
     {
-        "merged": "C:\\Users\\Nicolas Garcia\\.gradle\\daemon\\8.5\\com.example.ffguide.app-merged_res-67:\\xml_data_extraction_rules.xml.flat",
-        "source": "C:\\Users\\Nicolas Garcia\\.gradle\\daemon\\8.5\\com.example.ffguide.app-main-69:\\xml\\data_extraction_rules.xml"
+        "merged": "com.example.ffguide.app-merged_res-67:/drawable_ic_road_stripe.xml.flat",
+        "source": "com.example.ffguide.app-main-69:/drawable/ic_road_stripe.xml"
     },
     {
-        "merged": "C:\\Users\\Nicolas Garcia\\.gradle\\daemon\\8.5\\com.example.ffguide.app-merged_res-67:\\drawable_app_bg.png.flat",
-        "source": "C:\\Users\\Nicolas Garcia\\.gradle\\daemon\\8.5\\com.example.ffguide.app-main-69:\\drawable\\app_bg.png"
+        "merged": "com.example.ffguide.app-merged_res-67:/drawable_armas.png.flat",
+        "source": "com.example.ffguide.app-main-69:/drawable/armas.png"
     },
     {
-        "merged": "C:\\Users\\Nicolas Garcia\\.gradle\\daemon\\8.5\\com.example.ffguide.app-merged_res-67:\\drawable_obstacle_spikes.png.flat",
-        "source": "C:\\Users\\Nicolas Garcia\\.gradle\\daemon\\8.5\\com.example.ffguide.app-main-69:\\drawable\\obstacle_spikes.png"
+        "merged": "com.example.ffguide.app-merged_res-67:/drawable_sensibilidad.png.flat",
+        "source": "com.example.ffguide.app-main-69:/drawable/sensibilidad.png"
     },
     {
-        "merged": "C:\\Users\\Nicolas Garcia\\.gradle\\daemon\\8.5\\com.example.ffguide.app-merged_res-67:\\drawable_dailyrewards.png.flat",
-        "source": "C:\\Users\\Nicolas Garcia\\.gradle\\daemon\\8.5\\com.example.ffguide.app-main-69:\\drawable\\dailyrewards.png"
+        "merged": "com.example.ffguide.app-merged_res-67:/drawable_personajes.png.flat",
+        "source": "com.example.ffguide.app-main-69:/drawable/personajes.png"
     },
     {
-        "merged": "C:\\Users\\Nicolas Garcia\\.gradle\\daemon\\8.5\\com.example.ffguide.app-merged_res-67:\\drawable_runner_walk_1.png.flat",
-        "source": "C:\\Users\\Nicolas Garcia\\.gradle\\daemon\\8.5\\com.example.ffguide.app-main-69:\\drawable\\runner_walk_1.png"
+        "merged": "com.example.ffguide.app-merged_res-67:/drawable_kord_killspark_shinobi.png.flat",
+        "source": "com.example.ffguide.app-main-69:/drawable/kord_killspark_shinobi.png"
     },
     {
-        "merged": "C:\\Users\\Nicolas Garcia\\.gradle\\daemon\\8.5\\com.example.ffguide.app-merged_res-67:\\xml_backup_rules.xml.flat",
-        "source": "C:\\Users\\Nicolas Garcia\\.gradle\\daemon\\8.5\\com.example.ffguide.app-main-69:\\xml\\backup_rules.xml"
+        "merged": "com.example.ffguide.app-merged_res-67:/drawable_gate_green.png.flat",
+        "source": "com.example.ffguide.app-main-69:/drawable/gate_green.png"
     },
     {
-        "merged": "C:\\Users\\Nicolas Garcia\\.gradle\\daemon\\8.5\\com.example.ffguide.app-merged_res-67:\\drawable_button_red.png.flat",
-        "source": "C:\\Users\\Nicolas Garcia\\.gradle\\daemon\\8.5\\com.example.ffguide.app-main-69:\\drawable\\button_red.png"
+        "merged": "com.example.ffguide.app-merged_res-67:/drawable_road_texture.png.flat",
+        "source": "com.example.ffguide.app-main-69:/drawable/road_texture.png"
     },
     {
-        "merged": "C:\\Users\\Nicolas Garcia\\.gradle\\daemon\\8.5\\com.example.ffguide.app-merged_res-67:\\drawable_sensibilidad.png.flat",
-        "source": "C:\\Users\\Nicolas Garcia\\.gradle\\daemon\\8.5\\com.example.ffguide.app-main-69:\\drawable\\sensibilidad.png"
+        "merged": "com.example.ffguide.app-merged_res-67:/drawable_m4a1_genos.png.flat",
+        "source": "com.example.ffguide.app-main-69:/drawable/m4a1_genos.png"
     },
     {
-        "merged": "C:\\Users\\Nicolas Garcia\\.gradle\\daemon\\8.5\\com.example.ffguide.app-merged_res-67:\\xml_locales_config.xml.flat",
-        "source": "C:\\Users\\Nicolas Garcia\\.gradle\\daemon\\8.5\\com.example.ffguide.app-main-69:\\xml\\locales_config.xml"
+        "merged": "com.example.ffguide.app-merged_res-67:/drawable_button_red.png.flat",
+        "source": "com.example.ffguide.app-main-69:/drawable/button_red.png"
     },
     {
-        "merged": "C:\\Users\\Nicolas Garcia\\.gradle\\daemon\\8.5\\com.example.ffguide.app-merged_res-67:\\drawable_ranking_widget.png.flat",
-        "source": "C:\\Users\\Nicolas Garcia\\.gradle\\daemon\\8.5\\com.example.ffguide.app-main-69:\\drawable\\ranking_widget.png"
+        "merged": "com.example.ffguide.app-merged_res-67:/drawable_mascotas.png.flat",
+        "source": "com.example.ffguide.app-main-69:/drawable/mascotas.png"
     },
     {
-        "merged": "C:\\Users\\Nicolas Garcia\\.gradle\\daemon\\8.5\\com.example.ffguide.app-merged_res-67:\\drawable_skins.png.flat",
-        "source": "C:\\Users\\Nicolas Garcia\\.gradle\\daemon\\8.5\\com.example.ffguide.app-main-69:\\drawable\\skins.png"
+        "merged": "com.example.ffguide.app-merged_res-67:/drawable_gate_red.png.flat",
+        "source": "com.example.ffguide.app-main-69:/drawable/gate_red.png"
     },
     {
-        "merged": "C:\\Users\\Nicolas Garcia\\.gradle\\daemon\\8.5\\com.example.ffguide.app-merged_res-67:\\drawable_minijuegos.png.flat",
-        "source": "C:\\Users\\Nicolas Garcia\\.gradle\\daemon\\8.5\\com.example.ffguide.app-main-69:\\drawable\\minijuegos.png"
+        "merged": "com.example.ffguide.app-merged_res-67:/drawable_aug_quantic_unknown.png.flat",
+        "source": "com.example.ffguide.app-main-69:/drawable/aug_quantic_unknown.png"
+    },
+    {
+        "merged": "com.example.ffguide.app-merged_res-67:/drawable_app_bg.png.flat",
+        "source": "com.example.ffguide.app-main-69:/drawable/app_bg.png"
+    },
+    {
+        "merged": "com.example.ffguide.app-merged_res-67:/drawable_ranking_widget.png.flat",
+        "source": "com.example.ffguide.app-main-69:/drawable/ranking_widget.png"
+    },
+    {
+        "merged": "com.example.ffguide.app-merged_res-67:/drawable_runner_walk_2.png.flat",
+        "source": "com.example.ffguide.app-main-69:/drawable/runner_walk_2.png"
+    },
+    {
+        "merged": "com.example.ffguide.app-merged_res-67:/drawable_dailyrewards.png.flat",
+        "source": "com.example.ffguide.app-main-69:/drawable/dailyrewards.png"
+    },
+    {
+        "merged": "com.example.ffguide.app-merged_res-67:/drawable_diamantes.png.flat",
+        "source": "com.example.ffguide.app-main-69:/drawable/diamantes.png"
+    },
+    {
+        "merged": "com.example.ffguide.app-merged_res-67:/drawable_minijuegos.png.flat",
+        "source": "com.example.ffguide.app-main-69:/drawable/minijuegos.png"
+    },
+    {
+        "merged": "com.example.ffguide.app-merged_res-67:/xml_data_extraction_rules.xml.flat",
+        "source": "com.example.ffguide.app-main-69:/xml/data_extraction_rules.xml"
+    },
+    {
+        "merged": "com.example.ffguide.app-merged_res-67:/drawable_redcriminalbundle.png.flat",
+        "source": "com.example.ffguide.app-main-69:/drawable/redcriminalbundle.png"
+    },
+    {
+        "merged": "com.example.ffguide.app-merged_res-67:/drawable_skin_cobra.png.flat",
+        "source": "com.example.ffguide.app-main-69:/drawable/skin_cobra.png"
+    },
+    {
+        "merged": "com.example.ffguide.app-merged_res-67:/drawable_hiphopbundle.png.flat",
+        "source": "com.example.ffguide.app-main-69:/drawable/hiphopbundle.png"
+    },
+    {
+        "merged": "com.example.ffguide.app-merged_res-67:/drawable_ic_runner.xml.flat",
+        "source": "com.example.ffguide.app-main-69:/drawable/ic_runner.xml"
+    },
+    {
+        "merged": "com.example.ffguide.app-merged_res-67:/xml_backup_rules.xml.flat",
+        "source": "com.example.ffguide.app-main-69:/xml/backup_rules.xml"
+    },
+    {
+        "merged": "com.example.ffguide.app-merged_res-67:/drawable_skins.png.flat",
+        "source": "com.example.ffguide.app-main-69:/drawable/skins.png"
+    },
+    {
+        "merged": "com.example.ffguide.app-merged_res-67:/drawable_macros.png.flat",
+        "source": "com.example.ffguide.app-main-69:/drawable/macros.png"
+    },
+    {
+        "merged": "com.example.ffguide.app-merged_res-67:/drawable_bundle_sakura.png.flat",
+        "source": "com.example.ffguide.app-main-69:/drawable/bundle_sakura.png"
+    },
+    {
+        "merged": "com.example.ffguide.app-merged_res-67:/drawable_obstacle_spikes.png.flat",
+        "source": "com.example.ffguide.app-main-69:/drawable/obstacle_spikes.png"
     }
 ]

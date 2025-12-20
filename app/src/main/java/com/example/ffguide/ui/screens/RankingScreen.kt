@@ -25,16 +25,26 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.input.KeyboardType
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.platform.LocalContext
 import com.example.ffguide.R
+import com.example.ffguide.data.RankingUser
 import androidx.lifecycle.ViewModel
 import androidx.hilt.navigation.compose.hiltViewModel
 import dagger.hilt.android.lifecycle.HiltViewModel
 import javax.inject.Inject
 import com.example.ffguide.data.RankingManager
+import com.example.ffguide.data.AdMobManager
+import com.example.ffguide.data.PointsManager
+import android.app.Activity
+import androidx.lifecycle.viewModelScope
+import kotlinx.coroutines.flow.StateFlow
+import kotlinx.coroutines.launch
 
 @HiltViewModel
 class RankingViewModel @Inject constructor(
-    private val rankingManager: RankingManager
+    private val rankingManager: RankingManager,
+    private val adMobManager: AdMobManager,
+    private val pointsManager: PointsManager
 ) : ViewModel() {
     // Expose registration state
     var isRegistered by mutableStateOf(rankingManager.isRegistered())
@@ -42,11 +52,31 @@ class RankingViewModel @Inject constructor(
         
     var username by mutableStateOf(rankingManager.getUsername())
         private set
+    
+    val points: StateFlow<Int> = pointsManager.points
+    
+    // Dynamic ranking data
+    val dynamicUsers = rankingManager.getDynamicRanking()
+    val weekInfo = rankingManager.getCurrentWeekInfo()
+
+    init {
+        adMobManager.loadRewardedAd()
+    }
 
     fun register(name: String, email: String) {
         rankingManager.registerUser(name, email)
         isRegistered = true
         username = name
+    }
+    
+    fun watchAdForPoints(activity: Activity) {
+        adMobManager.showRewardedAd(activity) {
+            viewModelScope.launch {
+                // Random points between 25 and 50
+                val earnedPoints = (25..50).random()
+                pointsManager.earnPoints(earnedPoints)
+            }
+        }
     }
 }
 
@@ -82,6 +112,7 @@ fun RankingScreen(
             )
         } else {
             FullRankingList(
+                viewModel = viewModel,
                 currentUser = viewModel.username,
                 onNavigateBack = onNavigateBack
             )
@@ -203,18 +234,15 @@ fun RegistrationForm(
 
 @Composable
 fun FullRankingList(
+    viewModel: RankingViewModel,
     currentUser: String,
     onNavigateBack: () -> Unit
 ) {
-    val mockUsers = listOf(
-        RankingUser(1, "ProPlayer_99", 15420, true),
-        RankingUser(2, "MasterFF", 14850, true),
-        RankingUser(3, "KellyFan", 13200, false),
-        RankingUser(4, "HeadshotKing", 12100, false),
-        RankingUser(5, "BooyahMaster", 11500, false),
-        // Add current user to the list for demo
-        RankingUser(156, currentUser, 0, false)
-    )
+    val context = LocalContext.current
+    val points by viewModel.points.collectAsState()
+    
+    // Use dynamic users from ViewModel and include the current user
+    val mockUsers = viewModel.dynamicUsers + RankingUser(156, currentUser, points, false)
 
     Column(
         modifier = Modifier
@@ -236,7 +264,7 @@ fun FullRankingList(
                     fontWeight = FontWeight.Bold
                 )
                 Text(
-                    text = stringResource(R.string.ranking_season_info),
+                    text = viewModel.weekInfo,
                     style = MaterialTheme.typography.bodySmall,
                     color = Color.White.copy(alpha = 0.7f)
                 )
@@ -279,6 +307,38 @@ fun FullRankingList(
                     )
                 }
             }
+        }
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        // Watch Ad to Earn Points Button
+        Button(
+            onClick = {
+                if (context is Activity) {
+                    viewModel.watchAdForPoints(context)
+                }
+            },
+            modifier = Modifier
+                .fillMaxWidth()
+                .height(56.dp),
+            colors = ButtonDefaults.buttonColors(
+                containerColor = Color(0xFF00FF88)
+            ),
+            shape = RoundedCornerShape(12.dp)
+        ) {
+            Icon(
+                imageVector = Icons.Default.Star,
+                contentDescription = null,
+                tint = Color.Black,
+                modifier = Modifier.size(24.dp)
+            )
+            Spacer(modifier = Modifier.width(8.dp))
+            Text(
+                text = stringResource(R.string.watch_ad_earn_points),
+                fontWeight = FontWeight.Bold,
+                color = Color.Black,
+                fontSize = 16.sp
+            )
         }
 
         Spacer(modifier = Modifier.height(24.dp))

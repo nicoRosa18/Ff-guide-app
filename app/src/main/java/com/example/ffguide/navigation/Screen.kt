@@ -7,6 +7,7 @@ sealed class Screen(val route: String) {
     object Ranking : Screen("ranking")
     object Diamonds : Screen("diamonds")
     object Macros : Screen("macros")
+    object Recovery : Screen("recovery")
     object Weapons : Screen("weapons")
     object Skins : Screen("skins")
     object MiniGames : Screen("mini_games")

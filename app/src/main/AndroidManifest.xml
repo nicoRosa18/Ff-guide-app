@@ -19,10 +19,26 @@
         android:localeConfig="@xml/locales_config"
         tools:targetApi="31">
         
-        <!-- AdMob App ID (Test ID) -->
+        <!-- AdMob App ID -->
         <meta-data
             android:name="com.google.android.gms.ads.APPLICATION_ID"
-            android:value="ca-app-pub-3940256099942544~3347511713"/>
+            android:value="@string/admob_app_id"/>
+
+        <meta-data
+            android:name="com.example.ffguide.BANNER_AD_UNIT_ID"
+            android:value="@string/ad_unit_id_banner"/>
+        
+        <meta-data
+            android:name="com.example.ffguide.INTERSTITIAL_AD_UNIT_ID"
+            android:value="@string/ad_unit_id_interstitial"/>
+        
+        <meta-data
+            android:name="com.example.ffguide.REWARDED_AD_UNIT_ID"
+            android:value="@string/ad_unit_id_rewarded"/>
+        
+        <meta-data
+            android:name="com.example.ffguide.APP_OPEN_AD_UNIT_ID"
+            android:value="@string/ad_unit_id_app_open"/>
 
         <activity
             android:name=".MainActivity"

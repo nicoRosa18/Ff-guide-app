@@ -4,6 +4,7 @@ import android.app.Activity
 import android.app.Application
 import android.content.Context
 import android.os.Bundle
+import android.util.Log
 import androidx.lifecycle.DefaultLifecycleObserver
 import androidx.lifecycle.LifecycleOwner
 import androidx.lifecycle.ProcessLifecycleOwner
@@ -38,10 +39,17 @@ class AppOpenAdManager @Inject constructor(
         }
 
         isLoadingAd = true
+        val adUnitId = AdConfig.APP_OPEN_AD_UNIT_ID
+        
+        if (adUnitId.isEmpty()) {
+            isLoadingAd = false
+            return
+        }
+
         val request = AdRequest.Builder().build()
         AppOpenAd.load(
             context,
-            AdConfig.APP_OPEN_AD_UNIT_ID,
+            adUnitId,
             request,
             object : AppOpenAd.AppOpenAdLoadCallback() {
                 override fun onAdLoaded(ad: AppOpenAd) {
@@ -113,6 +121,8 @@ class AppOpenAdManager @Inject constructor(
     override fun onActivityStopped(activity: Activity) {}
     override fun onActivitySaveInstanceState(activity: Activity, outState: Bundle) {}
     override fun onActivityDestroyed(activity: Activity) {
-        currentActivity = null
+        if (currentActivity == activity) {
+            currentActivity = null
+        }
     }
 }

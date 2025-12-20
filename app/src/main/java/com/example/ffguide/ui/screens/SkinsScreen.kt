@@ -46,12 +46,40 @@ class UnlockViewModel @Inject constructor(
 
     // Mock Data for Layout
     val items = listOf(
-        UnlockableItem("skin_cobra", com.example.ffguide.R.string.skin_cobra_name, com.example.ffguide.R.string.skin_cobra_desc, ContentType.GUN_SKIN, Rarity.LEGENDARY, 20, com.example.ffguide.R.drawable.skin_cobra),
+        // Gun Skins
+        UnlockableItem("skin_cobra", com.example.ffguide.R.string.skin_cobra_name, com.example.ffguide.R.string.skin_cobra_desc, ContentType.GUN_SKIN, Rarity.LEGENDARY, 30, com.example.ffguide.R.drawable.skin_cobra),
         UnlockableItem("skin_draco", com.example.ffguide.R.string.skin_draco_name, com.example.ffguide.R.string.skin_draco_desc, ContentType.GUN_SKIN, Rarity.MYTHIC, 30),
-        UnlockableItem("bundle_crimson", com.example.ffguide.R.string.bundle_crimson_name, com.example.ffguide.R.string.bundle_crimson_desc, ContentType.BUNDLE, Rarity.RARE, 15),
-        UnlockableItem("bundle_sakura", com.example.ffguide.R.string.bundle_sakura_name, com.example.ffguide.R.string.bundle_sakura_desc, ContentType.BUNDLE, Rarity.EPIC, 25),
-        UnlockableItem("emote_lol", com.example.ffguide.R.string.emote_lol_name, com.example.ffguide.R.string.emote_lol_desc, ContentType.EMOTE, Rarity.RARE, 10),
-        UnlockableItem("emote_cobra", com.example.ffguide.R.string.emote_cobra_name, com.example.ffguide.R.string.emote_cobra_desc, ContentType.EMOTE, Rarity.LEGENDARY, 15)
+        UnlockableItem("skin_megalodon", com.example.ffguide.R.string.skin_megalodon_name, com.example.ffguide.R.string.skin_megalodon_desc, ContentType.GUN_SKIN, Rarity.LEGENDARY, 30),
+        UnlockableItem("skin_mp40_poker", com.example.ffguide.R.string.skin_mp40_poker_name, com.example.ffguide.R.string.skin_mp40_poker_desc, ContentType.GUN_SKIN, Rarity.EPIC, 30),
+        UnlockableItem("skin_blue_draco", com.example.ffguide.R.string.skin_blue_draco_name, com.example.ffguide.R.string.skin_blue_draco_desc, ContentType.GUN_SKIN, Rarity.LEGENDARY, 45, com.example.ffguide.R.drawable.bluedracoak),
+        UnlockableItem("skin_aug_quantic", com.example.ffguide.R.string.skin_aug_quantic_name, com.example.ffguide.R.string.skin_aug_quantic_desc, ContentType.GUN_SKIN, Rarity.MYTHIC, 45, com.example.ffguide.R.drawable.aug_quantic_unknown),
+        UnlockableItem("skin_ump_booyah", com.example.ffguide.R.string.skin_ump_booyah_name, com.example.ffguide.R.string.skin_ump_booyah_desc, ContentType.GUN_SKIN, Rarity.EPIC, 45, com.example.ffguide.R.drawable.ump_booyah_day),
+        UnlockableItem("skin_kord_killspark", com.example.ffguide.R.string.skin_kord_killspark_name, com.example.ffguide.R.string.skin_kord_killspark_desc, ContentType.GUN_SKIN, Rarity.LEGENDARY, 45, com.example.ffguide.R.drawable.kord_killspark_shinobi),
+        
+        // Bundles (Legacy)
+        UnlockableItem("bundle_sakura", com.example.ffguide.R.string.bundle_sakura_name, com.example.ffguide.R.string.bundle_sakura_desc, ContentType.BUNDLE, Rarity.EPIC, 45, com.example.ffguide.R.drawable.bundle_sakura),
+        UnlockableItem("bundle_hiphop", com.example.ffguide.R.string.bundle_hiphop_name, com.example.ffguide.R.string.bundle_hiphop_desc, ContentType.BUNDLE, Rarity.MYTHIC, 45, com.example.ffguide.R.drawable.hiphopbundle),
+        
+        // Bundles (Wiki Expanded)
+        UnlockableItem("bundle_criminal_red", com.example.ffguide.R.string.bundle_criminal_red_name, com.example.ffguide.R.string.bundle_criminal_red_desc, ContentType.BUNDLE, Rarity.LEGENDARY, 45, com.example.ffguide.R.drawable.redcriminalbundle),
+        UnlockableItem("bundle_criminal_green", com.example.ffguide.R.string.bundle_criminal_green_name, com.example.ffguide.R.string.bundle_criminal_green_desc, ContentType.BUNDLE, Rarity.MYTHIC, 50, com.example.ffguide.R.drawable.bundle_criminal_green),
+        UnlockableItem("item_angelic_pants", com.example.ffguide.R.string.item_angelic_pants_name, com.example.ffguide.R.string.item_angelic_pants_desc, ContentType.BUNDLE, Rarity.LEGENDARY, 45, com.example.ffguide.R.drawable.item_angelic_pants),
+        UnlockableItem("bundle_saitama_pajamas", com.example.ffguide.R.string.bundle_saitama_pajamas_name, com.example.ffguide.R.string.bundle_saitama_pajamas_desc, ContentType.BUNDLE, Rarity.EPIC, 45, com.example.ffguide.R.drawable.saitamapajama),
+        UnlockableItem("bundle_airspeed_ace", com.example.ffguide.R.string.bundle_airspeed_ace_name, com.example.ffguide.R.string.bundle_airspeed_ace_desc, ContentType.BUNDLE, Rarity.RARE, 45, com.example.ffguide.R.drawable.airspeedacebundle),
+        UnlockableItem("bundle_shadow_earthshaker", com.example.ffguide.R.string.bundle_shadow_earthshaker_name, com.example.ffguide.R.string.bundle_shadow_earthshaker_desc, ContentType.BUNDLE, Rarity.RARE, 45, com.example.ffguide.R.drawable.shadowearth),
+        UnlockableItem("bundle_hiphop_angel", com.example.ffguide.R.string.bundle_hiphop_angel_name, com.example.ffguide.R.string.bundle_hiphop_angel_desc, ContentType.BUNDLE, Rarity.EPIC, 45),
+        UnlockableItem("bundle_amber_megacypher", com.example.ffguide.R.string.bundle_amber_megacypher_name, com.example.ffguide.R.string.bundle_amber_megacypher_desc, ContentType.BUNDLE, Rarity.LEGENDARY, 45),
+        UnlockableItem("bundle_amplified_bassrock", com.example.ffguide.R.string.bundle_amplified_bassrock_name, com.example.ffguide.R.string.bundle_amplified_bassrock_desc, ContentType.BUNDLE, Rarity.EPIC, 45),
+        UnlockableItem("bundle_blue_dino", com.example.ffguide.R.string.bundle_blue_dino_name, com.example.ffguide.R.string.bundle_blue_dino_desc, ContentType.BUNDLE, Rarity.RARE, 45),
+        UnlockableItem("bundle_arctic_blue", com.example.ffguide.R.string.bundle_arctic_blue_name, com.example.ffguide.R.string.bundle_arctic_blue_desc, ContentType.BUNDLE, Rarity.RARE, 45),
+        UnlockableItem("bundle_breakdancer", com.example.ffguide.R.string.bundle_breakdancer_name, com.example.ffguide.R.string.bundle_breakdancer_desc, ContentType.BUNDLE, Rarity.EPIC, 45),
+        UnlockableItem("bundle_street_boy", com.example.ffguide.R.string.bundle_street_boy_name, com.example.ffguide.R.string.bundle_street_boy_desc, ContentType.BUNDLE, Rarity.RARE, 45),
+        
+        // Emotes
+        UnlockableItem("emote_lol", com.example.ffguide.R.string.emote_lol_name, com.example.ffguide.R.string.emote_lol_desc, ContentType.EMOTE, Rarity.RARE, 25),
+        UnlockableItem("emote_flowers", com.example.ffguide.R.string.emote_flowers_name, com.example.ffguide.R.string.emote_flowers_desc, ContentType.EMOTE, Rarity.EPIC, 25),
+        UnlockableItem("emote_cobra", com.example.ffguide.R.string.emote_cobra_name, com.example.ffguide.R.string.emote_cobra_desc, ContentType.EMOTE, Rarity.LEGENDARY, 25),
+        UnlockableItem("emote_threaten", com.example.ffguide.R.string.emote_threaten_name, com.example.ffguide.R.string.emote_threaten_desc, ContentType.EMOTE, Rarity.RARE, 25)
     )
 
     fun requestUnlock(activity: Activity, itemId: String) {

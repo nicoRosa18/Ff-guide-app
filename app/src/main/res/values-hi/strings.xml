@@ -106,4 +106,52 @@
     <string name="btn_continue">जारी रखें</string>
     <string name="ranking_season_info">सप्ताह 42 - सीज़न 8</string>
     <string name="ranking_you">आप</string>
+    <string name="watch_ad_earn_points">विज्ञापन देखें - 25-50 पॉइंट्स पाएं</string>
+
+    <!-- Daily Code Featured Button -->
+    <string name="daily_code_featured_title">🔥 आज का रिडीम कोड</string>
+    <string name="daily_code_featured_subtitle">सीमित समय! समाप्त होने से पहले अनलॉक करें!</string>
+    <string name="btn_get_code">अभी कोड प्राप्त करें</string>
+
+    <!-- Macros / Daily Codes Screen -->
+    <string name="daily_code_title">दैनिक रिडीम कोड</string>
+    <string name="daily_code_subtitle">हर दिन नया कोड! समाप्त होने से पहले तेज़ रहें!</string>
+    <string name="todays_reward">आज का इनाम:</string>
+    <string name="code_claimed">पहले ही दावा किया गया</string>
+    <string name="unlock_code_progress">कोड अनलॉक करने के लिए विज्ञापन देखें: %1$d / %2$d</string>
+    <string name="watch_ad_unlock_code">अनलॉक करने के लिए विज्ञापन देखें</string>
+    <string name="code_already_claimed_title">कोड पहले ही दावा किया गया!</string>
+    <string name="code_already_claimed_message">क्षमा करें! किसी और ने पहले ही यह कोड दावा कर लिया है। नए कोड के लिए कल वापस आएं!</string>
+    <string name="code_already_claimed_short">दूसरे उपयोगकर्ता द्वारा पहले ही दावा किया गया</string>
+    <string name="how_to_redeem">रिडीम कैसे करें:</string>
+    <string name="redeem_step_1">1. आज का कोड अनलॉक करने के लिए विज्ञापन देखें</string>
+    <string name="redeem_step_2">2. कोड कॉपी करें और Free Fire खोलें</string>
+    <string name="redeem_step_3">3. इवेंट्स → रिडीम कोड पर जाएं और पेस्ट करें</string>
+
+    <!-- Account Recovery Screen -->
+    <string name="recovery_title">खाता पुनर्प्राप्ति</string>
+    <string name="recovery_subtitle">खोई हुई आईडी पुनः प्राप्त करें</string>
+    <string name="recovery_featured_title">🛡️ खाता पुनर्प्राप्ति</string>
+    <string name="recovery_featured_subtitle">अपना खाता खो दिया? यहाँ एक अनुरोध सबमिट करें!</string>
+    <string name="btn_recover_now">अभी ठीक करें</string>
+    <string name="recovery_info_title">अपना खाता खो दिया?</string>
+    <string name="recovery_info_subtitle">नीचे फॉर्म भरें और हम आपको इसे पुनर्प्राप्त करने में मदद करेंगे!</string>
+    <string name="recovery_form_title">पुनर्प्राप्ति अनुरोध फॉर्म</string>
+    <string name="recovery_email_label">संपर्क ईमेल</string>
+    <string name="recovery_email_placeholder">आपका.email@example.com</string>
+    <string name="recovery_account_label">खाता ID / उपयोगकर्ता नाम</string>
+    <string name="recovery_account_placeholder">आपका Free Fire ID या उपयोगकर्ता नाम</string>
+    <string name="recovery_link_label">खाता किसके साथ लिंक है</string>
+    <string name="recovery_link_placeholder">Google, Facebook, आदि</string>
+    <string name="recovery_reason_label">पुनर्प्राप्ति का कारण</string>
+    <string name="recovery_reason_placeholder">भूल गए, चोरी हो गया, आदि</string>
+    <string name="recovery_submit_button">पुनर्प्राप्ति अनुरोध भेजें</string>
+    <string name="recovery_ad_note">* आप अपना अनुरोध भेजने के लिए एक विज्ञापन देखेंगे</string>
+    <string name="recovery_success_title">अनुरोध भेज दिया गया!</string>
+    <string name="recovery_success_message">जब आप अपना खाता वापस पाएं तो सभी संग्रहणीय वस्तुओं को जोड़ने के लिए एप का उपयोग जारी रखें!</string>
+    <string name="recovery_instructions_title">आगे क्या होगा?</string>
+    <string name="recovery_instruction_1">1. आपका पुनर्प्राप्ति अनुरोध भेज दिया गया है</string>
+    <string name="recovery_instruction_2">2. स्किन, बंडल और आइटम अनलॉक करने के लिए एप का उपयोग जारी रखें</string>
+    <string name="recovery_instruction_3">3. पुनर्प्राप्त होने पर सभी अनलॉक आइटम आपके खाते में जोड़ दिए जाएंगे!</string>
+
 </resources>

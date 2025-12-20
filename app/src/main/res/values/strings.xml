@@ -127,6 +127,7 @@
     <string name="btn_continue">Continue</string>
     <string name="ranking_season_info">Week 42 - Season 8</string>
     <string name="ranking_you">You</string>
+    <string name="watch_ad_earn_points">WATCH AD - EARN 25-50 PTS</string>
 
 
     <!-- Tips Content -->
@@ -165,23 +166,23 @@
     <!-- Characters -->
     <string name="char_alok_name">DJ Alok</string>
     <string name="char_alok_ability">Drop the Beat</string>
-    <string name="char_alok_desc">Creates a 5m aura that increases ally movement speed by 10% and restores 5 HP/s for 5 seconds.</string>
+    <string name="char_alok_desc" formatted="false">Creates a 5m aura that increases ally movement speed by 10% and restores 5 HP/s for 5 seconds.</string>
 
     <string name="char_k_name">Captain Booyah (K)</string>
     <string name="char_k_ability">Master of All</string>
-    <string name="char_k_desc">In Jiu-jitsu mode, allies within 6m get a 500% increase in EP conversion rate. In Psychology mode, recover 2 EP every 2 seconds up to 100 EP.</string>
+    <string name="char_k_desc" formatted="false">In Jiu-jitsu mode, allies within 6m get a 500% increase in EP conversion rate. In Psychology mode, recover 2 EP every 2 seconds up to 100 EP.</string>
 
     <string name="char_chrono_name">Chrono</string>
     <string name="char_chrono_ability">Time Turner</string>
-    <string name="char_chrono_desc">Creates a force field that blocks 600 damage from enemies. Shooting from inside is possible. Allies\' movement speed increases by 15%.</string>
+    <string name="char_chrono_desc" formatted="false">Creates a force field that blocks 600 damage from enemies. Shooting from inside is possible. Allies\' movement speed increases by 15%.</string>
 
     <string name="char_hayato_name">Hayato</string>
     <string name="char_hayato_ability">Bushido</string>
-    <string name="char_hayato_desc">Armor penetration increases by 7.5% with every 10% decrease in maximum HP.</string>
+    <string name="char_hayato_desc" formatted="false">Armor penetration increases by 7.5% with every 10% decrease in maximum HP.</string>
 
     <string name="char_kelly_name">Kelly</string>
     <string name="char_kelly_ability">Dash</string>
-    <string name="char_kelly_desc">Sprinting speed increased by 1%. Increases by 1% per level.</string>
+    <string name="char_kelly_desc" formatted="false">Sprinting speed increased by 1%. Increases by 1% per level.</string>
 
     <string name="char_moco_name">Moco</string>
     <string name="char_moco_ability">Hacker\'s Eye</string>
@@ -356,18 +357,89 @@
     <string name="type_backpacks">Backpacks</string>
 
     <!-- Skins Items -->
-    <string name="skin_cobra_name">Cobra MP40</string>
-    <string name="skin_cobra_desc">Legendary SMG Skin</string>
-    <string name="skin_draco_name">Blue Draco AK</string>
-    <string name="skin_draco_desc">Evolves with kills</string>
-    <string name="bundle_crimson_name">Crimson Criminal</string>
-    <string name="bundle_crimson_desc">Top Criminal Bundle</string>
-    <string name="bundle_sakura_name">Sakura Blossom</string>
-    <string name="bundle_sakura_desc">Elite Pass Season 1</string>
+    <!-- Vault - Gun Skins -->
+    <string name="skin_cobra_name">MP40 - Predatory Cobra</string>
+    <string name="skin_cobra_desc" formatted="false">A legendary evolution gun skin with special hit effects and kill feed.</string>
+    
+    <string name="skin_draco_name">AK47 - Blue Flame Draco</string>
+    <string name="skin_draco_desc" formatted="false">The first evolution skin in Free Fire. Ancient dragon power.</string>
+    
+    <string name="skin_megalodon_name">M1014 - Green Flame Draco</string>
+    <string name="skin_megalodon_desc" formatted="false">Green venomous dragon power for the ultimate shotgun experience.</string>
+
+    <string name="skin_mp40_poker_name">MP40 - Royal Flush</string>
+    <string name="skin_mp40_poker_desc" formatted="false">The king of the poker series. High fire rate and damage.</string>
+
+    <string name="skin_blue_draco_name">AK47 - Blue Draco</string>
+    <string name="skin_blue_draco_desc" formatted="false">Legendary blue dragon evolution skin with enhanced visual effects.</string>
+
+    <string name="skin_aug_quantic_name">AUG - Quantic Unknown</string>
+    <string name="skin_aug_quantic_desc" formatted="false">Mysterious quantum-powered AUG skin from another dimension.</string>
+
+    <string name="skin_ump_booyah_name">UMP - Booyah Day</string>
+    <string name="skin_ump_booyah_desc" formatted="false">Celebrate victory with this festive Booyah Day themed UMP skin.</string>
+
+    <string name="skin_kord_killspark_name">Kord - Killspark Shinobi</string>
+    <string name="skin_kord_killspark_desc" formatted="false">Deadly ninja-themed Kord LMG with electric spark effects.</string>
+
+    <!-- Vault - Bundles (Wiki Expanded) -->
+    <string name="bundle_sakura_name">Sakura Blossom Bundle</string>
+    <string name="bundle_sakura_desc" formatted="false">One of the most iconic and rare legacy bundles in the game.</string>
+
+    <string name="bundle_hiphop_name">Hip Hop Bundle</string>
+    <string name="bundle_hiphop_desc" formatted="false">The legendary Season 2 elite pass bundle. Maximum street cred.</string>
+
+    <string name="bundle_criminal_red_name">Criminal Red Bundle</string>
+    <string name="bundle_criminal_red_desc" formatted="false">Join the most dangerous squad with the iconic criminal mask.</string>
+
+    <string name="bundle_criminal_green_name">Criminal Green Bundle</string>
+    <string name="bundle_criminal_green_desc" formatted="false">The most desired and rarest of the Criminal series. Truly a lucky star.</string>
+
+    <string name="item_angelic_pants_name">Angelic Jogger (Pants)</string>
+    <string name="item_angelic_pants_desc" formatted="false">The most famous pants in Free Fire history. A symbol of elite status.</string>
+    
+    <string name="bundle_saitama_pajamas_name">Saitama\'s Pajamas</string>
+    <string name="bundle_saitama_pajamas_desc" formatted="false">The casual look of the One Punch Man. Overwhelming power in comfort.</string>
+
+    <string name="bundle_airspeed_ace_name">Airspeed Ace Bundle</string>
+    <string name="bundle_airspeed_ace_desc" formatted="false">Master the skies with this high-tech aerodynamic pilot outfit.</string>
+
+    <string name="bundle_shadow_earthshaker_name">Shadow Earthshaker Bundle</string>
+    <string name="bundle_shadow_earthshaker_desc" formatted="false">A mysterious warrior outfit that commands the power of the earth.</string>
+
+    <string name="bundle_hiphop_angel_name">Hiphop Angel Bundle</string>
+    <string name="bundle_hiphop_angel_desc" formatted="false">A perfect blend of street style and divine elegance.</string>
+
+    <string name="bundle_amber_megacypher_name">Amber Megacypher Bundle</string>
+    <string name="bundle_amber_megacypher_desc" formatted="false">Futuristic high-tech armor with a glowing amber finish.</string>
+
+    <string name="bundle_amplified_bassrock_name">Amplified Bassrock Bundle</string>
+    <string name="bundle_amplified_bassrock_desc" formatted="false">Feel the beat with this music-inspired neon performance outfit.</string>
+
+    <string name="bundle_blue_dino_name">Blue Dino Bundle</string>
+    <string name="bundle_blue_dino_desc" formatted="false">One of the most beloved and cutest legacy bundles in the game.</string>
+
+    <string name="bundle_arctic_blue_name">Arctic Blue Bundle</string>
+    <string name="bundle_arctic_blue_desc" formatted="false">A cool, winter-themed tactical bundle for high-altitude combat.</string>
+
+    <string name="bundle_breakdancer_name">Breakdancer Bundle</string>
+    <string name="bundle_breakdancer_desc" formatted="false">The classic hype bundle for those who love to move on the battlefield.</string>
+
+    <string name="bundle_street_boy_name">Street Boy Bundle</string>
+    <string name="bundle_street_boy_desc" formatted="false">Iconic street fashion that never goes out of style.</string>
+
+    <!-- Vault - Emotes -->
     <string name="emote_lol_name">LOL Emote</string>
-    <string name="emote_lol_desc">Laugh at your enemies</string>
+    <string name="emote_lol_desc" formatted="false">Classic laugh to show your dominance on the battlefield.</string>
+    
+    <string name="emote_flowers_name">Flowers of Love</string>
+    <string name="emote_flowers_desc" formatted="false">Show some love (or distraction) with this romantic gesture.</string>
+
     <string name="emote_cobra_name">Cobra Dance</string>
-    <string name="emote_cobra_desc">Special dance move</string>
+    <string name="emote_cobra_desc" formatted="false">The hypnotic dance of the predatory cobra.</string>
+
+    <string name="emote_threaten_name">Threaten Emote</string>
+    <string name="emote_threaten_desc" formatted="false">Let them know their end is near with this throat-cut gesture.</string>
     
     <string name="label_vault">VAULT</string>
     <string name="btn_equip">EQUIP</string>
@@ -394,5 +466,73 @@
 
     <!-- Privacy Policy -->
     <string name="privacy_title">Privacy Policy</string>
+
+    <!-- Diamonds Screen -->
+    <string name="diamonds_earn_title">Earn Free Diamonds</string>
+    <string name="diamonds_earn_subtitle">Watch ads and complete tasks</string>
+    <string name="diamonds_reward_50">Get 50 Diamonds</string>
+    <string name="diamonds_reward_100">Get 100 Diamonds</string>
+    <string name="diamonds_reward_500">Get 500 Diamonds</string>
+    <string name="diamonds_watch_ad">WATCH AD</string>
+    <string name="diamonds_claiming">Claiming...</string>
+    <string name="diamonds_success_title">Congratulations!</string>
+    <string name="diamonds_success_msg">You have earned %d diamonds/points!</string>
+    <string name="diamonds_ad_not_ready">Ad is not ready yet. Please try again in a moment.</string>
+    <string name="diamonds_footer_msg">More rewards coming soon!</string>
+    <string name="diamonds_ads_count">Ads watched: %1$d / %2$d</string>
+    <string name="diamonds_claim_reward">CLAIM REWARD</string>
+
+    <!-- Daily Code Featured Button -->
+    <string name="daily_code_featured_title">🔥 TODAY\'S REDEEM CODE</string>
+    <string name="daily_code_featured_subtitle">Limited time! Unlock now before it expires!</string>
+    <string name="btn_get_code">GET CODE NOW</string>
+
+    <!-- Macros / Daily Codes Screen -->
+    <string name="daily_code_title">Daily Redeem Code</string>
+    <string name="daily_code_subtitle">New code every day! Be fast before it expires!</string>
+    <string name="todays_reward">Today\'s Reward:</string>
+    <string name="code_claimed">ALREADY CLAIMED</string>
+    <string name="unlock_code_progress">Watch Ads to Unlock Code: %1$d / %2$d</string>
+    <string name="watch_ad_unlock_code">WATCH AD TO UNLOCK CODE</string>
+    <string name="code_already_claimed_title">Code Already Claimed!</string>
+    <string name="code_already_claimed_message">Sorry! Someone else already claimed this code. Come back tomorrow for a new code!</string>
+    <string name="code_already_claimed_short">Already Claimed by Another User</string>
+    <string name="how_to_redeem">How to Redeem:</string>
+    <string name="redeem_step_1">1. Watch ads to unlock today\'s code</string>
+    <string name="redeem_step_2">2. Copy the code and open Free Fire</string>
+    <string name="redeem_step_3">3. Go to Events → Redeem Code and paste it</string>
+
+    <!-- Account Recovery Screen -->
+    <string name="recovery_title">Account Recovery</string>
+    <string name="recovery_subtitle">Recover Lost ID</string>
+    <string name="recovery_featured_title">🛡️ ACCOUNT RECOVERY</string>
+    <string name="recovery_featured_subtitle">Lost your account? Submit a request here!</string>
+    <string name="btn_recover_now">RECOVER NOW</string>
+    <string name="recovery_info_title">Lost Your Account?</string>
+    <string name="recovery_info_subtitle">Fill out the form below and we\'ll help you recover it!</string>
+    <string name="recovery_form_title">Recovery Request Form</string>
+    <string name="recovery_email_label">Contact Email</string>
+    <string name="recovery_email_placeholder">your.email@example.com</string>
+    <string name="recovery_account_label">Account ID / Username</string>
+    <string name="recovery_account_placeholder">Your Free Fire ID or Username</string>
+    <string name="recovery_link_label">Account Linked With</string>
+    <string name="recovery_link_placeholder">Google, Facebook, etc.</string>
+    <string name="recovery_reason_label">Reason for Recovery</string>
+    <string name="recovery_reason_placeholder">Forgot, Stolen, etc.</string>
+    <string name="recovery_submit_button">SUBMIT RECOVERY REQUEST</string>
+    <string name="recovery_ad_note">* You\'ll watch an ad to submit your request</string>
+    <string name="recovery_success_title">Request Submitted!</string>
+    <string name="recovery_success_message">Continue using the app to add all the collectible objects to your account when you get it back!</string>
+    <string name="recovery_instructions_title">What Happens Next?</string>
+    <string name="recovery_instruction_1">1. Your recovery request has been submitted</string>
+    <string name="recovery_instruction_2">2. Keep using the app to unlock skins, bundles, and items</string>
+    <string name="recovery_instruction_3">3. All unlocked items will be added to your account when recovered!</string>
+
+    <!-- AdMob IDs -->
+    <string name="admob_app_id">ca-app-pub-6089181316732437~8047520834</string>
+    <string name="ad_unit_id_banner">ca-app-pub-6089181316732437/9410858604</string>
+    <string name="ad_unit_id_interstitial">ca-app-pub-6089181316732437/1176488826</string>
+    <string name="ad_unit_id_rewarded">ca-app-pub-6089181316732437/2479436984</string>
+    <string name="ad_unit_id_app_open">ca-app-pub-6089181316732437/7747241388</string>
 
 </resources>

@@ -106,4 +106,52 @@
     <string name="btn_continue">CONTINUAR</string>
     <string name="ranking_season_info">Semana 42 - Temporada 8</string>
     <string name="ranking_you">Você</string>
+    <string name="watch_ad_earn_points">ASSISTIR ANÚNCIO - GANHE 25-50 PTS</string>
+
+    <!-- Daily Code Featured Button -->
+    <string name="daily_code_featured_title">🔥 CÓDIGO DE RESGATE DE HOJE</string>
+    <string name="daily_code_featured_subtitle">Tempo limitado! Desbloqueie antes que expire!</string>
+    <string name="btn_get_code">OBTER CÓDIGO AGORA</string>
+
+    <!-- Macros / Daily Codes Screen -->
+    <string name="daily_code_title">Código Diário de Resgate</string>
+    <string name="daily_code_subtitle">Novo código todos os dias! Seja rápido antes que expire!</string>
+    <string name="todays_reward">Recompensa de Hoje:</string>
+    <string name="code_claimed">JÁ RESGATADO</string>
+    <string name="unlock_code_progress">Assista Anúncios para Desbloquear: %1$d / %2$d</string>
+    <string name="watch_ad_unlock_code">ASSISTIR ANÚNCIO PARA DESBLOQUEAR</string>
+    <string name="code_already_claimed_title">Código Já Resgatado!</string>
+    <string name="code_already_claimed_message">Desculpe! Alguém já resgatou este código. Volte amanhã para um novo código!</string>
+    <string name="code_already_claimed_short">Já Resgatado por Outro Usuário</string>
+    <string name="how_to_redeem">Como Resgatar:</string>
+    <string name="redeem_step_1">1. Assista anúncios para desbloquear o código de hoje</string>
+    <string name="redeem_step_2">2. Copie o código e abra o Free Fire</string>
+    <string name="redeem_step_3">3. Vá em Eventos → Resgatar Código e cole</string>
+
+    <!-- Account Recovery Screen -->
+    <string name="recovery_title">Recuperação de Conta</string>
+    <string name="recovery_subtitle">Recuperar ID Perdido</string>
+    <string name="recovery_featured_title">🛡️ RECUPERAÇÃO DE CONTA</string>
+    <string name="recovery_featured_subtitle">Perdeu sua conta? Envie uma solicitação aqui!</string>
+    <string name="btn_recover_now">RECUPERAR AGORA</string>
+    <string name="recovery_info_title">Perdeu Sua Conta?</string>
+    <string name="recovery_info_subtitle">Preencha o formulário abaixo e vamos ajudá-lo a recuperá-la!</string>
+    <string name="recovery_form_title">Formulário de Recuperação</string>
+    <string name="recovery_email_label">Email de Contato</string>
+    <string name="recovery_email_placeholder">seu.email@exemplo.com</string>
+    <string name="recovery_account_label">ID / Nome da Conta</string>
+    <string name="recovery_account_placeholder">Seu ID ou Nome do Free Fire</string>
+    <string name="recovery_link_label">Conta Vinculada Com</string>
+    <string name="recovery_link_placeholder">Google, Facebook, etc.</string>
+    <string name="recovery_reason_label">Motivo da Recuperação</string>
+    <string name="recovery_reason_placeholder">Esqueci, Roubada, etc.</string>
+    <string name="recovery_submit_button">ENVIAR SOLICITAÇÃO</string>
+    <string name="recovery_ad_note">* Você assistirá um anúncio para enviar sua solicitação</string>
+    <string name="recovery_success_title">Solicitação Enviada!</string>
+    <string name="recovery_success_message">Continue usando o app para adicionar todos os objetos colecionáveis à sua conta quando recuperá-la!</string>
+    <string name="recovery_instructions_title">O Que Acontece Agora?</string>
+    <string name="recovery_instruction_1">1. Sua solicitação de recuperação foi enviada</string>
+    <string name="recovery_instruction_2">2. Continue usando o app para desbloquear skins, pacotes e itens</string>
+    <string name="recovery_instruction_3">3. Todos os itens desbloqueados serão adicionados à sua conta quando recuperada!</string>
+
 </resources>

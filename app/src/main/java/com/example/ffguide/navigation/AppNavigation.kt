@@ -12,6 +12,7 @@ import com.example.ffguide.ui.screens.HomeScreen
 import com.example.ffguide.ui.screens.RankingScreen
 import com.example.ffguide.ui.screens.DiamondsScreen
 import com.example.ffguide.ui.screens.MacrosScreen
+import com.example.ffguide.ui.screens.RecoveryScreen
 import com.example.ffguide.ui.screens.SkinsScreen
 import com.example.ffguide.ui.screens.MemoryMatchGameScreen
 import com.example.ffguide.ui.screens.ReflexGameScreen
@@ -91,6 +92,7 @@ fun AppNavigation(
                 onNavigateToTips = { navController.navigate(Screen.Tips.route) },
                 onNavigateToDiamonds = { navController.navigate(Screen.Diamonds.route) },
                 onNavigateToMacros = { navController.navigate(Screen.Macros.route) },
+                onNavigateToRecovery = { navController.navigate(Screen.Recovery.route) },
                 onNavigateBack = {
                     navController.navigate(Screen.LanguageSelection.route) {
                         popUpTo(0) { inclusive = true }
@@ -115,6 +117,10 @@ fun AppNavigation(
 
         composable(Screen.Macros.route) {
             MacrosScreen(onNavigateBack = { navController.popBackStack() })
+        }
+        
+        composable(Screen.Recovery.route) {
+            RecoveryScreen(onNavigateBack = { navController.popBackStack() })
         }
         
         composable(Screen.Skins.route) {

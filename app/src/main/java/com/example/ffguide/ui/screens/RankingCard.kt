@@ -21,13 +21,8 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.ffguide.R
+import com.example.ffguide.data.RankingUser
 
-data class RankingUser(
-    val rank: Int,
-    val name: String,
-    val points: Int,
-    val isVerified: Boolean = false
-)
 
 @Composable
 fun RankingCard() {

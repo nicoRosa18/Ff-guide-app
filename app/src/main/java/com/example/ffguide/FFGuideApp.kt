@@ -22,6 +22,8 @@ class FFGuideApp : Application() {
     
     override fun onCreate() {
         super.onCreate()
+        com.example.ffguide.data.AdConfig.initialize(this)
+        appOpenAdManager.loadAd(this)
         // Language will be applied through MainActivity
     }
 }
