@@ -1,54 +1,41 @@
 package com.example.ffguide.ui.screens
-import androidx.compose.material.icons.filled.ArrowBack
 
 import android.app.Activity
+import androidx.compose.foundation.Image
+import androidx.compose.foundation.background
+import androidx.compose.foundation.border
 import androidx.compose.foundation.clickable
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
-import androidx.compose.foundation.layout.aspectRatio
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
-import androidx.compose.foundation.layout.Spacer
-import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
-import androidx.compose.material3.Card
-import androidx.compose.material3.CardDefaults
-import androidx.compose.material3.ExperimentalMaterial3Api
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Scaffold
-import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
-import androidx.compose.material3.TopAppBarDefaults
-import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.text.font.FontWeight
-import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
-import androidx.compose.runtime.getValue
-import androidx.compose.runtime.mutableStateOf
-import androidx.compose.runtime.remember
-import androidx.compose.runtime.setValue
+import androidx.compose.material.icons.filled.ArrowBack
+import androidx.compose.material3.*
+import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Brush
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalContext
+import androidx.compose.ui.res.painterResource
+import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import androidx.compose.ui.unit.sp
+import androidx.compose.ui.viewinterop.AndroidView
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
+import com.example.ffguide.R
 import com.example.ffguide.data.AdMobManager
 import com.example.ffguide.data.PointsManager
-import dagger.hilt.android.lifecycle.HiltViewModel
-import javax.inject.Inject
-import androidx.compose.ui.viewinterop.AndroidView
 import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.AdSize
-import androidx.compose.ui.res.stringResource
 import com.google.android.gms.ads.AdView
+import dagger.hilt.android.lifecycle.HiltViewModel
+import kotlinx.coroutines.delay
+import javax.inject.Inject
 
 data class MemoryCard(val id: Int, val content: String)
 
@@ -80,7 +67,8 @@ fun MemoryMatchGameScreen(
     LaunchedEffect(matchedPairs.size) {
         if (matchedPairs.size == 8) { // 8 pairs for 16 cards
             viewModel.onGameWon()
-            android.widget.Toast.makeText(context, context.getString(com.example.ffguide.R.string.game_won_msg), android.widget.Toast.LENGTH_SHORT).show()
+            // Delay slightly to show the last flip
+            delay(500)
             
             if (context is Activity) {
                 viewModel.showInterstitial(context) {
@@ -95,121 +83,179 @@ fun MemoryMatchGameScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text(stringResource(com.example.ffguide.R.string.game_memory)) },
+                title = { Text(stringResource(R.string.game_memory), color = Color.White) },
                 navigationIcon = {
                     IconButton(onClick = onNavigateBack) {
                         Icon(
-                            imageVector = androidx.compose.material.icons.Icons.Default.ArrowBack,
-                            contentDescription = stringResource(com.example.ffguide.R.string.back)
+                            imageVector = Icons.Default.ArrowBack,
+                            contentDescription = stringResource(R.string.back),
+                            tint = Color.White
                         )
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
-                    containerColor = Color(0xFF1A1A2E),
+                    containerColor = Color(0xFF1A1A2E).copy(alpha = 0.8f),
                     titleContentColor = Color.White,
                     navigationIconContentColor = Color.White
                 )
             )
         }
     ) { paddingValues ->
-        Column(
+        Box(
             modifier = Modifier
                 .fillMaxSize()
                 .padding(paddingValues)
-                .padding(16.dp)
         ) {
-            // Instructions
-            Card(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(bottom = 16.dp),
-                colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceVariant.copy(alpha = 0.5f))
-            ) {
-                Column(modifier = Modifier.padding(12.dp)) {
-                    Text(
-                        text = stringResource(com.example.ffguide.R.string.instruction_title),
-                        style = MaterialTheme.typography.titleSmall,
-                        fontWeight = FontWeight.Bold,
-                        color = MaterialTheme.colorScheme.primary
-                    )
-                    Spacer(modifier = Modifier.height(4.dp))
-                    Text(
-                        text = stringResource(com.example.ffguide.R.string.memory_instruction),
-                        style = MaterialTheme.typography.bodyMedium
-                    )
-                }
-            }
+            // Background Image
+            Image(
+                painter = painterResource(id = R.drawable.game_background),
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize()
+            )
             
+            // Dark Overlay
+            Box(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .background(Color.Black.copy(alpha = 0.7f))
+            )
+
             Column(
                 modifier = Modifier
-                    .weight(1f)
-                    .fillMaxWidth(),
-                horizontalAlignment = Alignment.CenterHorizontally
+                    .fillMaxSize()
+                    .padding(16.dp)
             ) {
-                LazyVerticalGrid(
-                    columns = GridCells.Fixed(4),
-                    contentPadding = PaddingValues(8.dp),
-                    horizontalArrangement = Arrangement.spacedBy(8.dp),
-                    verticalArrangement = Arrangement.spacedBy(8.dp),
-                    modifier = Modifier.fillMaxSize()
+                // Instructions Card
+                Card(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(bottom = 16.dp),
+                    colors = CardDefaults.cardColors(
+                        containerColor = Color(0xFF2A2A3A).copy(alpha = 0.9f)
+                    ),
+                    border = androidx.compose.foundation.BorderStroke(1.dp, Color(0xFF00E5FF).copy(alpha = 0.3f))
                 ) {
-                    items(cards.size) { index ->
-                        val card = cards[index]
-                        val isFlipped = flippedCards.contains(index) || matchedPairs.contains(card.id)
+                    Column(modifier = Modifier.padding(12.dp)) {
+                        Text(
+                            text = stringResource(R.string.instruction_title),
+                            style = MaterialTheme.typography.titleSmall,
+                            fontWeight = FontWeight.Bold,
+                            color = Color(0xFF00E5FF)
+                        )
+                        Spacer(modifier = Modifier.height(4.dp))
+                        Text(
+                            text = stringResource(R.string.memory_instruction),
+                            style = MaterialTheme.typography.bodyMedium,
+                            color = Color.White.copy(alpha = 0.8f)
+                        )
+                    }
+                }
+                
+                // Game Grid
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .fillMaxWidth(),
+                    horizontalAlignment = Alignment.CenterHorizontally
+                ) {
+                    LazyVerticalGrid(
+                        columns = GridCells.Fixed(4),
+                        contentPadding = PaddingValues(4.dp),
+                        horizontalArrangement = Arrangement.spacedBy(8.dp),
+                        verticalArrangement = Arrangement.spacedBy(8.dp),
+                        modifier = Modifier.fillMaxSize()
+                    ) {
+                        items(cards.size) { index ->
+                            val card = cards[index]
+                            val isFlipped = flippedCards.contains(index) || matchedPairs.contains(card.id)
+                            val isMatched = matchedPairs.contains(card.id)
 
-                        Card(
-                            modifier = Modifier
-                                .aspectRatio(1f)
-                                .clickable {
-                                    if (!isFlipped && flippedCards.size < 2) {
-                                        flippedCards = flippedCards + index
-                                        if (flippedCards.size == 2) {
-                                            val firstIndex = flippedCards[0]
-                                            val secondIndex = flippedCards[1]
-                                            if (cards[firstIndex].id == cards[secondIndex].id) {
-                                                matchedPairs = matchedPairs + cards[firstIndex].id
-                                                flippedCards = emptyList()
+                            Card(
+                                modifier = Modifier
+                                    .aspectRatio(1f)
+                                    .clickable(enabled = !isFlipped) {
+                                        if (flippedCards.size < 2) {
+                                            flippedCards = flippedCards + index
+                                            if (flippedCards.size == 2) {
+                                                val firstIndex = flippedCards[0]
+                                                val secondIndex = flippedCards[1]
+                                                if (cards[firstIndex].id == cards[secondIndex].id) {
+                                                    matchedPairs = matchedPairs + cards[firstIndex].id
+                                                    flippedCards = emptyList()
+                                                }
                                             }
+                                        } else if (flippedCards.size == 2) {
+                                            // Auto reset if clicking 3rd card logic (optional, but handling via click is robust)
+                                            flippedCards = listOf(index)
                                         }
-                                    } else if (flippedCards.size == 2) {
-                                        flippedCards = listOf(index)
+                                    },
+                                shape = RoundedCornerShape(8.dp),
+                                colors = CardDefaults.cardColors(
+                                    containerColor = Color.Transparent
+                                ),
+                                elevation = CardDefaults.cardElevation(defaultElevation = 4.dp)
+                            ) {
+                                Box(
+                                    modifier = Modifier
+                                        .fillMaxSize()
+                                        .background(
+                                            brush = if (isFlipped) {
+                                                if (isMatched) Brush.radialGradient(listOf(Color(0xFF00FF88), Color(0xFF004411)))
+                                                else Brush.radialGradient(listOf(Color(0xFF2979FF), Color(0xFF1A237E)))
+                                            } else {
+                                                Brush.linearGradient(listOf(Color(0xFF424242), Color(0xFF212121)))
+                                            }
+                                        )
+                                        .border(
+                                            width = if (isFlipped) 2.dp else 1.dp,
+                                            color = if (isFlipped) Color.White else Color.Gray.copy(alpha = 0.5f),
+                                            shape = RoundedCornerShape(8.dp)
+                                        ),
+                                    contentAlignment = Alignment.Center
+                                ) {
+                                    if (isFlipped) {
+                                        Text(
+                                            text = card.content,
+                                            fontSize = 32.sp
+                                        )
+                                    } else {
+                                        // Card Back Design (Question Mark or Logo)
+                                        Text(
+                                            text = "?",
+                                            color = Color.White.copy(alpha = 0.2f),
+                                            fontSize = 24.sp,
+                                            fontWeight = FontWeight.Bold
+                                        )
                                     }
-                                },
-                            colors = CardDefaults.cardColors(
-                                containerColor = if (isFlipped) MaterialTheme.colorScheme.primaryContainer else MaterialTheme.colorScheme.secondary
-                            )
-                        ) {
-                            Box(contentAlignment = Alignment.Center, modifier = Modifier.fillMaxSize()) {
-                                if (isFlipped) {
-                                    Text(text = card.content, style = MaterialTheme.typography.headlineMedium)
                                 }
                             }
                         }
                     }
                 }
-            }
 
-            // Banner Ad
-            AndroidView(
-                factory = { context ->
-                    AdView(context).apply {
-                        setAdSize(AdSize.BANNER)
-                        adUnitId = "ca-app-pub-3940256099942544/6300978111" // Test Banner
-                        loadAd(AdRequest.Builder().build())
-                    }
-                },
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(top = 8.dp)
-            )
+                // Banner Ad
+                AndroidView(
+                    factory = { context ->
+                        AdView(context).apply {
+                            setAdSize(AdSize.BANNER)
+                            adUnitId = com.example.ffguide.data.AdConfig.BANNER_AD_UNIT_ID
+                            loadAd(AdRequest.Builder().build())
+                        }
+                    },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(top = 8.dp)
+                )
+            }
         }
     }
 }
 
 fun generateCards(): List<MemoryCard> {
-    val contents = listOf("A", "B", "C", "D", "E", "F", "G", "H")
-    // Create pairs with same ID but unique objects
-    val pairs = contents.flatMap { content -> 
+    val emojis = listOf("🔫", "💣", "🛡️", "💊", "🎒", "🚁", "🚗", "💎")
+    // Create pairs
+    val pairs = emojis.flatMap { content -> 
         val id = content.hashCode()
         listOf(MemoryCard(id, content), MemoryCard(id, content)) 
     }

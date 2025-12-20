@@ -54,7 +54,7 @@ object AdConfig {
      * Minimum time between interstitial ads (milliseconds)
      * Google recommends: Don't show interstitials too frequently
      */
-    const val INTERSTITIAL_MIN_INTERVAL_MS = 60000L // 1 minute
+    const val INTERSTITIAL_MIN_INTERVAL_MS = 10000L // 10 seconds for testing
     
     /**
      * Enable test ads (shows test ads even with production IDs)

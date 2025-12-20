@@ -18,6 +18,10 @@
     <string name="home_title">FF Guia</string>
     <string name="sensitivity">Sensibilidade</string>
     <string name="sensitivity_subtitle">Configurações Pro</string>
+    <string name="diamonds">Diamantes</string>
+    <string name="diamonds_subtitle">Ganhe Diamantes Grátis</string>
+    <string name="macros">Macros</string>
+    <string name="macros_subtitle">Ferramentas de Auto Headshot</string>
     <string name="weapons">Armas</string>
     <string name="weapons_subtitle">Estatísticas e Guia</string>
     <string name="skins">Skins</string>
@@ -76,4 +80,30 @@
     <string name="back_to_home">Voltar ao Início</string>
     <string name="claim_reward">Reivindicar Recompensa</string>
     <string name="earn_points">Ganhar Pontos</string>
+
+    <!-- Rate Us -->
+    <string name="rate_us_title">AVALIE-NOS 5 ESTRELAS</string>
+    <string name="rate_us_subtitle">Ganhe 5 Pulos de Anúncios!</string>
+    <string name="rate_button">AVALIAR</string>
+    <string name="claim_button">RESGATAR</string>
+    <string name="rate_confirm_title">Resgatar Recompensa</string>
+    <string name="rate_confirm_message">Você nos avaliou com 5 estrelas?</string>
+    <string name="yes">SIM</string>
+    <string name="no">NÃO</string>
+    <string name="skips_balance">Você tem %d pulos</string>
+
+    <!-- Ranking -->
+    <string name="ranking_title">Ranking Semanal</string>
+    <string name="ranking_subtitle">Melhores Jogadores</string>
+    <string name="ranking_prize_label">Grande Prêmio:</string>
+    <string name="ranking_prize_value">Recarga de Conta</string>
+    <string name="ranking_points_suffix">pts</string>
+    <string name="ranking_register_title">Registro no Ranking</string>
+    <string name="ranking_join_title">Junte-se ao Ranking Semanal!</string>
+    <string name="ranking_join_subtitle">Dispute por uma Conta Veterana</string>
+    <string name="label_username">Nome de Usuário (Free Fire)</string>
+    <string name="label_email">Email (Contato)</string>
+    <string name="btn_continue">CONTINUAR</string>
+    <string name="ranking_season_info">Semana 42 - Temporada 8</string>
+    <string name="ranking_you">Você</string>
 </resources>

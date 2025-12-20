@@ -18,6 +18,10 @@
     <string name="home_title">FF Guía</string>
     <string name="sensitivity">Sensibilidad</string>
     <string name="sensitivity_subtitle">Ajustes Pro</string>
+    <string name="diamonds">Diamantes</string>
+    <string name="diamonds_subtitle">Obtén Diamantes Gratis</string>
+    <string name="macros">Macros</string>
+    <string name="macros_subtitle">Herramientas Auto Headshot</string>
     <string name="weapons">Armas</string>
     <string name="weapons_subtitle">Estadísticas y Guía</string>
     <string name="skins">Skins</string>
@@ -99,9 +103,29 @@
     
     <!-- Rate Us -->
     <string name="rate_us_title">CALIFÍCANOS 5 ESTRELLAS</string>
-    <string name="rate_us_subtitle">¡Obtén 3 AD SKIPS al instante!</string>
+    <string name="rate_us_subtitle">¡Obtén 5 AD SKIPS al instante!</string>
     <string name="rate_button">CALIFICAR</string>
+    <string name="claim_button">RECLAMAR</string>
+    <string name="rate_confirm_title">Reclamar Recompensa</string>
+    <string name="rate_confirm_message">¿Puntuaste con 5 estrellas?</string>
+    <string name="yes">SÍ</string>
+    <string name="no">NO</string>
     <string name="skips_balance">Tienes %d skips</string>
+
+    <!-- Ranking -->
+    <string name="ranking_title">Ranking Semanal</string>
+    <string name="ranking_subtitle">Top Jugadores de la Semana</string>
+    <string name="ranking_prize_label">Gran Premio:</string>
+    <string name="ranking_prize_value">Cuenta Veterana</string>
+    <string name="ranking_points_suffix">pts</string>
+    <string name="ranking_register_title">Registro Ranking</string>
+    <string name="ranking_join_title">¡Únete al Ranking Semanal!</string>
+    <string name="ranking_join_subtitle">Participa por una Cuenta Veterana</string>
+    <string name="label_username">Nombre de Usuario (Free Fire)</string>
+    <string name="label_email">Correo Electrónico (Contacto)</string>
+    <string name="btn_continue">CONTINUAR</string>
+    <string name="ranking_season_info">Semana 42 - Temporada 8</string>
+    <string name="ranking_you">Tú</string>
 
 
     <!-- Tips Content -->
@@ -152,7 +176,7 @@
 
     <string name="char_hayato_name">Hayato</string>
     <string name="char_hayato_ability">Bushido</string>
-    <string name="char_hayato_desc">La penetración de armadura aumenta 7.5% por cada 10% de disminución de HP máximo.</string>
+    <string name="char_hayato_desc" formatted="false">La penetración de armadura aumenta 7.5% por cada 10% de disminución de HP máximo.</string>
 
     <string name="char_kelly_name">Kelly</string>
     <string name="char_kelly_ability">Carrera</string>

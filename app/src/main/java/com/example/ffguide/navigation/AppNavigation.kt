@@ -9,6 +9,9 @@ import androidx.compose.ui.graphics.Color
 import com.example.ffguide.ui.screens.LanguageSelectionScreen
 import com.example.ffguide.ui.screens.SensitivityScreen
 import com.example.ffguide.ui.screens.HomeScreen
+import com.example.ffguide.ui.screens.RankingScreen
+import com.example.ffguide.ui.screens.DiamondsScreen
+import com.example.ffguide.ui.screens.MacrosScreen
 import com.example.ffguide.ui.screens.SkinsScreen
 import com.example.ffguide.ui.screens.MemoryMatchGameScreen
 import com.example.ffguide.ui.screens.ReflexGameScreen
@@ -84,7 +87,10 @@ fun AppNavigation(
                 onNavigateToMaps = { navController.navigate(Screen.Maps.route) },
                 onNavigateToVehicles = { navController.navigate(Screen.Vehicles.route) },
                 onNavigateToPets = { navController.navigate(Screen.Pets.route) },
+                onNavigateToRanking = { navController.navigate(Screen.Ranking.route) },
                 onNavigateToTips = { navController.navigate(Screen.Tips.route) },
+                onNavigateToDiamonds = { navController.navigate(Screen.Diamonds.route) },
+                onNavigateToMacros = { navController.navigate(Screen.Macros.route) },
                 onNavigateBack = {
                     navController.navigate(Screen.LanguageSelection.route) {
                         popUpTo(0) { inclusive = true }
@@ -94,8 +100,21 @@ fun AppNavigation(
         }
         
         
+        
         composable(Screen.Sensitivity.route) {
             SensitivityScreen()
+        }
+
+        composable(Screen.Ranking.route) {
+            RankingScreen(onNavigateBack = { navController.popBackStack() })
+        }
+
+        composable(Screen.Diamonds.route) {
+            DiamondsScreen(onNavigateBack = { navController.popBackStack() })
+        }
+
+        composable(Screen.Macros.route) {
+            MacrosScreen(onNavigateBack = { navController.popBackStack() })
         }
         
         composable(Screen.Skins.route) {

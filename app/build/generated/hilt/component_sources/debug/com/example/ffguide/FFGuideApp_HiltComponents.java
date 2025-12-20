@@ -6,6 +6,8 @@ import com.example.ffguide.ui.screens.HomeViewModel_HiltModules;
 import com.example.ffguide.ui.screens.LanguageSelectionViewModel_HiltModules;
 import com.example.ffguide.ui.screens.LootCrateViewModel_HiltModules;
 import com.example.ffguide.ui.screens.MemoryMatchViewModel_HiltModules;
+import com.example.ffguide.ui.screens.RankingViewModel_HiltModules;
+import com.example.ffguide.ui.screens.ReflexViewModel_HiltModules;
 import com.example.ffguide.ui.screens.SensitivityViewModel_HiltModules;
 import com.example.ffguide.ui.screens.SquadEvolutionViewModel_HiltModules;
 import com.example.ffguide.ui.screens.TargetShooterViewModel_HiltModules;
@@ -159,6 +161,8 @@ public final class FFGuideApp_HiltComponents {
           LanguageSelectionViewModel_HiltModules.KeyModule.class,
           LootCrateViewModel_HiltModules.KeyModule.class,
           MemoryMatchViewModel_HiltModules.KeyModule.class,
+          RankingViewModel_HiltModules.KeyModule.class,
+          ReflexViewModel_HiltModules.KeyModule.class,
           SensitivityViewModel_HiltModules.KeyModule.class,
           SquadEvolutionViewModel_HiltModules.KeyModule.class,
           TargetShooterViewModel_HiltModules.KeyModule.class,
@@ -205,6 +209,8 @@ public final class FFGuideApp_HiltComponents {
           LanguageSelectionViewModel_HiltModules.BindsModule.class,
           LootCrateViewModel_HiltModules.BindsModule.class,
           MemoryMatchViewModel_HiltModules.BindsModule.class,
+          RankingViewModel_HiltModules.BindsModule.class,
+          ReflexViewModel_HiltModules.BindsModule.class,
           SensitivityViewModel_HiltModules.BindsModule.class,
           SquadEvolutionViewModel_HiltModules.BindsModule.class,
           TargetShooterViewModel_HiltModules.BindsModule.class,
