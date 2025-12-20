@@ -704,6 +704,7 @@ drawable common_google_signin_btn_text_light_focused
 drawable common_google_signin_btn_text_light_normal
 drawable common_google_signin_btn_text_light_normal_background
 drawable dailyrewards
+drawable diamantes
 drawable game_background
 drawable gate_green
 drawable gate_red
@@ -719,7 +720,11 @@ drawable ic_call_decline_low
 drawable ic_launcher_background
 drawable ic_road_stripe
 drawable ic_runner
+drawable logo
+drawable macros
+drawable mascotas
 drawable metal_panel
+drawable minijuegos
 drawable notification_action_background
 drawable notification_bg
 drawable notification_bg_low
@@ -734,6 +739,8 @@ drawable notification_template_icon_low_bg
 drawable notification_tile_bg
 drawable notify_panel_notification_icon_bg
 drawable obstacle_spikes
+drawable personajes
+drawable ranking_widget
 drawable road_texture
 drawable runner_walk_1
 drawable runner_walk_2
@@ -743,6 +750,7 @@ drawable skins
 drawable test_level_drawable
 drawable tooltip_frame_dark
 drawable tooltip_frame_light
+drawable vehiculos
 font ff_font
 id ALT
 id CTRL
@@ -1053,6 +1061,7 @@ string bottom_sheet_drag_handle_description
 string bottom_sheet_expand_description
 string btn_buy
 string btn_claim_reward
+string btn_continue
 string btn_equip
 string btn_hot_drops
 string btn_loot_locations
@@ -1101,6 +1110,7 @@ string char_wukong_desc
 string char_wukong_name
 string characters
 string characters_subtitle
+string claim_button
 string claim_reward
 string close_drawer
 string close_sheet
@@ -1175,6 +1185,8 @@ string date_range_picker_title
 string default_error_message
 string default_popup_window_title
 string dialog
+string diamonds
+string diamonds_subtitle
 string dropdown_menu
 string earn_points
 string emote_cobra_desc
@@ -1211,10 +1223,12 @@ string in_progress
 string indeterminate
 string instruction_title
 string inventory_label
+string label_email
 string label_locked
 string label_seats
 string label_speed
 string label_terrain
+string label_username
 string label_value
 string label_vault
 string language_english
@@ -1225,6 +1239,8 @@ string loot_instruction
 string loot_locations
 string loot_title
 string m3c_bottom_sheet_pane_title
+string macros
+string macros_subtitle
 string magazine
 string map_about
 string map_alpine_desc
@@ -1250,6 +1266,7 @@ string native_body
 string native_headline
 string native_media_view
 string navigation_menu
+string no
 string no_plays
 string not_selected
 string notifications_permission_confirm
@@ -1296,12 +1313,24 @@ string pro_tips
 string range
 string range_end
 string range_start
+string ranking_join_subtitle
+string ranking_join_title
+string ranking_points_suffix
+string ranking_prize_label
+string ranking_prize_value
+string ranking_register_title
+string ranking_season_info
+string ranking_subtitle
+string ranking_title
+string ranking_you
 string rarity_common
 string rarity_epic
 string rarity_legendary
 string rarity_mythic
 string rarity_rare
 string rate_button
+string rate_confirm_message
+string rate_confirm_title
 string rate_us_subtitle
 string rate_us_title
 string reaction_time
@@ -1430,6 +1459,7 @@ string weapon_thompson
 string weapon_vector
 string weapons
 string weapons_subtitle
+string yes
 string you_got
 style AlertDialog_AppCompat
 style AlertDialog_AppCompat_Light

@@ -19,6 +19,10 @@
     <string name="home_title">FF Guide</string>
     <string name="sensitivity">Sensitivity</string>
     <string name="sensitivity_subtitle">Pro Settings</string>
+    <string name="diamonds">Diamonds</string>
+    <string name="diamonds_subtitle">Get Free Diamonds</string>
+    <string name="macros">Macros</string>
+    <string name="macros_subtitle">Auto Headshot Tools</string>
     <string name="weapons">Weapons</string>
     <string name="weapons_subtitle">Stats &amp; Guide</string>
     <string name="skins">Skins</string>
@@ -100,9 +104,29 @@
     
     <!-- Rate Us -->
     <string name="rate_us_title">RATE US 5 STARS</string>
-    <string name="rate_us_subtitle">Get 3 AD SKIPS instantly!</string>
+    <string name="rate_us_subtitle">Get 5 AD SKIPS instantly!</string>
     <string name="rate_button">RATE</string>
+    <string name="claim_button">CLAIM</string>
+    <string name="rate_confirm_title">Claim Reward</string>
+    <string name="rate_confirm_message">Did you rate us 5 stars?</string>
+    <string name="yes">YES</string>
+    <string name="no">NO</string>
     <string name="skips_balance">You have %d skips</string>
+    
+    <!-- Ranking -->
+    <string name="ranking_title">Weekly Ranking</string>
+    <string name="ranking_subtitle">Top Players this Week</string>
+    <string name="ranking_prize_label">Grand Prize:</string>
+    <string name="ranking_prize_value">Top Up Account</string>
+    <string name="ranking_points_suffix">pts</string>
+    <string name="ranking_register_title">Ranking Registration</string>
+    <string name="ranking_join_title">Join Weekly Ranking!</string>
+    <string name="ranking_join_subtitle">Compete for a Veteran Account</string>
+    <string name="label_username">Username (Free Fire)</string>
+    <string name="label_email">Email (Contact)</string>
+    <string name="btn_continue">Continue</string>
+    <string name="ranking_season_info">Week 42 - Season 8</string>
+    <string name="ranking_you">You</string>
 
 
     <!-- Tips Content -->

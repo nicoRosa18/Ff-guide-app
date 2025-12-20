@@ -55,6 +55,7 @@
     <string name="best_landing_spots">Best Landing Spots</string>
     <string name="btn_buy">Buy</string>
     <string name="btn_claim_reward">Claim Reward</string>
+    <string name="btn_continue">Continue</string>
     <string name="btn_equip">EQUIP</string>
     <string name="btn_hot_drops">Hot Drop Zones</string>
     <string name="btn_loot_locations">Loot Locations</string>
@@ -96,6 +97,7 @@
     <string name="char_wukong_name">Wukong</string>
     <string name="characters">Characters</string>
     <string name="characters_subtitle">Abilities</string>
+    <string name="claim_button">CLAIM</string>
     <string name="claim_reward">Claim Reward</string>
     <string name="collect">Collect</string>
     <string name="content_hot_drops">• Clock Tower - High loot, high risk\n• Mill - Balanced loot and safety\n• Observatory - Good for snipers\n• Factory - Close combat zone\n• Shipyard - Vehicle access</string>
@@ -114,6 +116,8 @@
     <string name="daily_streak">Current Streak: %d days</string>
     <string name="daily_today_reward">Today\'s Reward</string>
     <string name="damage">Damage</string>
+    <string name="diamonds">Diamonds</string>
+    <string name="diamonds_subtitle">Get Free Diamonds</string>
     <string name="earn_points">Earn Points</string>
     <string name="emote_cobra_desc">Special dance move</string>
     <string name="emote_cobra_name">Cobra Dance</string>
@@ -143,10 +147,12 @@
     <string name="hot_drop_zones">Hot Drop Zones</string>
     <string name="instruction_title">How to Play</string>
     <string name="inventory_label">Inventory (%d)</string>
+    <string name="label_email">Email (Contact)</string>
     <string name="label_locked">Locked</string>
     <string name="label_seats">Seats:</string>
     <string name="label_speed">Speed:</string>
     <string name="label_terrain">Terrain:</string>
+    <string name="label_username">Username (Free Fire)</string>
     <string name="label_value">Value:</string>
     <string name="label_vault">VAULT</string>
     <string name="language_english">English</string>
@@ -156,6 +162,8 @@
     <string name="loot_instruction">Tap \'Open\' to reveal your reward. Collect items for your inventory!</string>
     <string name="loot_locations">Loot Locations</string>
     <string name="loot_title">Loot Crates</string>
+    <string name="macros">Macros</string>
+    <string name="macros_subtitle">Auto Headshot Tools</string>
     <string name="magazine">Magazine</string>
     <string name="map_about">About</string>
     <string name="map_alpine_desc">Snowy mountain terrain perfect for close-quarter combat.</string>
@@ -177,6 +185,7 @@
     <string name="msg_earned_points">Earned 100 Points!</string>
     <string name="msg_low_points">Not enough points! Watch ads to earn more.</string>
     <string name="msg_unlocked">Unlocked!</string>
+    <string name="no">NO</string>
     <string name="no_plays">No plays remaining today!</string>
     <string name="pet_falco_desc">Increases gliding speed and diving speed</string>
     <string name="pet_falco_name">Falco</string>
@@ -208,13 +217,25 @@
     <string name="privacy_title">Privacy Policy</string>
     <string name="pro_tips">Pro Tips</string>
     <string name="range">Range</string>
+    <string name="ranking_join_subtitle">Compete for a Veteran Account</string>
+    <string name="ranking_join_title">Join Weekly Ranking!</string>
+    <string name="ranking_points_suffix">pts</string>
+    <string name="ranking_prize_label">Grand Prize:</string>
+    <string name="ranking_prize_value">Top Up Account</string>
+    <string name="ranking_register_title">Ranking Registration</string>
+    <string name="ranking_season_info">Week 42 - Season 8</string>
+    <string name="ranking_subtitle">Top Players this Week</string>
+    <string name="ranking_title">Weekly Ranking</string>
+    <string name="ranking_you">You</string>
     <string name="rarity_common">Common</string>
     <string name="rarity_epic">Epic</string>
     <string name="rarity_legendary">Legendary</string>
     <string name="rarity_mythic">Mythic</string>
     <string name="rarity_rare">Rare</string>
     <string name="rate_button">RATE</string>
-    <string name="rate_us_subtitle">Get 3 AD SKIPS instantly!</string>
+    <string name="rate_confirm_message">Did you rate us 5 stars?</string>
+    <string name="rate_confirm_title">Claim Reward</string>
+    <string name="rate_us_subtitle">Get 5 AD SKIPS instantly!</string>
     <string name="rate_us_title">RATE US 5 STARS</string>
     <string name="reaction_time">Reaction Time</string>
     <string name="reflex_instruction">Tap the screen as fast as possible when it turns GREEN!</string>
@@ -309,6 +330,7 @@
     <string name="weapon_vector">Vector</string>
     <string name="weapons">Weapons</string>
     <string name="weapons_subtitle">Stats &amp; Guide</string>
+    <string name="yes">YES</string>
     <string name="you_got">You got:</string>
     <style name="Theme.FFGuideApp" parent="Theme.AppCompat.Light.NoActionBar"/>
 </resources>

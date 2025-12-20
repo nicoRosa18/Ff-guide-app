@@ -18,6 +18,10 @@
     <string name="home_title">FF गाइड</string>
     <string name="sensitivity">संवेदनशीलता</string>
     <string name="sensitivity_subtitle">प्रो सेटिंग्स</string>
+    <string name="diamonds">हीरे</string>
+    <string name="diamonds_subtitle">मुफ्त हीरे प्राप्त करें</string>
+    <string name="macros">मैक्रोज़</string>
+    <string name="macros_subtitle">ऑटो हेडशॉट टूल्स</string>
     <string name="weapons">हथियार</string>
     <string name="weapons_subtitle">आंकड़े और गाइड</string>
     <string name="skins">स्किन्स</string>
@@ -76,4 +80,30 @@
     <string name="back_to_home">होम पर वापस जाएं</string>
     <string name="claim_reward">पुरस्कार का दावा करें</string>
     <string name="earn_points">अंक कमाएं</string>
+
+    <!-- Rate Us -->
+    <string name="rate_us_title">हमें 5 स्टार दें</string>
+    <string name="rate_us_subtitle">तुरंत 5 विज्ञापन स्किप प्राप्त करें!</string>
+    <string name="rate_button">रेट करें</string>
+    <string name="claim_button">दावा करें</string>
+    <string name="rate_confirm_title">इनाम का दावा</string>
+    <string name="rate_confirm_message">क्या आपने हमें 5 स्टार दिए?</string>
+    <string name="yes">हां</string>
+    <string name="no">नहीं</string>
+    <string name="skips_balance">आपके पास %d स्किप्स हैं</string>
+
+    <!-- Ranking -->
+    <string name="ranking_title">साप्ताहिक रैंकिंग</string>
+    <string name="ranking_subtitle">इस हफ्ते के शीर्ष खिलाड़ी</string>
+    <string name="ranking_prize_label">मुख्य पुरस्कार:</string>
+    <string name="ranking_prize_value">टॉप अप खाता</string>
+    <string name="ranking_points_suffix">अंक</string>
+    <string name="ranking_register_title">रैंकिंग पंजीकरण</string>
+    <string name="ranking_join_title">साप्ताहिक रैंकिंग में शामिल हों!</string>
+    <string name="ranking_join_subtitle">वेटरन अकाउंट के लिए प्रतिस्पर्धा करें</string>
+    <string name="label_username">उपयोगकर्ता नाम (Free Fire)</string>
+    <string name="label_email">ईमेल (संपर्क)</string>
+    <string name="btn_continue">जारी रखें</string>
+    <string name="ranking_season_info">सप्ताह 42 - सीज़न 8</string>
+    <string name="ranking_you">आप</string>
 </resources>

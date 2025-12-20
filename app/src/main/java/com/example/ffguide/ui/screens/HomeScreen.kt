@@ -23,7 +23,10 @@ import androidx.compose.foundation.layout.size
 import androidx.compose.foundation.layout.width
 import androidx.compose.foundation.lazy.grid.GridCells
 import androidx.compose.foundation.lazy.grid.LazyVerticalGrid
+import androidx.compose.foundation.lazy.grid.GridItemSpan
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.DateRange
 import androidx.compose.material.icons.filled.Done
@@ -52,19 +55,29 @@ import androidx.compose.ui.graphics.vector.ImageVector
 import androidx.compose.foundation.Image
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.res.painterResource
-import com.example.ffguide.R
-import com.example.ffguide.data.UnlockManager
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.tooling.preview.Preview
 import androidx.compose.ui.unit.dp
-import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.ViewModel
+import androidx.compose.ui.res.stringResource
+import androidx.compose.material3.Button
+import androidx.compose.material3.ButtonDefaults
+import androidx.compose.material3.AlertDialog
+import androidx.compose.material3.TextButton
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.setValue
+
+import com.example.ffguide.R
 import com.example.ffguide.data.PointsManager
+import com.example.ffguide.data.UnlockManager
+import com.example.ffguide.navigation.Screen
+
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.StateFlow
 import javax.inject.Inject
-import androidx.compose.material3.Button
-import androidx.compose.material3.ButtonDefaults
 
 @HiltViewModel
 class HomeViewModel @Inject constructor(
@@ -75,7 +88,7 @@ class HomeViewModel @Inject constructor(
     val adSkips: StateFlow<Int> = unlockManager.adSkipCredits
 
     fun grantRateUsReward() {
-        unlockManager.grantAdSkips(3)
+        unlockManager.grantAdSkips(5)
     }
 }
 
@@ -101,10 +114,73 @@ fun HomeScreen(
     onNavigateToMaps: () -> Unit,
     onNavigateToVehicles: () -> Unit,
     onNavigateToPets: () -> Unit,
+    onNavigateToRanking: () -> Unit,
     onNavigateToTips: () -> Unit,
+    onNavigateToDiamonds: () -> Unit,
+    onNavigateToMacros: () -> Unit,
     onNavigateBack: () -> Unit
 ) {
     val points by viewModel.points.collectAsState()
+    val adSkips by viewModel.adSkips.collectAsState()
+    val context = androidx.compose.ui.platform.LocalContext.current
+
+    HomeScreenContent(
+        points = points,
+        adSkips = adSkips,
+        onRateUs = {
+             val intent = Intent(Intent.ACTION_VIEW).apply {
+                data = Uri.parse("https://play.google.com/store/apps/details?id=${context.packageName}")
+            }
+            try {
+                context.startActivity(intent)
+            } catch (e: Exception) {
+                // Ignore errors
+            }
+        },
+        onClaimReward = {
+            viewModel.grantRateUsReward()
+        },
+        onNavigateToSensitivity = onNavigateToSensitivity,
+        onNavigateToWeapons = onNavigateToWeapons,
+        onNavigateToSkins = onNavigateToSkins,
+        onNavigateToMiniGames = onNavigateToMiniGames,
+        onNavigateToPrivacyPolicy = onNavigateToPrivacyPolicy,
+        onNavigateToDailyReward = onNavigateToDailyReward,
+        onNavigateToCharacters = onNavigateToCharacters,
+        onNavigateToMaps = onNavigateToMaps,
+        onNavigateToVehicles = onNavigateToVehicles,
+        onNavigateToPets = onNavigateToPets,
+        onNavigateToRanking = onNavigateToRanking,
+        onNavigateToTips = onNavigateToTips,
+        onNavigateToDiamonds = onNavigateToDiamonds,
+        onNavigateToMacros = onNavigateToMacros,
+        onNavigateBack = onNavigateBack
+    )
+}
+
+@Composable
+fun HomeScreenContent(
+    points: Int,
+    adSkips: Int,
+    onRateUs: () -> Unit,
+    onClaimReward: () -> Unit,
+    onNavigateToSensitivity: () -> Unit,
+    onNavigateToWeapons: () -> Unit,
+    onNavigateToSkins: () -> Unit,
+    onNavigateToMiniGames: () -> Unit,
+    onNavigateToPrivacyPolicy: () -> Unit,
+    onNavigateToDailyReward: () -> Unit,
+    onNavigateToCharacters: () -> Unit,
+    onNavigateToMaps: () -> Unit,
+    onNavigateToVehicles: () -> Unit,
+    onNavigateToPets: () -> Unit,
+    onNavigateToRanking: () -> Unit,
+    onNavigateToTips: () -> Unit,
+    onNavigateToDiamonds: () -> Unit,
+    onNavigateToMacros: () -> Unit,
+    onNavigateBack: () -> Unit
+) {
+
 
     val menuItems = listOf(
         MenuItem(
@@ -138,6 +214,26 @@ fun HomeScreen(
             onClick = onNavigateToSkins
         ),
         MenuItem(
+            title = stringResource(R.string.diamonds),
+            subtitle = stringResource(R.string.diamonds_subtitle),
+            iconRes = R.drawable.diamantes,
+            gradient = listOf(
+                Color(0xFF00E5FF),
+                Color(0xFF2979FF)
+            ),
+            onClick = onNavigateToDiamonds
+        ),
+        MenuItem(
+            title = stringResource(R.string.macros),
+            subtitle = stringResource(R.string.macros_subtitle),
+            iconRes = R.drawable.macros,
+            gradient = listOf(
+                Color(0xFFFF3D00),
+                Color(0xFFFF9100)
+            ),
+            onClick = onNavigateToMacros
+        ),
+        MenuItem(
             title = stringResource(R.string.daily_rewards),
             subtitle = stringResource(R.string.daily_rewards_subtitle),
             iconRes = R.drawable.dailyrewards,
@@ -148,9 +244,41 @@ fun HomeScreen(
             onClick = onNavigateToDailyReward
         ),
         MenuItem(
+            title = stringResource(R.string.characters),
+            subtitle = stringResource(R.string.characters_subtitle),
+            iconRes = R.drawable.personajes,
+            gradient = listOf(
+                Color(0xFF00C9FF),
+                Color(0xFF92FE9D)
+            ),
+            onClick = onNavigateToCharacters
+        ),
+
+        MenuItem(
+            title = stringResource(R.string.vehicles),
+            subtitle = stringResource(R.string.vehicles_subtitle),
+            iconRes = R.drawable.vehiculos,
+            gradient = listOf(
+                Color(0xFFFF3B3B), // Red
+                Color(0xFFFF6B6B)
+            ),
+            onClick = onNavigateToVehicles
+        ),
+        MenuItem(
+            title = stringResource(R.string.pet_skills),
+            subtitle = stringResource(R.string.pet_skills_subtitle),
+            iconRes = R.drawable.mascotas,
+            // icon = Icons.Default.Favorite,
+            gradient = listOf(
+                Color(0xFFFF69B4), // Pink
+                Color(0xFFFF1493)
+            ),
+            onClick = onNavigateToPets
+        ),
+        MenuItem(
             title = stringResource(R.string.mini_games),
             subtitle = stringResource(R.string.mini_games_subtitle),
-            icon = Icons.Default.Star,
+            iconRes = R.drawable.minijuegos,
             gradient = listOf(
                 Color(0xFFFF10F0), // Neon Pink
                 Color(0xFFBF40BF)
@@ -166,46 +294,6 @@ fun HomeScreen(
                 Color(0xFF2A3A5F)
             ),
             onClick = onNavigateToPrivacyPolicy
-        ),
-        MenuItem(
-            title = stringResource(R.string.characters),
-            subtitle = stringResource(R.string.characters_subtitle),
-            icon = Icons.Default.Person,
-            gradient = listOf(
-                Color(0xFF00C9FF),
-                Color(0xFF92FE9D)
-            ),
-            onClick = onNavigateToCharacters
-        ),
-        MenuItem(
-            title = stringResource(R.string.maps),
-            subtitle = stringResource(R.string.maps_subtitle),
-            icon = Icons.Default.Place,
-            gradient = listOf(
-                Color(0xFFFFD700),
-                Color(0xFFFFA500)
-            ),
-            onClick = onNavigateToMaps
-        ),
-        MenuItem(
-            title = stringResource(R.string.vehicles),
-            subtitle = stringResource(R.string.vehicles_subtitle),
-            icon = Icons.Default.Star,
-            gradient = listOf(
-                Color(0xFFFF3B3B), // Red
-                Color(0xFFFF6B6B)
-            ),
-            onClick = onNavigateToVehicles
-        ),
-        MenuItem(
-            title = stringResource(R.string.pet_skills),
-            subtitle = stringResource(R.string.pet_skills_subtitle),
-            icon = Icons.Default.Favorite,
-            gradient = listOf(
-                Color(0xFFFF69B4), // Pink
-                Color(0xFFFF1493)
-            ),
-            onClick = onNavigateToPets
         ),
         MenuItem(
             title = stringResource(R.string.tips_tricks),
@@ -232,119 +320,172 @@ fun HomeScreen(
         )
         */
         
-        Column(
+        LazyVerticalGrid(
+            columns = GridCells.Fixed(2),
+            horizontalArrangement = Arrangement.spacedBy(12.dp),
+            verticalArrangement = Arrangement.spacedBy(12.dp),
             modifier = Modifier
                 .fillMaxSize()
                 .padding(16.dp)
         ) {
             // Header Card
-            Card(
-                modifier = Modifier
-                    .fillMaxWidth()
-                    .padding(bottom = 16.dp),
-                shape = RoundedCornerShape(16.dp),
-                elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
-                colors = CardDefaults.cardColors(
-                    containerColor = Color(0xFF1A1A2E) // Dark blue-grey
-                )
-            ) {
-                Row(
+            item(span = { GridItemSpan(2) }) {
+                Card(
                     modifier = Modifier
                         .fillMaxWidth()
-                        .padding(20.dp),
-                    horizontalArrangement = Arrangement.SpaceBetween,
-                    verticalAlignment = Alignment.CenterVertically
+                        .padding(bottom = 8.dp),
+                    shape = RoundedCornerShape(16.dp),
+                    elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
+                    colors = CardDefaults.cardColors(
+                        containerColor = Color(0xFF1A1A2E) // Dark blue-grey
+                    )
                 ) {
-                    // Back Arrow
-                    androidx.compose.material3.IconButton(
-                        onClick = onNavigateBack,
-                        modifier = Modifier.size(32.dp)
-                    ) {
-                        Icon(
-                            imageVector = androidx.compose.material.icons.Icons.Default.ArrowBack,
-                            contentDescription = "Back",
-                            tint = Color.White
-                        )
-                    }
-
-                    Column(
+                    Row(
                         modifier = Modifier
-                            .weight(1f)
-                            .padding(horizontal = 8.dp)
+                            .fillMaxWidth()
+                            .padding(20.dp),
+                        horizontalArrangement = Arrangement.SpaceBetween,
+                        verticalAlignment = Alignment.CenterVertically
                     ) {
-                        Text(
-                            text = stringResource(R.string.app_name), // Premios FF
-                            style = MaterialTheme.typography.headlineMedium,
-                            fontWeight = FontWeight.Bold,
-                            color = Color.White
-                        )
-                        Text(
-                            text = "Ultimate Companion",
-                            style = MaterialTheme.typography.bodyMedium,
-                            color = Color.White.copy(alpha = 0.7f)
-                        )
-                    }
-                    
-                    // Points Badge
-                    Surface(
-                        shape = RoundedCornerShape(20.dp),
-                        color = Color(0xFF00E5FF), // Cyan
-                    ) {
-                        Row(
-                            modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
-                            verticalAlignment = Alignment.CenterVertically
+                        // Back Arrow
+                        androidx.compose.material3.IconButton(
+                            onClick = onNavigateBack,
+                            modifier = Modifier.size(32.dp)
                         ) {
                             Icon(
-                                imageVector = Icons.Default.Star,
-                                contentDescription = "Points",
-                                tint = Color.Black,
-                                modifier = Modifier.size(16.dp)
+                                imageVector = androidx.compose.material.icons.Icons.Default.ArrowBack,
+                                contentDescription = "Back",
+                                tint = Color.White
                             )
-                            Spacer(modifier = Modifier.width(4.dp))
+                        }
+
+                        Column(
+                            modifier = Modifier
+                                .weight(1f)
+                                .padding(horizontal = 8.dp)
+                        ) {
                             Text(
-                                text = "$points",
-                                style = MaterialTheme.typography.titleMedium,
+                                text = stringResource(R.string.app_name), // Premios FF
+                                style = MaterialTheme.typography.headlineMedium,
                                 fontWeight = FontWeight.Bold,
-                                color = Color.Black
+                                color = Color.White
+                            )
+                            Text(
+                                text = "Ultimate Companion",
+                                style = MaterialTheme.typography.bodyMedium,
+                                color = Color.White.copy(alpha = 0.7f)
+                            )
+                        }
+                        
+                        // Points Badge
+                        Surface(
+                            shape = RoundedCornerShape(20.dp),
+                            color = Color(0xFF00E5FF), // Cyan
+                        ) {
+                            Row(
+                                modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
+                                verticalAlignment = Alignment.CenterVertically
+                            ) {
+                                Icon(
+                                    imageVector = Icons.Default.Star,
+                                    contentDescription = "Points",
+                                    tint = Color.Black,
+                                    modifier = Modifier.size(16.dp)
+                                )
+                                Spacer(modifier = Modifier.width(4.dp))
+                                Text(
+                                    text = "$points",
+                                    style = MaterialTheme.typography.titleMedium,
+                                    fontWeight = FontWeight.Bold,
+                                    color = Color.Black
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+
+            // Weekly Ranking Widget
+            item(span = { GridItemSpan(2) }) {
+                Card(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .height(180.dp) // Approximate height to match a "widget" feel or grid item
+                        .padding(vertical = 8.dp)
+                        .clickable(onClick = onNavigateToRanking),
+                    shape = RoundedCornerShape(16.dp),
+                    elevation = CardDefaults.cardElevation(defaultElevation = 8.dp)
+                ) {
+                    Box(
+                        modifier = Modifier.fillMaxSize()
+                    ) {
+                        // Background Image
+                        Image(
+                            painter = painterResource(id = R.drawable.ranking_widget),
+                            contentDescription = null,
+                            contentScale = ContentScale.Crop,
+                            modifier = Modifier.fillMaxSize()
+                        )
+                        
+                        // Scrim for text readability (Gradient at bottom)
+                        Box(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .background(
+                                    brush = Brush.verticalGradient(
+                                        colors = listOf(
+                                            Color.Transparent,
+                                            Color.Black.copy(alpha = 0.9f)
+                                        ),
+                                        startY = 100f // Start gradient earlier or just let it default
+                                    )
+                                )
+                        )
+                        
+                        // Content
+                        Column(
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .padding(16.dp),
+                            verticalArrangement = Arrangement.Bottom, // Align to bottom
+                            horizontalAlignment = Alignment.CenterHorizontally
+                        ) {
+                            // Kept text for now, can be removed if image has text
+                            Text(
+                                text = stringResource(R.string.ranking_title).uppercase(),
+                                style = MaterialTheme.typography.titleLarge,
+                                fontWeight = FontWeight.Black,
+                                color = Color.White
+                            )
+                            Text(
+                                text = stringResource(R.string.ranking_subtitle).uppercase(),
+                                style = MaterialTheme.typography.labelLarge,
+                                fontWeight = FontWeight.Bold,
+                                color = Color.White
                             )
                         }
                     }
                 }
             }
 
-            // Rate Us Card
-            val adSkips by viewModel.adSkips.collectAsState()
-            val context = androidx.compose.ui.platform.LocalContext.current
-            
-            RateAppCard(
-                adSkips = adSkips,
-                onRateClick = {
-                    val intent = Intent(Intent.ACTION_VIEW).apply {
-                        data = Uri.parse("https://play.google.com/store/apps/details?id=${context.packageName}")
-                    }
-                    try {
-                        context.startActivity(intent)
-                        viewModel.grantRateUsReward()
-                    } catch (e: Exception) {
-                        viewModel.grantRateUsReward()
-                    }
+            // Rate Us Widget
+            item(span = { GridItemSpan(2) }) {
+                Column {
+                    Spacer(modifier = Modifier.height(8.dp))
+                    RateAppCard(
+                        adSkips = adSkips,
+                        onRateClick = onRateUs,
+                        onClaimClick = onClaimReward
+                    )
+                    Spacer(modifier = Modifier.height(16.dp))
                 }
-            )
-            
-            Spacer(modifier = Modifier.height(16.dp))
+            }
 
-            // Grid of Menu Items
-            LazyVerticalGrid(
-            columns = GridCells.Fixed(2),
-            horizontalArrangement = Arrangement.spacedBy(12.dp),
-            verticalArrangement = Arrangement.spacedBy(12.dp),
-            modifier = Modifier.fillMaxSize()
-        ) {
+            // Menu Items
             items(menuItems.size) { index ->
                 MenuCard(menuItems[index])
             }
         }
-    }
     }
 }
 
@@ -456,48 +597,171 @@ fun MenuCard(item: MenuItem) {
 @Composable
 fun RateAppCard(
     adSkips: Int,
-    onRateClick: () -> Unit
+    onRateClick: () -> Unit,
+    onClaimClick: () -> Unit
 ) {
+    var hasClickedRate by remember { mutableStateOf(false) }
+    var showConfirmDialog by remember { mutableStateOf(false) }
+
+    if (showConfirmDialog) {
+        AlertDialog(
+            onDismissRequest = { showConfirmDialog = false },
+            title = { Text(text = stringResource(R.string.rate_confirm_title)) },
+            text = { Text(text = stringResource(R.string.rate_confirm_message)) },
+            confirmButton = {
+                TextButton(
+                    onClick = {
+                        onClaimClick()
+                        showConfirmDialog = false
+                    }
+                ) {
+                    Text(stringResource(R.string.yes))
+                }
+            },
+            dismissButton = {
+                TextButton(onClick = { showConfirmDialog = false }) {
+                    Text(stringResource(R.string.no))
+                }
+            }
+        )
+    }
+
     Card(
         modifier = Modifier
             .fillMaxWidth()
             .padding(vertical = 8.dp),
-        shape = RoundedCornerShape(16.dp),
-        colors = CardDefaults.cardColors(containerColor = Color(0xFF2A2A40))
+        shape = RoundedCornerShape(24.dp),
+        elevation = CardDefaults.cardElevation(defaultElevation = 8.dp)
     ) {
-        Row(
-            modifier = Modifier.padding(16.dp),
-            horizontalArrangement = Arrangement.SpaceBetween,
-            verticalAlignment = Alignment.CenterVertically
+        Box(
+            modifier = Modifier.background(
+                brush = Brush.horizontalGradient(
+                    colors = listOf(
+                        Color(0xFF2E3192), // Deep Blue
+                        Color(0xFF1BFFFF)  // Cyan accent
+                    )
+                )
+            )
         ) {
-            Column(modifier = Modifier.weight(1f)) {
-                Text(
-                    text = stringResource(R.string.rate_us_title),
-                    style = MaterialTheme.typography.titleMedium,
-                    fontWeight = FontWeight.Bold,
-                    color = Color(0xFFFFD700)
-                )
-                Text(
-                    text = stringResource(R.string.rate_us_subtitle),
-                    style = MaterialTheme.typography.bodySmall,
-                    color = Color.White
-                )
-                if (adSkips > 0) {
+            Row(
+                modifier = Modifier.padding(16.dp),
+                horizontalArrangement = Arrangement.SpaceBetween,
+                verticalAlignment = Alignment.CenterVertically
+            ) {
+                // Text Column (Left)
+                Column(modifier = Modifier.weight(1f)) {
                     Text(
-                        text = stringResource(R.string.skips_balance, adSkips),
-                        style = MaterialTheme.typography.labelSmall,
-                        color = Color.Green,
-                        modifier = Modifier.padding(top = 4.dp)
+                        text = stringResource(R.string.rate_us_title), // "CALIFICANOS 5 ESTRELLAS"
+                        style = MaterialTheme.typography.titleMedium,
+                        fontWeight = FontWeight.Black,
+                        color = Color.White
+                    )
+                    Spacer(modifier = Modifier.height(2.dp))
+                    Text(
+                        text = stringResource(R.string.rate_us_subtitle), // "¡OBTEN 5 AD SKIPS...!"
+                        style = MaterialTheme.typography.titleSmall, // Bigger than bodySmall
+                        fontWeight = FontWeight.ExtraBold,
+                        color = Color.White,
+                        lineHeight = 18.sp // Tighter lines for impact
                     )
                 }
-            }
-            
-            Button(
-                onClick = onRateClick,
-                colors = ButtonDefaults.buttonColors(containerColor = Color(0xFFFFD700))
-            ) {
-                Text(stringResource(R.string.rate_button), color = Color.Black, fontWeight = FontWeight.Bold)
+                
+                Spacer(modifier = Modifier.width(8.dp))
+                
+                // Right Side: Stars + 3D Button
+                Column(
+                    horizontalAlignment = Alignment.CenterHorizontally,
+                    verticalArrangement = Arrangement.Center
+                ) {
+                    // 5 Stars Row (Black)
+                    Row {
+                        repeat(5) {
+                            Icon(
+                                imageVector = Icons.Default.Star,
+                                contentDescription = null,
+                                tint = Color.Black, // Requested: Black
+                                modifier = Modifier.size(20.dp) // Slightly bigger stars
+                            )
+                        }
+                    }
+                    
+                    Spacer(modifier = Modifier.height(8.dp))
+                    
+                    // 3D Clash Royale Style Button
+                    val buttonColor = if (hasClickedRate) Color(0xFFFFD700) else Color.White
+                    val shadowColor = if (hasClickedRate) Color(0xFFC6A500) else Color(0xFFCFD8DC) // Darker Gold or Grey
+                    val buttonText = if (hasClickedRate) stringResource(R.string.claim_button) else stringResource(R.string.rate_button)
+                    
+                    Box(
+                        modifier = Modifier
+                            .height(48.dp) // Taller button
+                            .width(130.dp)
+                            .clickable {
+                                if (hasClickedRate) {
+                                    showConfirmDialog = true
+                                } else {
+                                    onRateClick()
+                                    hasClickedRate = true
+                                }
+                            }
+                    ) {
+                        // Shadow Layer
+                        Surface(
+                            color = shadowColor,
+                            shape = RoundedCornerShape(12.dp),
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .padding(top = 6.dp) // Offset for 3D depth
+                        ) {}
+                        
+                        // Foreground Layer
+                        Surface(
+                            color = buttonColor,
+                            shape = RoundedCornerShape(12.dp),
+                            modifier = Modifier
+                                .fillMaxSize()
+                                .padding(bottom = 6.dp) // Push up to reveal shadow
+                        ) {
+                            Box(contentAlignment = Alignment.Center) {
+                                Text(
+                                    text = buttonText,
+                                    fontWeight = FontWeight.Black,
+                                    style = MaterialTheme.typography.titleSmall,
+                                    color = Color.Black
+                                )
+                            }
+                        }
+                    }
+                }
             }
         }
+    }
+}
+
+@androidx.compose.ui.tooling.preview.Preview
+@Composable
+fun HomeScreenPreview() {
+    MaterialTheme {
+        HomeScreenContent(
+            points = 2500,
+            adSkips = 5,
+            onRateUs = {},
+            onClaimReward = {},
+            onNavigateToSensitivity = {},
+            onNavigateToWeapons = {},
+            onNavigateToSkins = {},
+            onNavigateToMiniGames = {},
+            onNavigateToPrivacyPolicy = {},
+            onNavigateToDailyReward = {},
+            onNavigateToCharacters = {},
+            onNavigateToMaps = {},
+            onNavigateToVehicles = {},
+            onNavigateToPets = {},
+            onNavigateToRanking = {},
+            onNavigateToTips = {},
+            onNavigateToDiamonds = {},
+            onNavigateToMacros = {},
+            onNavigateBack = {}
+        )
     }
 }

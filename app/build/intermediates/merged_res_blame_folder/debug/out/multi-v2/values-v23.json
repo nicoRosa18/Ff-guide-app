@@ -4,7 +4,7 @@
             "outputFile": "com.example.ffguide.app-mergeDebugResources-65:/values-v23/values-v23.xml",
             "map": [
                 {
-                    "source": "/Users/nicolasrosa/.gradle/caches/transforms-3/c2664bf9ca57921ba1fd5be693fa2714/transformed/work-runtime-2.7.0/res/values-v23/values-v23.xml",
+                    "source": "C:\\Users\\Nicolas Garcia\\.gradle\\caches\\transforms-3\\c2664bf9ca57921ba1fd5be693fa2714\\transformed\\work-runtime-2.7.0\\res\\values-v23\\values-v23.xml",
                     "from": {
                         "startLines": "2,3",
                         "startColumns": "4,4",
@@ -14,7 +14,7 @@
                     }
                 },
                 {
-                    "source": "/Users/nicolasrosa/.gradle/caches/transforms-3/27eac4f65a5e9b80088a77face8e9198/transformed/appcompat-1.6.1/res/values-v23/values-v23.xml",
+                    "source": "C:\\Users\\Nicolas Garcia\\.gradle\\caches\\transforms-3\\27eac4f65a5e9b80088a77face8e9198\\transformed\\appcompat-1.6.1\\res\\values-v23\\values-v23.xml",
                     "from": {
                         "startLines": "2,3,4,5,6,20,34,35,36,39,43,44,45,46",
                         "startColumns": "4,4,4,4,4,4,4,4,4,4,4,4,4,4",
