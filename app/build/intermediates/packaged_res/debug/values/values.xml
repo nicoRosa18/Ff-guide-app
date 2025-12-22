@@ -87,6 +87,8 @@
     <string name="bundle_criminal_green_name">Criminal Green Bundle</string>
     <string formatted="false" name="bundle_criminal_red_desc">Join the most dangerous squad with the iconic criminal mask.</string>
     <string name="bundle_criminal_red_name">Criminal Red Bundle</string>
+    <string name="bundle_crimson_desc">Top Criminal Bundle</string>
+    <string name="bundle_crimson_name">Crimson Criminal</string>
     <string formatted="false" name="bundle_hiphop_angel_desc">A perfect blend of street style and divine elegance.</string>
     <string name="bundle_hiphop_angel_name">Hiphop Angel Bundle</string>
     <string formatted="false" name="bundle_hiphop_desc">The legendary Season 2 elite pass bundle. Maximum street cred.</string>

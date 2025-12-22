@@ -191,31 +191,31 @@ ADDED from /Users/nicolasrosa/Documents/GitHub/FF fuide app/Ff-guide-app/app/src
 		ADDED from /Users/nicolasrosa/Documents/GitHub/FF fuide app/Ff-guide-app/app/src/main/AndroidManifest.xml:25:13-49
 	android:name
 		ADDED from /Users/nicolasrosa/Documents/GitHub/FF fuide app/Ff-guide-app/app/src/main/AndroidManifest.xml:24:13-69
-meta-data#com.example.ffguide.BANNER_AD_UNIT_ID
+meta-data#com.ombustudios.emuladorjuegosprro.BANNER_AD_UNIT_ID
 ADDED from /Users/nicolasrosa/Documents/GitHub/FF fuide app/Ff-guide-app/app/src/main/AndroidManifest.xml:27:9-29:56
 	android:value
 		ADDED from /Users/nicolasrosa/Documents/GitHub/FF fuide app/Ff-guide-app/app/src/main/AndroidManifest.xml:29:13-54
 	android:name
-		ADDED from /Users/nicolasrosa/Documents/GitHub/FF fuide app/Ff-guide-app/app/src/main/AndroidManifest.xml:28:13-65
-meta-data#com.example.ffguide.INTERSTITIAL_AD_UNIT_ID
+		ADDED from /Users/nicolasrosa/Documents/GitHub/FF fuide app/Ff-guide-app/app/src/main/AndroidManifest.xml:28:13-80
+meta-data#com.ombustudios.emuladorjuegosprro.INTERSTITIAL_AD_UNIT_ID
 ADDED from /Users/nicolasrosa/Documents/GitHub/FF fuide app/Ff-guide-app/app/src/main/AndroidManifest.xml:31:9-33:62
 	android:value
 		ADDED from /Users/nicolasrosa/Documents/GitHub/FF fuide app/Ff-guide-app/app/src/main/AndroidManifest.xml:33:13-60
 	android:name
-		ADDED from /Users/nicolasrosa/Documents/GitHub/FF fuide app/Ff-guide-app/app/src/main/AndroidManifest.xml:32:13-71
-meta-data#com.example.ffguide.REWARDED_AD_UNIT_ID
+		ADDED from /Users/nicolasrosa/Documents/GitHub/FF fuide app/Ff-guide-app/app/src/main/AndroidManifest.xml:32:13-86
+meta-data#com.ombustudios.emuladorjuegosprro.REWARDED_AD_UNIT_ID
 ADDED from /Users/nicolasrosa/Documents/GitHub/FF fuide app/Ff-guide-app/app/src/main/AndroidManifest.xml:35:9-37:58
 	android:value
 		ADDED from /Users/nicolasrosa/Documents/GitHub/FF fuide app/Ff-guide-app/app/src/main/AndroidManifest.xml:37:13-56
 	android:name
-		ADDED from /Users/nicolasrosa/Documents/GitHub/FF fuide app/Ff-guide-app/app/src/main/AndroidManifest.xml:36:13-67
-meta-data#com.example.ffguide.APP_OPEN_AD_UNIT_ID
+		ADDED from /Users/nicolasrosa/Documents/GitHub/FF fuide app/Ff-guide-app/app/src/main/AndroidManifest.xml:36:13-82
+meta-data#com.ombustudios.emuladorjuegosprro.APP_OPEN_AD_UNIT_ID
 ADDED from /Users/nicolasrosa/Documents/GitHub/FF fuide app/Ff-guide-app/app/src/main/AndroidManifest.xml:39:9-41:58
 	android:value
 		ADDED from /Users/nicolasrosa/Documents/GitHub/FF fuide app/Ff-guide-app/app/src/main/AndroidManifest.xml:41:13-56
 	android:name
-		ADDED from /Users/nicolasrosa/Documents/GitHub/FF fuide app/Ff-guide-app/app/src/main/AndroidManifest.xml:40:13-67
-activity#com.example.ffguide.MainActivity
+		ADDED from /Users/nicolasrosa/Documents/GitHub/FF fuide app/Ff-guide-app/app/src/main/AndroidManifest.xml:40:13-82
+activity#com.ombustudios.emuladorjuegosprro.MainActivity
 ADDED from /Users/nicolasrosa/Documents/GitHub/FF fuide app/Ff-guide-app/app/src/main/AndroidManifest.xml:43:9-52:20
 	android:exported
 		ADDED from /Users/nicolasrosa/Documents/GitHub/FF fuide app/Ff-guide-app/app/src/main/AndroidManifest.xml:45:13-36
@@ -806,7 +806,7 @@ ADDED from [androidx.core:core:1.12.0] /Users/nicolasrosa/.gradle/caches/transfo
 		ADDED from [androidx.core:core:1.12.0] /Users/nicolasrosa/.gradle/caches/transforms-3/72bab42c439662a6e9da9a21fe18e003/transformed/core-1.12.0/AndroidManifest.xml:24:9-44
 	android:name
 		ADDED from [androidx.core:core:1.12.0] /Users/nicolasrosa/.gradle/caches/transforms-3/72bab42c439662a6e9da9a21fe18e003/transformed/core-1.12.0/AndroidManifest.xml:23:9-81
-permission#com.example.ffguide.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+permission#com.ombustudios.emuladorjuegosprro.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
 ADDED from [androidx.core:core:1.12.0] /Users/nicolasrosa/.gradle/caches/transforms-3/72bab42c439662a6e9da9a21fe18e003/transformed/core-1.12.0/AndroidManifest.xml:22:5-24:47
 	android:protectionLevel
 		ADDED from [androidx.core:core:1.12.0] /Users/nicolasrosa/.gradle/caches/transforms-3/72bab42c439662a6e9da9a21fe18e003/transformed/core-1.12.0/AndroidManifest.xml:24:9-44
@@ -816,7 +816,7 @@ uses-permission#${applicationId}.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
 ADDED from [androidx.core:core:1.12.0] /Users/nicolasrosa/.gradle/caches/transforms-3/72bab42c439662a6e9da9a21fe18e003/transformed/core-1.12.0/AndroidManifest.xml:26:5-97
 	android:name
 		ADDED from [androidx.core:core:1.12.0] /Users/nicolasrosa/.gradle/caches/transforms-3/72bab42c439662a6e9da9a21fe18e003/transformed/core-1.12.0/AndroidManifest.xml:26:22-94
-uses-permission#com.example.ffguide.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
+uses-permission#com.ombustudios.emuladorjuegosprro.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION
 ADDED from [androidx.core:core:1.12.0] /Users/nicolasrosa/.gradle/caches/transforms-3/72bab42c439662a6e9da9a21fe18e003/transformed/core-1.12.0/AndroidManifest.xml:26:5-97
 	android:name
 		ADDED from [androidx.core:core:1.12.0] /Users/nicolasrosa/.gradle/caches/transforms-3/72bab42c439662a6e9da9a21fe18e003/transformed/core-1.12.0/AndroidManifest.xml:26:22-94

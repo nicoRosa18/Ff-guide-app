@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.example.ffguide.app-mergeDebugResources-65:/values-is/values-is.xml",
+            "outputFile": "com.ombustudios.emuladorjuegosprro.app-mergeDebugResources-65:/values-is/values-is.xml",
             "map": [
                 {
                     "source": "/Users/nicolasrosa/.gradle/caches/transforms-3/3d65659f60b92c2f7dfe9cd3b6113a3b/transformed/material3-1.1.1/res/values-is/values-is.xml",

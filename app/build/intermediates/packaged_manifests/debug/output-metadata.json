@@ -4,7 +4,7 @@
     "type": "PACKAGED_MANIFESTS",
     "kind": "Directory"
   },
-  "applicationId": "com.example.ffguide",
+  "applicationId": "com.ombustudios.emuladorjuegosprro",
   "variantName": "debug",
   "elements": [
     {

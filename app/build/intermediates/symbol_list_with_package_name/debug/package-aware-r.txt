@@ -1,4 +1,4 @@
-com.example.ffguide
+com.ombustudios.emuladorjuegosprro
 anim abc_fade_in
 anim abc_fade_out
 anim abc_grow_fade_in_from_bottom
@@ -1106,6 +1106,8 @@ string bundle_criminal_green_desc
 string bundle_criminal_green_name
 string bundle_criminal_red_desc
 string bundle_criminal_red_name
+string bundle_crimson_desc
+string bundle_crimson_name
 string bundle_hiphop_angel_desc
 string bundle_hiphop_angel_name
 string bundle_hiphop_desc

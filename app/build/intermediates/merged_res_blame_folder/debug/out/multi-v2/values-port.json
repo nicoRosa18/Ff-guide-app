@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.example.ffguide.app-mergeDebugResources-65:/values-port/values-port.xml",
+            "outputFile": "com.ombustudios.emuladorjuegosprro.app-mergeDebugResources-65:/values-port/values-port.xml",
             "map": [
                 {
                     "source": "/Users/nicolasrosa/.gradle/caches/transforms-3/27eac4f65a5e9b80088a77face8e9198/transformed/appcompat-1.6.1/res/values-port/values-port.xml",

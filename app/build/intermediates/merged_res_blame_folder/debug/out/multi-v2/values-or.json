@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.example.ffguide.app-mergeDebugResources-65:/values-or/values-or.xml",
+            "outputFile": "com.ombustudios.emuladorjuegosprro.app-mergeDebugResources-65:/values-or/values-or.xml",
             "map": [
                 {
                     "source": "/Users/nicolasrosa/.gradle/caches/transforms-3/6b13a7853034788aa851ecf402bfa854/transformed/play-services-basement-18.2.0/res/values-or/values.xml",

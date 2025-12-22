@@ -1105,6 +1105,8 @@ int string bundle_criminal_green_desc 0x7f0e004d
 int string bundle_criminal_green_name 0x7f0e004e
 int string bundle_criminal_red_desc 0x7f0e004f
 int string bundle_criminal_red_name 0x7f0e0050
+int string bundle_crimson_desc 0x7f0e0051
+int string bundle_crimson_name 0x7f0e0052
 int string bundle_hiphop_angel_desc 0x7f0e0053
 int string bundle_hiphop_angel_name 0x7f0e0054
 int string bundle_hiphop_desc 0x7f0e0055

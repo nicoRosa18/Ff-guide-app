@@ -6,11 +6,11 @@ plugins {
 }
 
 android {
-    namespace = "com.example.ffguide"
+    namespace = "com.ombustudios.emuladorjuegosprro"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.example.ffguide"
+        applicationId = "com.ombustudios.emuladorjuegosprro"
         minSdk = 24
         targetSdk = 34
         versionCode = 1

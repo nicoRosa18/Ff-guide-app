@@ -4,7 +4,7 @@
     "type": "COMPATIBLE_SCREEN_MANIFEST",
     "kind": "Directory"
   },
-  "applicationId": "com.example.ffguide",
+  "applicationId": "com.ombustudios.emuladorjuegosprro",
   "variantName": "debug",
   "elements": []
 }

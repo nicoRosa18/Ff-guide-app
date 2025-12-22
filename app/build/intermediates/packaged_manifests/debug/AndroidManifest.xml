@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.example.ffguide"
+    package="com.ombustudios.emuladorjuegosprro"
     android:versionCode="1"
     android:versionName="1.0" >
 
@@ -37,13 +37,13 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
 
     <permission
-        android:name="com.example.ffguide.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+        android:name="com.ombustudios.emuladorjuegosprro.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
         android:protectionLevel="signature" />
 
-    <uses-permission android:name="com.example.ffguide.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+    <uses-permission android:name="com.ombustudios.emuladorjuegosprro.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
 
     <application
-        android:name="com.example.ffguide.FFGuideApp"
+        android:name="com.ombustudios.emuladorjuegosprro.FFGuideApp"
         android:allowBackup="true"
         android:appComponentFactory="androidx.core.app.CoreComponentFactory"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -55,6 +55,7 @@
         android:localeConfig="@xml/locales_config"
         android:roundIcon="@drawable/logo"
         android:supportsRtl="true"
+        android:testOnly="true"
         android:theme="@style/Theme.FFGuideApp" >
 
         <!-- AdMob App ID -->
@@ -62,20 +63,20 @@
             android:name="com.google.android.gms.ads.APPLICATION_ID"
             android:value="@string/admob_app_id" />
         <meta-data
-            android:name="com.example.ffguide.BANNER_AD_UNIT_ID"
+            android:name="com.ombustudios.emuladorjuegosprro.BANNER_AD_UNIT_ID"
             android:value="@string/ad_unit_id_banner" />
         <meta-data
-            android:name="com.example.ffguide.INTERSTITIAL_AD_UNIT_ID"
+            android:name="com.ombustudios.emuladorjuegosprro.INTERSTITIAL_AD_UNIT_ID"
             android:value="@string/ad_unit_id_interstitial" />
         <meta-data
-            android:name="com.example.ffguide.REWARDED_AD_UNIT_ID"
+            android:name="com.ombustudios.emuladorjuegosprro.REWARDED_AD_UNIT_ID"
             android:value="@string/ad_unit_id_rewarded" />
         <meta-data
-            android:name="com.example.ffguide.APP_OPEN_AD_UNIT_ID"
+            android:name="com.ombustudios.emuladorjuegosprro.APP_OPEN_AD_UNIT_ID"
             android:value="@string/ad_unit_id_app_open" />
 
         <activity
-            android:name="com.example.ffguide.MainActivity"
+            android:name="com.ombustudios.emuladorjuegosprro.MainActivity"
             android:exported="true"
             android:theme="@style/Theme.FFGuideApp" >
             <intent-filter>
@@ -93,7 +94,7 @@
 
         <provider
             android:name="com.google.android.gms.ads.MobileAdsInitProvider"
-            android:authorities="com.example.ffguide.mobileadsinitprovider"
+            android:authorities="com.ombustudios.emuladorjuegosprro.mobileadsinitprovider"
             android:exported="false"
             android:initOrder="100" />
 
@@ -133,7 +134,7 @@
 
         <provider
             android:name="androidx.startup.InitializationProvider"
-            android:authorities="com.example.ffguide.androidx-startup"
+            android:authorities="com.ombustudios.emuladorjuegosprro.androidx-startup"
             android:exported="false" >
             <meta-data
                 android:name="androidx.work.WorkManagerInitializer"

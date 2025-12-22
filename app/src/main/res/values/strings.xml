@@ -14,7 +14,9 @@
     <string name="language_portuguese">Português</string>
     <string name="language_hindi">हिन्दी</string>
     <string name="continue_label">Continue</string>
-    
+    <string name="bundle_crimson_name">Crimson Criminal</string>
+    <string name="bundle_crimson_desc">Top Criminal Bundle</string>
+
     <!-- Home Screen -->
     <string name="home_title">FF Guide</string>
     <string name="sensitivity">Sensitivity</string>
