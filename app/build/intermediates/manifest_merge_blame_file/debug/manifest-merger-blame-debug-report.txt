@@ -1,12 +1,12 @@
 1<?xml version="1.0" encoding="utf-8"?>
 2<manifest xmlns:android="http://schemas.android.com/apk/res/android"
-3    package="com.ombustudios.emuladorjuegosprro"
-4    android:versionCode="1"
-5    android:versionName="1.0" >
+3    package="com.emulador.gameunlocker"
+4    android:versionCode="16"
+5    android:versionName="16.0" >
 6
 7    <uses-sdk
 8        android:minSdkVersion="24"
-9        android:targetSdkVersion="34" />
+9        android:targetSdkVersion="35" />
 10
 11    <!-- AdMob Permission -->
 12    <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
@@ -65,18 +65,18 @@
 38
 39    <permission
 39-->[androidx.core:core:1.12.0] /Users/nicolasrosa/.gradle/caches/transforms-3/72bab42c439662a6e9da9a21fe18e003/transformed/core-1.12.0/AndroidManifest.xml:22:5-24:47
-40        android:name="com.ombustudios.emuladorjuegosprro.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+40        android:name="com.emulador.gameunlocker.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
 40-->[androidx.core:core:1.12.0] /Users/nicolasrosa/.gradle/caches/transforms-3/72bab42c439662a6e9da9a21fe18e003/transformed/core-1.12.0/AndroidManifest.xml:23:9-81
 41        android:protectionLevel="signature" />
 41-->[androidx.core:core:1.12.0] /Users/nicolasrosa/.gradle/caches/transforms-3/72bab42c439662a6e9da9a21fe18e003/transformed/core-1.12.0/AndroidManifest.xml:24:9-44
 42
-43    <uses-permission android:name="com.ombustudios.emuladorjuegosprro.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+43    <uses-permission android:name="com.emulador.gameunlocker.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
 43-->[androidx.core:core:1.12.0] /Users/nicolasrosa/.gradle/caches/transforms-3/72bab42c439662a6e9da9a21fe18e003/transformed/core-1.12.0/AndroidManifest.xml:26:5-97
 43-->[androidx.core:core:1.12.0] /Users/nicolasrosa/.gradle/caches/transforms-3/72bab42c439662a6e9da9a21fe18e003/transformed/core-1.12.0/AndroidManifest.xml:26:22-94
 44
 45    <application
 45-->/Users/nicolasrosa/Documents/GitHub/FF fuide app/Ff-guide-app/app/src/main/AndroidManifest.xml:9:5-53:19
-46        android:name="com.ombustudios.emuladorjuegosprro.FFGuideApp"
+46        android:name="com.emulador.gameunlocker.FFGuideApp"
 46-->/Users/nicolasrosa/Documents/GitHub/FF fuide app/Ff-guide-app/app/src/main/AndroidManifest.xml:10:9-35
 47        android:allowBackup="true"
 47-->/Users/nicolasrosa/Documents/GitHub/FF fuide app/Ff-guide-app/app/src/main/AndroidManifest.xml:11:9-35
@@ -111,32 +111,32 @@
 64-->/Users/nicolasrosa/Documents/GitHub/FF fuide app/Ff-guide-app/app/src/main/AndroidManifest.xml:25:13-49
 65        <meta-data
 65-->/Users/nicolasrosa/Documents/GitHub/FF fuide app/Ff-guide-app/app/src/main/AndroidManifest.xml:27:9-29:56
-66            android:name="com.ombustudios.emuladorjuegosprro.BANNER_AD_UNIT_ID"
-66-->/Users/nicolasrosa/Documents/GitHub/FF fuide app/Ff-guide-app/app/src/main/AndroidManifest.xml:28:13-80
+66            android:name="com.emulador.gameunlocker.BANNER_AD_UNIT_ID"
+66-->/Users/nicolasrosa/Documents/GitHub/FF fuide app/Ff-guide-app/app/src/main/AndroidManifest.xml:28:13-71
 67            android:value="@string/ad_unit_id_banner" />
 67-->/Users/nicolasrosa/Documents/GitHub/FF fuide app/Ff-guide-app/app/src/main/AndroidManifest.xml:29:13-54
 68        <meta-data
 68-->/Users/nicolasrosa/Documents/GitHub/FF fuide app/Ff-guide-app/app/src/main/AndroidManifest.xml:31:9-33:62
-69            android:name="com.ombustudios.emuladorjuegosprro.INTERSTITIAL_AD_UNIT_ID"
-69-->/Users/nicolasrosa/Documents/GitHub/FF fuide app/Ff-guide-app/app/src/main/AndroidManifest.xml:32:13-86
+69            android:name="com.emulador.gameunlocker.INTERSTITIAL_AD_UNIT_ID"
+69-->/Users/nicolasrosa/Documents/GitHub/FF fuide app/Ff-guide-app/app/src/main/AndroidManifest.xml:32:13-77
 70            android:value="@string/ad_unit_id_interstitial" />
 70-->/Users/nicolasrosa/Documents/GitHub/FF fuide app/Ff-guide-app/app/src/main/AndroidManifest.xml:33:13-60
 71        <meta-data
 71-->/Users/nicolasrosa/Documents/GitHub/FF fuide app/Ff-guide-app/app/src/main/AndroidManifest.xml:35:9-37:58
-72            android:name="com.ombustudios.emuladorjuegosprro.REWARDED_AD_UNIT_ID"
-72-->/Users/nicolasrosa/Documents/GitHub/FF fuide app/Ff-guide-app/app/src/main/AndroidManifest.xml:36:13-82
+72            android:name="com.emulador.gameunlocker.REWARDED_AD_UNIT_ID"
+72-->/Users/nicolasrosa/Documents/GitHub/FF fuide app/Ff-guide-app/app/src/main/AndroidManifest.xml:36:13-73
 73            android:value="@string/ad_unit_id_rewarded" />
 73-->/Users/nicolasrosa/Documents/GitHub/FF fuide app/Ff-guide-app/app/src/main/AndroidManifest.xml:37:13-56
 74        <meta-data
 74-->/Users/nicolasrosa/Documents/GitHub/FF fuide app/Ff-guide-app/app/src/main/AndroidManifest.xml:39:9-41:58
-75            android:name="com.ombustudios.emuladorjuegosprro.APP_OPEN_AD_UNIT_ID"
-75-->/Users/nicolasrosa/Documents/GitHub/FF fuide app/Ff-guide-app/app/src/main/AndroidManifest.xml:40:13-82
+75            android:name="com.emulador.gameunlocker.APP_OPEN_AD_UNIT_ID"
+75-->/Users/nicolasrosa/Documents/GitHub/FF fuide app/Ff-guide-app/app/src/main/AndroidManifest.xml:40:13-73
 76            android:value="@string/ad_unit_id_app_open" />
 76-->/Users/nicolasrosa/Documents/GitHub/FF fuide app/Ff-guide-app/app/src/main/AndroidManifest.xml:41:13-56
 77
 78        <activity
 78-->/Users/nicolasrosa/Documents/GitHub/FF fuide app/Ff-guide-app/app/src/main/AndroidManifest.xml:43:9-52:20
-79            android:name="com.ombustudios.emuladorjuegosprro.MainActivity"
+79            android:name="com.emulador.gameunlocker.MainActivity"
 79-->/Users/nicolasrosa/Documents/GitHub/FF fuide app/Ff-guide-app/app/src/main/AndroidManifest.xml:44:13-41
 80            android:exported="true"
 80-->/Users/nicolasrosa/Documents/GitHub/FF fuide app/Ff-guide-app/app/src/main/AndroidManifest.xml:45:13-36
@@ -169,7 +169,7 @@
 95-->[com.google.android.gms:play-services-ads-lite:22.6.0] /Users/nicolasrosa/.gradle/caches/transforms-3/50dd4ab2072f9d50e0c0cd8c756af28b/transformed/play-services-ads-lite-22.6.0/AndroidManifest.xml:63:9-68:43
 96            android:name="com.google.android.gms.ads.MobileAdsInitProvider"
 96-->[com.google.android.gms:play-services-ads-lite:22.6.0] /Users/nicolasrosa/.gradle/caches/transforms-3/50dd4ab2072f9d50e0c0cd8c756af28b/transformed/play-services-ads-lite-22.6.0/AndroidManifest.xml:64:13-76
-97            android:authorities="com.ombustudios.emuladorjuegosprro.mobileadsinitprovider"
+97            android:authorities="com.emulador.gameunlocker.mobileadsinitprovider"
 97-->[com.google.android.gms:play-services-ads-lite:22.6.0] /Users/nicolasrosa/.gradle/caches/transforms-3/50dd4ab2072f9d50e0c0cd8c756af28b/transformed/play-services-ads-lite-22.6.0/AndroidManifest.xml:65:13-73
 98            android:exported="false"
 98-->[com.google.android.gms:play-services-ads-lite:22.6.0] /Users/nicolasrosa/.gradle/caches/transforms-3/50dd4ab2072f9d50e0c0cd8c756af28b/transformed/play-services-ads-lite-22.6.0/AndroidManifest.xml:66:13-37
@@ -242,7 +242,7 @@
 135-->[androidx.work:work-runtime:2.7.0] /Users/nicolasrosa/.gradle/caches/transforms-3/c2664bf9ca57921ba1fd5be693fa2714/transformed/work-runtime-2.7.0/AndroidManifest.xml:31:9-39:20
 136            android:name="androidx.startup.InitializationProvider"
 136-->[androidx.work:work-runtime:2.7.0] /Users/nicolasrosa/.gradle/caches/transforms-3/c2664bf9ca57921ba1fd5be693fa2714/transformed/work-runtime-2.7.0/AndroidManifest.xml:32:13-67
-137            android:authorities="com.ombustudios.emuladorjuegosprro.androidx-startup"
+137            android:authorities="com.emulador.gameunlocker.androidx-startup"
 137-->[androidx.work:work-runtime:2.7.0] /Users/nicolasrosa/.gradle/caches/transforms-3/c2664bf9ca57921ba1fd5be693fa2714/transformed/work-runtime-2.7.0/AndroidManifest.xml:33:13-68
 138            android:exported="false" >
 138-->[androidx.work:work-runtime:2.7.0] /Users/nicolasrosa/.gradle/caches/transforms-3/c2664bf9ca57921ba1fd5be693fa2714/transformed/work-runtime-2.7.0/AndroidManifest.xml:34:13-37

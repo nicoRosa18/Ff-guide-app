@@ -1,182 +1,182 @@
 [
     {
-        "merged": "com.ombustudios.emuladorjuegosprro.app-merged_res-67:/drawable_bundle_sakura.webp.flat",
-        "source": "com.ombustudios.emuladorjuegosprro.app-main-69:/drawable/bundle_sakura.webp"
+        "merged": "com.emulador.gameunlocker.app-merged_res-67:/drawable_button_red.webp.flat",
+        "source": "com.emulador.gameunlocker.app-main-69:/drawable/button_red.webp"
     },
     {
-        "merged": "com.ombustudios.emuladorjuegosprro.app-merged_res-67:/drawable_logo.webp.flat",
-        "source": "com.ombustudios.emuladorjuegosprro.app-main-69:/drawable/logo.webp"
+        "merged": "com.emulador.gameunlocker.app-merged_res-67:/drawable_runner_walk_1.webp.flat",
+        "source": "com.emulador.gameunlocker.app-main-69:/drawable/runner_walk_1.webp"
     },
     {
-        "merged": "com.ombustudios.emuladorjuegosprro.app-merged_res-67:/drawable_ic_launcher_background.xml.flat",
-        "source": "com.ombustudios.emuladorjuegosprro.app-main-69:/drawable/ic_launcher_background.xml"
+        "merged": "com.emulador.gameunlocker.app-merged_res-67:/drawable_armas.webp.flat",
+        "source": "com.emulador.gameunlocker.app-main-69:/drawable/armas.webp"
     },
     {
-        "merged": "com.ombustudios.emuladorjuegosprro.app-merged_res-67:/drawable_dailyrewards.webp.flat",
-        "source": "com.ombustudios.emuladorjuegosprro.app-main-69:/drawable/dailyrewards.webp"
+        "merged": "com.emulador.gameunlocker.app-merged_res-67:/drawable_ic_launcher_background.xml.flat",
+        "source": "com.emulador.gameunlocker.app-main-69:/drawable/ic_launcher_background.xml"
     },
     {
-        "merged": "com.ombustudios.emuladorjuegosprro.app-merged_res-67:/drawable_ump_booyah_day.webp.flat",
-        "source": "com.ombustudios.emuladorjuegosprro.app-main-69:/drawable/ump_booyah_day.webp"
+        "merged": "com.emulador.gameunlocker.app-merged_res-67:/drawable_kord_killspark_shinobi.webp.flat",
+        "source": "com.emulador.gameunlocker.app-main-69:/drawable/kord_killspark_shinobi.webp"
     },
     {
-        "merged": "com.ombustudios.emuladorjuegosprro.app-merged_res-67:/drawable_button_red.webp.flat",
-        "source": "com.ombustudios.emuladorjuegosprro.app-main-69:/drawable/button_red.webp"
+        "merged": "com.emulador.gameunlocker.app-merged_res-67:/xml_backup_rules.xml.flat",
+        "source": "com.emulador.gameunlocker.app-main-69:/xml/backup_rules.xml"
     },
     {
-        "merged": "com.ombustudios.emuladorjuegosprro.app-merged_res-67:/drawable_runner_walk_1.webp.flat",
-        "source": "com.ombustudios.emuladorjuegosprro.app-main-69:/drawable/runner_walk_1.webp"
+        "merged": "com.emulador.gameunlocker.app-merged_res-67:/drawable_m4a1_genos.webp.flat",
+        "source": "com.emulador.gameunlocker.app-main-69:/drawable/m4a1_genos.webp"
     },
     {
-        "merged": "com.ombustudios.emuladorjuegosprro.app-merged_res-67:/drawable_ic_runner.xml.flat",
-        "source": "com.ombustudios.emuladorjuegosprro.app-main-69:/drawable/ic_runner.xml"
+        "merged": "com.emulador.gameunlocker.app-merged_res-67:/drawable_saitamapajama.webp.flat",
+        "source": "com.emulador.gameunlocker.app-main-69:/drawable/saitamapajama.webp"
     },
     {
-        "merged": "com.ombustudios.emuladorjuegosprro.app-merged_res-67:/drawable_armas.webp.flat",
-        "source": "com.ombustudios.emuladorjuegosprro.app-main-69:/drawable/armas.webp"
+        "merged": "com.emulador.gameunlocker.app-merged_res-67:/drawable_bundle_sakura.webp.flat",
+        "source": "com.emulador.gameunlocker.app-main-69:/drawable/bundle_sakura.webp"
     },
     {
-        "merged": "com.ombustudios.emuladorjuegosprro.app-merged_res-67:/drawable_aug_quantic_unknown.webp.flat",
-        "source": "com.ombustudios.emuladorjuegosprro.app-main-69:/drawable/aug_quantic_unknown.webp"
+        "merged": "com.emulador.gameunlocker.app-merged_res-67:/font_ff_font.otf.flat",
+        "source": "com.emulador.gameunlocker.app-main-69:/font/ff_font.otf"
     },
     {
-        "merged": "com.ombustudios.emuladorjuegosprro.app-merged_res-67:/drawable_bluedracoak.webp.flat",
-        "source": "com.ombustudios.emuladorjuegosprro.app-main-69:/drawable/bluedracoak.webp"
+        "merged": "com.emulador.gameunlocker.app-merged_res-67:/drawable_minijuegos.webp.flat",
+        "source": "com.emulador.gameunlocker.app-main-69:/drawable/minijuegos.webp"
     },
     {
-        "merged": "com.ombustudios.emuladorjuegosprro.app-merged_res-67:/drawable_vehiculos.webp.flat",
-        "source": "com.ombustudios.emuladorjuegosprro.app-main-69:/drawable/vehiculos.webp"
+        "merged": "com.emulador.gameunlocker.app-merged_res-67:/xml_locales_config.xml.flat",
+        "source": "com.emulador.gameunlocker.app-main-69:/xml/locales_config.xml"
     },
     {
-        "merged": "com.ombustudios.emuladorjuegosprro.app-merged_res-67:/xml_data_extraction_rules.xml.flat",
-        "source": "com.ombustudios.emuladorjuegosprro.app-main-69:/xml/data_extraction_rules.xml"
+        "merged": "com.emulador.gameunlocker.app-merged_res-67:/drawable_airspeedacebundle.webp.flat",
+        "source": "com.emulador.gameunlocker.app-main-69:/drawable/airspeedacebundle.webp"
     },
     {
-        "merged": "com.ombustudios.emuladorjuegosprro.app-merged_res-67:/drawable_m4a1_genos.webp.flat",
-        "source": "com.ombustudios.emuladorjuegosprro.app-main-69:/drawable/m4a1_genos.webp"
+        "merged": "com.emulador.gameunlocker.app-merged_res-67:/drawable_skins.webp.flat",
+        "source": "com.emulador.gameunlocker.app-main-69:/drawable/skins.webp"
     },
     {
-        "merged": "com.ombustudios.emuladorjuegosprro.app-merged_res-67:/drawable_skins.webp.flat",
-        "source": "com.ombustudios.emuladorjuegosprro.app-main-69:/drawable/skins.webp"
+        "merged": "com.emulador.gameunlocker.app-merged_res-67:/drawable_game_background.webp.flat",
+        "source": "com.emulador.gameunlocker.app-main-69:/drawable/game_background.webp"
     },
     {
-        "merged": "com.ombustudios.emuladorjuegosprro.app-merged_res-67:/drawable_item_angelic_pants.webp.flat",
-        "source": "com.ombustudios.emuladorjuegosprro.app-main-69:/drawable/item_angelic_pants.webp"
+        "merged": "com.emulador.gameunlocker.app-merged_res-67:/drawable_vehiculos.webp.flat",
+        "source": "com.emulador.gameunlocker.app-main-69:/drawable/vehiculos.webp"
     },
     {
-        "merged": "com.ombustudios.emuladorjuegosprro.app-merged_res-67:/drawable_personajes.webp.flat",
-        "source": "com.ombustudios.emuladorjuegosprro.app-main-69:/drawable/personajes.webp"
+        "merged": "com.emulador.gameunlocker.app-merged_res-67:/drawable_skin_cobra.webp.flat",
+        "source": "com.emulador.gameunlocker.app-main-69:/drawable/skin_cobra.webp"
     },
     {
-        "merged": "com.ombustudios.emuladorjuegosprro.app-merged_res-67:/drawable_macros.webp.flat",
-        "source": "com.ombustudios.emuladorjuegosprro.app-main-69:/drawable/macros.webp"
+        "merged": "com.emulador.gameunlocker.app-merged_res-67:/drawable_personajes.webp.flat",
+        "source": "com.emulador.gameunlocker.app-main-69:/drawable/personajes.webp"
     },
     {
-        "merged": "com.ombustudios.emuladorjuegosprro.app-merged_res-67:/drawable_saitamapajama.webp.flat",
-        "source": "com.ombustudios.emuladorjuegosprro.app-main-69:/drawable/saitamapajama.webp"
+        "merged": "com.emulador.gameunlocker.app-merged_res-67:/drawable_sensibilidad.webp.flat",
+        "source": "com.emulador.gameunlocker.app-main-69:/drawable/sensibilidad.webp"
     },
     {
-        "merged": "com.ombustudios.emuladorjuegosprro.app-merged_res-67:/drawable_sensibilidad.webp.flat",
-        "source": "com.ombustudios.emuladorjuegosprro.app-main-69:/drawable/sensibilidad.webp"
+        "merged": "com.emulador.gameunlocker.app-merged_res-67:/drawable_gate_red.webp.flat",
+        "source": "com.emulador.gameunlocker.app-main-69:/drawable/gate_red.webp"
     },
     {
-        "merged": "com.ombustudios.emuladorjuegosprro.app-merged_res-67:/font_ff_font.otf.flat",
-        "source": "com.ombustudios.emuladorjuegosprro.app-main-69:/font/ff_font.otf"
+        "merged": "com.emulador.gameunlocker.app-merged_res-67:/drawable_metal_panel.webp.flat",
+        "source": "com.emulador.gameunlocker.app-main-69:/drawable/metal_panel.webp"
     },
     {
-        "merged": "com.ombustudios.emuladorjuegosprro.app-merged_res-67:/drawable_skin_cobra.webp.flat",
-        "source": "com.ombustudios.emuladorjuegosprro.app-main-69:/drawable/skin_cobra.webp"
+        "merged": "com.emulador.gameunlocker.app-merged_res-67:/drawable_button_blue.webp.flat",
+        "source": "com.emulador.gameunlocker.app-main-69:/drawable/button_blue.webp"
     },
     {
-        "merged": "com.ombustudios.emuladorjuegosprro.app-merged_res-67:/drawable_mascotas.webp.flat",
-        "source": "com.ombustudios.emuladorjuegosprro.app-main-69:/drawable/mascotas.webp"
+        "merged": "com.emulador.gameunlocker.app-merged_res-67:/drawable_diamantes.webp.flat",
+        "source": "com.emulador.gameunlocker.app-main-69:/drawable/diamantes.webp"
     },
     {
-        "merged": "com.ombustudios.emuladorjuegosprro.app-merged_res-67:/drawable_minijuegos.webp.flat",
-        "source": "com.ombustudios.emuladorjuegosprro.app-main-69:/drawable/minijuegos.webp"
+        "merged": "com.emulador.gameunlocker.app-merged_res-67:/drawable_shadowearth.webp.flat",
+        "source": "com.emulador.gameunlocker.app-main-69:/drawable/shadowearth.webp"
     },
     {
-        "merged": "com.ombustudios.emuladorjuegosprro.app-merged_res-67:/xml_locales_config.xml.flat",
-        "source": "com.ombustudios.emuladorjuegosprro.app-main-69:/xml/locales_config.xml"
+        "merged": "com.emulador.gameunlocker.app-merged_res-67:/drawable_ic_road_stripe.xml.flat",
+        "source": "com.emulador.gameunlocker.app-main-69:/drawable/ic_road_stripe.xml"
     },
     {
-        "merged": "com.ombustudios.emuladorjuegosprro.app-merged_res-67:/drawable_ic_road_stripe.xml.flat",
-        "source": "com.ombustudios.emuladorjuegosprro.app-main-69:/drawable/ic_road_stripe.xml"
+        "merged": "com.emulador.gameunlocker.app-merged_res-67:/drawable_ic_runner.xml.flat",
+        "source": "com.emulador.gameunlocker.app-main-69:/drawable/ic_runner.xml"
     },
     {
-        "merged": "com.ombustudios.emuladorjuegosprro.app-merged_res-67:/drawable_glass_panel.webp.flat",
-        "source": "com.ombustudios.emuladorjuegosprro.app-main-69:/drawable/glass_panel.webp"
+        "merged": "com.emulador.gameunlocker.app-merged_res-67:/drawable_obstacle_spikes.webp.flat",
+        "source": "com.emulador.gameunlocker.app-main-69:/drawable/obstacle_spikes.webp"
     },
     {
-        "merged": "com.ombustudios.emuladorjuegosprro.app-merged_res-67:/drawable_hiphopbundle.webp.flat",
-        "source": "com.ombustudios.emuladorjuegosprro.app-main-69:/drawable/hiphopbundle.webp"
+        "merged": "com.emulador.gameunlocker.app-merged_res-67:/drawable_logo.webp.flat",
+        "source": "com.emulador.gameunlocker.app-main-69:/drawable/logo.webp"
     },
     {
-        "merged": "com.ombustudios.emuladorjuegosprro.app-merged_res-67:/drawable_game_background.webp.flat",
-        "source": "com.ombustudios.emuladorjuegosprro.app-main-69:/drawable/game_background.webp"
+        "merged": "com.emulador.gameunlocker.app-merged_res-67:/drawable_runner_walk_2.webp.flat",
+        "source": "com.emulador.gameunlocker.app-main-69:/drawable/runner_walk_2.webp"
     },
     {
-        "merged": "com.ombustudios.emuladorjuegosprro.app-merged_res-67:/drawable_runner_walk_2.webp.flat",
-        "source": "com.ombustudios.emuladorjuegosprro.app-main-69:/drawable/runner_walk_2.webp"
+        "merged": "com.emulador.gameunlocker.app-merged_res-67:/drawable_app_bg.webp.flat",
+        "source": "com.emulador.gameunlocker.app-main-69:/drawable/app_bg.webp"
     },
     {
-        "merged": "com.ombustudios.emuladorjuegosprro.app-merged_res-67:/drawable_shadowearth.webp.flat",
-        "source": "com.ombustudios.emuladorjuegosprro.app-main-69:/drawable/shadowearth.webp"
+        "merged": "com.emulador.gameunlocker.app-merged_res-67:/drawable_gate_green.webp.flat",
+        "source": "com.emulador.gameunlocker.app-main-69:/drawable/gate_green.webp"
     },
     {
-        "merged": "com.ombustudios.emuladorjuegosprro.app-merged_res-67:/xml_backup_rules.xml.flat",
-        "source": "com.ombustudios.emuladorjuegosprro.app-main-69:/xml/backup_rules.xml"
+        "merged": "com.emulador.gameunlocker.app-merged_res-67:/drawable_ranking_widget.webp.flat",
+        "source": "com.emulador.gameunlocker.app-main-69:/drawable/ranking_widget.webp"
     },
     {
-        "merged": "com.ombustudios.emuladorjuegosprro.app-merged_res-67:/drawable_bundle_criminal_green.webp.flat",
-        "source": "com.ombustudios.emuladorjuegosprro.app-main-69:/drawable/bundle_criminal_green.webp"
+        "merged": "com.emulador.gameunlocker.app-merged_res-67:/drawable_bluedracoak.webp.flat",
+        "source": "com.emulador.gameunlocker.app-main-69:/drawable/bluedracoak.webp"
     },
     {
-        "merged": "com.ombustudios.emuladorjuegosprro.app-merged_res-67:/drawable_button_blue.webp.flat",
-        "source": "com.ombustudios.emuladorjuegosprro.app-main-69:/drawable/button_blue.webp"
+        "merged": "com.emulador.gameunlocker.app-merged_res-67:/drawable_redcriminalbundle.webp.flat",
+        "source": "com.emulador.gameunlocker.app-main-69:/drawable/redcriminalbundle.webp"
     },
     {
-        "merged": "com.ombustudios.emuladorjuegosprro.app-merged_res-67:/drawable_road_texture.webp.flat",
-        "source": "com.ombustudios.emuladorjuegosprro.app-main-69:/drawable/road_texture.webp"
+        "merged": "com.emulador.gameunlocker.app-merged_res-67:/drawable_ump_booyah_day.webp.flat",
+        "source": "com.emulador.gameunlocker.app-main-69:/drawable/ump_booyah_day.webp"
     },
     {
-        "merged": "com.ombustudios.emuladorjuegosprro.app-merged_res-67:/drawable_app_bg.webp.flat",
-        "source": "com.ombustudios.emuladorjuegosprro.app-main-69:/drawable/app_bg.webp"
+        "merged": "com.emulador.gameunlocker.app-merged_res-67:/xml_data_extraction_rules.xml.flat",
+        "source": "com.emulador.gameunlocker.app-main-69:/xml/data_extraction_rules.xml"
     },
     {
-        "merged": "com.ombustudios.emuladorjuegosprro.app-merged_res-67:/drawable_gate_red.webp.flat",
-        "source": "com.ombustudios.emuladorjuegosprro.app-main-69:/drawable/gate_red.webp"
+        "merged": "com.emulador.gameunlocker.app-merged_res-67:/drawable_bundle_criminal_green.webp.flat",
+        "source": "com.emulador.gameunlocker.app-main-69:/drawable/bundle_criminal_green.webp"
     },
     {
-        "merged": "com.ombustudios.emuladorjuegosprro.app-merged_res-67:/drawable_airspeedacebundle.webp.flat",
-        "source": "com.ombustudios.emuladorjuegosprro.app-main-69:/drawable/airspeedacebundle.webp"
+        "merged": "com.emulador.gameunlocker.app-merged_res-67:/drawable_road_texture.webp.flat",
+        "source": "com.emulador.gameunlocker.app-main-69:/drawable/road_texture.webp"
     },
     {
-        "merged": "com.ombustudios.emuladorjuegosprro.app-merged_res-67:/drawable_metal_panel.webp.flat",
-        "source": "com.ombustudios.emuladorjuegosprro.app-main-69:/drawable/metal_panel.webp"
+        "merged": "com.emulador.gameunlocker.app-merged_res-67:/drawable_hiphopbundle.webp.flat",
+        "source": "com.emulador.gameunlocker.app-main-69:/drawable/hiphopbundle.webp"
     },
     {
-        "merged": "com.ombustudios.emuladorjuegosprro.app-merged_res-67:/drawable_gate_green.webp.flat",
-        "source": "com.ombustudios.emuladorjuegosprro.app-main-69:/drawable/gate_green.webp"
+        "merged": "com.emulador.gameunlocker.app-merged_res-67:/drawable_glass_panel.webp.flat",
+        "source": "com.emulador.gameunlocker.app-main-69:/drawable/glass_panel.webp"
     },
     {
-        "merged": "com.ombustudios.emuladorjuegosprro.app-merged_res-67:/drawable_redcriminalbundle.webp.flat",
-        "source": "com.ombustudios.emuladorjuegosprro.app-main-69:/drawable/redcriminalbundle.webp"
+        "merged": "com.emulador.gameunlocker.app-merged_res-67:/drawable_item_angelic_pants.webp.flat",
+        "source": "com.emulador.gameunlocker.app-main-69:/drawable/item_angelic_pants.webp"
     },
     {
-        "merged": "com.ombustudios.emuladorjuegosprro.app-merged_res-67:/drawable_ranking_widget.webp.flat",
-        "source": "com.ombustudios.emuladorjuegosprro.app-main-69:/drawable/ranking_widget.webp"
+        "merged": "com.emulador.gameunlocker.app-merged_res-67:/drawable_dailyrewards.webp.flat",
+        "source": "com.emulador.gameunlocker.app-main-69:/drawable/dailyrewards.webp"
     },
     {
-        "merged": "com.ombustudios.emuladorjuegosprro.app-merged_res-67:/drawable_obstacle_spikes.webp.flat",
-        "source": "com.ombustudios.emuladorjuegosprro.app-main-69:/drawable/obstacle_spikes.webp"
+        "merged": "com.emulador.gameunlocker.app-merged_res-67:/drawable_aug_quantic_unknown.webp.flat",
+        "source": "com.emulador.gameunlocker.app-main-69:/drawable/aug_quantic_unknown.webp"
     },
     {
-        "merged": "com.ombustudios.emuladorjuegosprro.app-merged_res-67:/drawable_kord_killspark_shinobi.webp.flat",
-        "source": "com.ombustudios.emuladorjuegosprro.app-main-69:/drawable/kord_killspark_shinobi.webp"
+        "merged": "com.emulador.gameunlocker.app-merged_res-67:/drawable_mascotas.webp.flat",
+        "source": "com.emulador.gameunlocker.app-main-69:/drawable/mascotas.webp"
     },
     {
-        "merged": "com.ombustudios.emuladorjuegosprro.app-merged_res-67:/drawable_diamantes.webp.flat",
-        "source": "com.ombustudios.emuladorjuegosprro.app-main-69:/drawable/diamantes.webp"
+        "merged": "com.emulador.gameunlocker.app-merged_res-67:/drawable_macros.webp.flat",
+        "source": "com.emulador.gameunlocker.app-main-69:/drawable/macros.webp"
     }
 ]

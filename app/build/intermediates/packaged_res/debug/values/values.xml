@@ -40,11 +40,11 @@
     </string-array>
     <string name="ability_description">Ability Description</string>
     <string name="about">About</string>
-    <string name="ad_unit_id_app_open">ca-app-pub-6089181316732437/7747241388</string>
-    <string name="ad_unit_id_banner">ca-app-pub-6089181316732437/9410858604</string>
-    <string name="ad_unit_id_interstitial">ca-app-pub-6089181316732437/1176488826</string>
-    <string name="ad_unit_id_rewarded">ca-app-pub-6089181316732437/2479436984</string>
-    <string name="admob_app_id">ca-app-pub-6089181316732437~8047520834</string>
+    <string name="ad_unit_id_app_open">ca-app-pub-6089181316732437/5101068188</string>
+    <string name="ad_unit_id_banner">ca-app-pub-6089181316732437/4063318687</string>
+    <string name="ad_unit_id_interstitial">ca-app-pub-6089181316732437/4623729498</string>
+    <string name="ad_unit_id_rewarded">ca-app-pub-6089181316732437/9520832958</string>
+    <string name="admob_app_id">ca-app-pub-6089181316732437~9005843543</string>
     <string name="advertisement">Advertisement</string>
     <string name="app_name">Premios FF</string>
     <string name="assault_rifles">Assault Rifles</string>

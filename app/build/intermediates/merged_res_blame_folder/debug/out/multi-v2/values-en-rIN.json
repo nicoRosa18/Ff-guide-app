@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.ombustudios.emuladorjuegosprro.app-mergeDebugResources-65:/values-en-rIN/values-en-rIN.xml",
+            "outputFile": "com.emulador.gameunlocker.app-mergeDebugResources-65:/values-en-rIN/values-en-rIN.xml",
             "map": [
                 {
                     "source": "/Users/nicolasrosa/.gradle/caches/transforms-3/3d65659f60b92c2f7dfe9cd3b6113a3b/transformed/material3-1.1.1/res/values-en-rIN/values-en-rIN.xml",

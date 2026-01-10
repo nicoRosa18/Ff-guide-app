@@ -25,19 +25,19 @@
             android:value="@string/admob_app_id"/>
 
         <meta-data
-            android:name="com.ombustudios.emuladorjuegosprro.BANNER_AD_UNIT_ID"
+            android:name="com.emulador.gameunlocker.BANNER_AD_UNIT_ID"
             android:value="@string/ad_unit_id_banner"/>
         
         <meta-data
-            android:name="com.ombustudios.emuladorjuegosprro.INTERSTITIAL_AD_UNIT_ID"
+            android:name="com.emulador.gameunlocker.INTERSTITIAL_AD_UNIT_ID"
             android:value="@string/ad_unit_id_interstitial"/>
         
         <meta-data
-            android:name="com.ombustudios.emuladorjuegosprro.REWARDED_AD_UNIT_ID"
+            android:name="com.emulador.gameunlocker.REWARDED_AD_UNIT_ID"
             android:value="@string/ad_unit_id_rewarded"/>
         
         <meta-data
-            android:name="com.ombustudios.emuladorjuegosprro.APP_OPEN_AD_UNIT_ID"
+            android:name="com.emulador.gameunlocker.APP_OPEN_AD_UNIT_ID"
             android:value="@string/ad_unit_id_app_open"/>
 
         <activity

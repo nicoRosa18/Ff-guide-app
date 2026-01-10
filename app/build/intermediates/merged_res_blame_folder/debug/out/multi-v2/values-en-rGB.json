@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.ombustudios.emuladorjuegosprro.app-mergeDebugResources-65:/values-en-rGB/values-en-rGB.xml",
+            "outputFile": "com.emulador.gameunlocker.app-mergeDebugResources-65:/values-en-rGB/values-en-rGB.xml",
             "map": [
                 {
                     "source": "/Users/nicolasrosa/.gradle/caches/transforms-3/393dc4e5fc31e3595b94f2de89e21ff4/transformed/play-services-base-18.0.0/res/values-en-rGB/values.xml",

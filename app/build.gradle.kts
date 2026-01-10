@@ -6,15 +6,15 @@ plugins {
 }
 
 android {
-    namespace = "com.ombustudios.emuladorjuegosprro"
+    namespace = "com.emulador.gameunlocker"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.ombustudios.emuladorjuegosprro"
+        applicationId = "com.emulador.gameunlocker"
         minSdk = 24
-        targetSdk = 34
-        versionCode = 1
-        versionName = "1.0"
+        targetSdk = 35
+        versionCode = 16
+        versionName = "16.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {

@@ -1,12 +1,12 @@
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
-    package="com.ombustudios.emuladorjuegosprro"
-    android:versionCode="1"
-    android:versionName="1.0" >
+    package="com.emulador.gameunlocker"
+    android:versionCode="16"
+    android:versionName="16.0" >
 
     <uses-sdk
         android:minSdkVersion="24"
-        android:targetSdkVersion="34" />
+        android:targetSdkVersion="35" />
 
     <!-- AdMob Permission -->
     <uses-permission android:name="com.google.android.gms.permission.AD_ID" />
@@ -37,13 +37,13 @@
     <uses-permission android:name="android.permission.FOREGROUND_SERVICE" />
 
     <permission
-        android:name="com.ombustudios.emuladorjuegosprro.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
+        android:name="com.emulador.gameunlocker.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION"
         android:protectionLevel="signature" />
 
-    <uses-permission android:name="com.ombustudios.emuladorjuegosprro.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
+    <uses-permission android:name="com.emulador.gameunlocker.DYNAMIC_RECEIVER_NOT_EXPORTED_PERMISSION" />
 
     <application
-        android:name="com.ombustudios.emuladorjuegosprro.FFGuideApp"
+        android:name="com.emulador.gameunlocker.FFGuideApp"
         android:allowBackup="true"
         android:appComponentFactory="androidx.core.app.CoreComponentFactory"
         android:dataExtractionRules="@xml/data_extraction_rules"
@@ -63,20 +63,20 @@
             android:name="com.google.android.gms.ads.APPLICATION_ID"
             android:value="@string/admob_app_id" />
         <meta-data
-            android:name="com.ombustudios.emuladorjuegosprro.BANNER_AD_UNIT_ID"
+            android:name="com.emulador.gameunlocker.BANNER_AD_UNIT_ID"
             android:value="@string/ad_unit_id_banner" />
         <meta-data
-            android:name="com.ombustudios.emuladorjuegosprro.INTERSTITIAL_AD_UNIT_ID"
+            android:name="com.emulador.gameunlocker.INTERSTITIAL_AD_UNIT_ID"
             android:value="@string/ad_unit_id_interstitial" />
         <meta-data
-            android:name="com.ombustudios.emuladorjuegosprro.REWARDED_AD_UNIT_ID"
+            android:name="com.emulador.gameunlocker.REWARDED_AD_UNIT_ID"
             android:value="@string/ad_unit_id_rewarded" />
         <meta-data
-            android:name="com.ombustudios.emuladorjuegosprro.APP_OPEN_AD_UNIT_ID"
+            android:name="com.emulador.gameunlocker.APP_OPEN_AD_UNIT_ID"
             android:value="@string/ad_unit_id_app_open" />
 
         <activity
-            android:name="com.ombustudios.emuladorjuegosprro.MainActivity"
+            android:name="com.emulador.gameunlocker.MainActivity"
             android:exported="true"
             android:theme="@style/Theme.FFGuideApp" >
             <intent-filter>
@@ -94,7 +94,7 @@
 
         <provider
             android:name="com.google.android.gms.ads.MobileAdsInitProvider"
-            android:authorities="com.ombustudios.emuladorjuegosprro.mobileadsinitprovider"
+            android:authorities="com.emulador.gameunlocker.mobileadsinitprovider"
             android:exported="false"
             android:initOrder="100" />
 
@@ -134,7 +134,7 @@
 
         <provider
             android:name="androidx.startup.InitializationProvider"
-            android:authorities="com.ombustudios.emuladorjuegosprro.androidx-startup"
+            android:authorities="com.emulador.gameunlocker.androidx-startup"
             android:exported="false" >
             <meta-data
                 android:name="androidx.work.WorkManagerInitializer"

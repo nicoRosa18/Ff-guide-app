@@ -1,7 +1,7 @@
 {
     "logs": [
         {
-            "outputFile": "com.ombustudios.emuladorjuegosprro.app-mergeDebugResources-65:/values-v16/values-v16.xml",
+            "outputFile": "com.emulador.gameunlocker.app-mergeDebugResources-65:/values-v16/values-v16.xml",
             "map": [
                 {
                     "source": "/Users/nicolasrosa/.gradle/caches/transforms-3/72bab42c439662a6e9da9a21fe18e003/transformed/core-1.12.0/res/values-v16/values-v16.xml",

@@ -4,15 +4,15 @@
     "type": "PACKAGED_MANIFESTS",
     "kind": "Directory"
   },
-  "applicationId": "com.ombustudios.emuladorjuegosprro",
+  "applicationId": "com.emulador.gameunlocker",
   "variantName": "debug",
   "elements": [
     {
       "type": "SINGLE",
       "filters": [],
       "attributes": [],
-      "versionCode": 1,
-      "versionName": "1.0",
+      "versionCode": 16,
+      "versionName": "16.0",
       "outputFile": "AndroidManifest.xml"
     }
   ],

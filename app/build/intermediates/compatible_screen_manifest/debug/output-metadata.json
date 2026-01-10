@@ -4,7 +4,7 @@
     "type": "COMPATIBLE_SCREEN_MANIFEST",
     "kind": "Directory"
   },
-  "applicationId": "com.ombustudios.emuladorjuegosprro",
+  "applicationId": "com.emulador.gameunlocker",
   "variantName": "debug",
   "elements": []
 }
