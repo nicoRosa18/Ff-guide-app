@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App Name -->
+    <string name="app_name">FF Guia</string>
+    
+    <!-- Common -->
+    <string name="back">Voltar</string>
+    <string name="advertisement">Publicidade</string>
+    
+    <!-- Language Selection -->
+    <string name="select_language">Selecionar Idioma</string>
+    <string name="language_english">English</string>
+    <string name="language_spanish">Español</string>
+    <string name="language_portuguese">Português</string>
+    <string name="language_hindi">हिन्दी</string>
+    
+    <!-- Home Screen -->
+    <string name="home_title">FF Guia</string>
+    <string name="sensitivity">Sensibilidade</string>
+    <string name="sensitivity_subtitle">Configurações Pro</string>
+    <string name="diamonds">Diamantes</string>
+    <string name="diamonds_subtitle">Ganhe Diamantes Grátis</string>
+    <string name="macros">Macros</string>
+    <string name="macros_subtitle">Ferramentas de Auto Headshot</string>
+    <string name="get_points">Ganhar Pontos</string>
+    <string name="get_points_subtitle">Assista Anúncios e Ganhe</string>
+    <string name="weapons">Armas</string>
+    <string name="weapons_subtitle">Estatísticas e Guia</string>
+    <string name="skins">Skins</string>
+    <string name="skins_subtitle">Galeria</string>
+    <string name="daily_rewards">Recompensas Diárias</string>
+    <string name="daily_rewards_subtitle">Reivindique Agora!</string>
+    <string name="daily_codes">Códigos Diários</string>
+    <string name="daily_codes_subtitle">Resgatar Agora</string>
+    <string name="recover_account">Recuperar Conta</string>
+    <string name="recover_account_subtitle">Suporte Garena</string>
+    <string name="mini_games">Mini Jogos</string>
+    <string name="mini_games_subtitle">Jogue e Ganhe</string>
+    <string name="privacy_policy">Política de Privacidade</string>
+    <string name="privacy_policy_subtitle">Termos e Info</string>
+    <string name="characters">Personagens</string>
+    <string name="characters_subtitle">Habilidades</string>
+    <string name="maps">Mapas</string>
+    <string name="maps_subtitle">Estratégias</string>
+    <string name="vehicles">Veículos</string>
+    <string name="vehicles_subtitle">Estatísticas</string>
+    <string name="pet_skills">Habilidades de Pets</string>
+    <string name="pet_skills_subtitle">Habilidades</string>
+    <string name="tips_tricks">Dicas e Truques</string>
+    <string name="tips_tricks_subtitle">Guia Pro</string>
+    <string name="points">Pontos: %d</string>
+    
+    <!-- Weapons -->
+    <string name="assault_rifles">Rifles de Assalto</string>
+    <string name="assault_rifles_desc">Armas versáteis para combate de médio alcance</string>
+    <string name="sniper_rifles">Rifles de Precisão</string>
+    <string name="sniper_rifles_desc">Armas de precisão de longo alcance</string>
+    <string name="smgs">SMGs</string>
+    <string name="smgs_desc">Armas de curto alcance com alta taxa de tiro</string>
+    <string name="shotguns">Espingardas</string>
+    <string name="shotguns_desc">Poder devastador a curta distância</string>
+    <string name="weapon_stats">Estatísticas da Arma</string>
+    <string name="damage">Dano</string>
+    <string name="fire_rate">Taxa de Tiro</string>
+    <string name="range">Alcance</string>
+    <string name="magazine">Pente</string>
+    <string name="best_attachments">Melhores Acessórios</string>
+    <string name="pro_tips">Dicas Pro</string>
+    <string name="back_to_weapons">Voltar para Armas</string>
+    
+    <!-- Maps -->
+    <string name="hot_drop_zones">Zonas de Queda Quente</string>
+    <string name="loot_locations">Locais de Saque</string>
+    <string name="rotation_strategies">Estratégias de Rotação</string>
+    <string name="map_about">Sobre</string>
+    <string name="back_to_maps">Voltar para Mapas</string>
+    <string name="best_landing_spots">Melhores Pontos de Aterrissagem</string>
+    <string name="high_tier_loot">Zonas de Saque de Alto Nível</string>
+    <string name="safe_zone_strategies">Estratégias de Zona Segura</string>
+    
+    <!-- Characters -->
+    <string name="back_to_characters">Voltar para Personagens</string>
+    <string name="ability_description">Descrição da Habilidade</string>
+    
+    <!-- Buttons -->
+    <string name="back_to_home">Voltar ao Início</string>
+    <string name="claim_reward">Reivindicar Recompensa</string>
+    <string name="earn_points">Ganhar Pontos</string>
+
+    <!-- Rate Us -->
+    <string name="rate_us_title">AVALIE-NOS 5 ESTRELAS</string>
+    <string name="rate_us_subtitle">Ganhe 15 PONTOS instantaneamente!</string>
+    <string name="rate_button">AVALIAR</string>
+    <string name="label_pts">Pts</string>
+    <string name="claim_button">RESGATAR</string>
+    <string name="rate_confirm_title">Resgatar Recompensa</string>
+    <string name="rate_confirm_message">Você nos avaliou com 5 estrelas?</string>
+    <string name="yes">SIM</string>
+    <string name="no">NÃO</string>
+    <string name="skips_balance">Você tem %d pulos</string>
+
+    <!-- Ranking -->
+    <string name="ranking_title">Ranking Semanal</string>
+    <string name="ranking_subtitle">Melhores Jogadores</string>
+    <string name="ranking_prize_label">Grande Prêmio:</string>
+    <string name="ranking_prize_value">Recarga de Conta</string>
+    <string name="ranking_points_suffix">pts</string>
+    <string name="ranking_register_title">Registro no Ranking</string>
+    <string name="ranking_join_title">Junte-se ao Ranking Semanal!</string>
+    <string name="ranking_join_subtitle">Dispute por uma Conta Veterana</string>
+    <string name="label_username">Nome de Usuário (Free Fire)</string>
+    <string name="label_email">Email (Contato)</string>
+    <string name="btn_continue">CONTINUAR</string>
+    <string name="ranking_season_info">Semana 42 - Temporada 8</string>
+    <string name="ranking_you">Você</string>
+    <string name="recover_account_instruction">Digite seus detalhes para recuperar sua conta</string>
+    <string name="label_ff_id">ID Free Fire</string>
+    <string name="label_contact_email">Email de contato</string>
+    <string name="btn_submit_request">ENVIAR SOLICITAÇÃO</string>
+    <string name="dialog_request_received_title">Solicitação Recebida</string>
+    <string name="dialog_request_received_msg">O caso será avaliado e se tudo coincidir, a conta será enviada para você via e-mail.</string>
+    <!-- Jujutsu Kaisen Items -->
+    <string name="jk_gojo_name">Satoru Gojo</string>
+    <string name="jk_gojo_desc">Skin com voz e cinemáticas</string>
+    <string name="jk_gojo_full_desc">O feiticeiro mais forte da era moderna. Possuidor dos Seis Olhos e da técnica Limitless, é intocável e domina o campo de batalha com poder absoluto.</string>
+
+    <string name="jk_ritual_red_name">Reversão da Técnica Amaldiçoada: Vermelho</string>
+    <string name="jk_ritual_red_desc">Emote</string>
+    <string name="jk_ritual_red_full_desc">A Reversão da Técnica Amaldiçoada de Satoru Gojo. Gera uma força repulsiva vermelha devastadora que repele violentamente tudo em seu caminho.</string>
+
+    <string name="jk_yuji_name">Yuji Itadori</string>
+    <string name="jk_yuji_desc">Skin com voz e cinemáticas</string>
+    <string name="jk_yuji_full_desc">Receptáculo de Ryomen Sukuna dotado de força física monstruosa. Especialista em combate corpo a corpo, capaz de desferir o impacto crítico e devastador do Black Flash.</string>
+
+    <string name="jk_megumi_name">Megumi Fushiguro</string>
+    <string name="jk_megumi_desc">Skin com voz e cinemáticas</string>
+    <string name="jk_megumi_full_desc">Feiticeiro prodígio usuário da Técnica das Dez Sombras. Invoca Shikigamis poderosos para controlar o campo de batalha com versatilidade estratégica letal.</string>
+
+    <string name="jk_nobara_name">Nobara Kugisaki</string>
+    <string name="jk_nobara_desc">Skin com voz e cinemáticas</string>
+    <string name="jk_nobara_full_desc">Feiticeira tenaz que luta com martelo, pregos e bonecos de palha. Sua técnica de Ressonância atinge diretamente a alma do inimigo, causando dano crítico a qualquer distância.</string>
+
+    <string name="jk_sukuna_name">Ryomen Sukuna</string>
+    <string name="jk_sukuna_desc">Skin com voz e cinemáticas</string>
+    <string name="jk_sukuna_full_desc">O indiscutível Rei das Maldições. Uma entidade de pura maldade e poder avassalador, capaz de desmembrar qualquer oponente instantaneamente com seus cortes letais invisíveis.</string>
+
+    <string name="jk_truck_name">Caminhão Monstro Jujutsu</string>
+    <string name="jk_truck_desc">Skin de Veículo Especial</string>
+    <string name="jk_truck_full_desc">Veículo exclusivo da colaboração com Jujutsu Kaisen. Um Caminhão Monstro roxo decorado com os protagonistas do anime, pronto para esmagar inimigos com estilo feiticeiro.</string>
+
+    <string name="jk_nanami_name">Óculos do Nanami</string>
+    <string name="jk_nanami_desc">Acessório Exclusivo</string>
+    <string name="jk_nanami_full_desc">Os icônicos óculos sem hastes de Kento Nanami. Um acessório distinto que reflete a seriedade e profissionalismo de um feiticeiro de Grau 1 pronto para a batalha.</string>
+
+    <string name="jujutsu_title">Jujutsu Kaisen</string>
+    <string name="unlock_title">Desbloquear Item</string>
+    <string name="unlock_desc">Desbloquear este item por:</string>
+    <string name="unlock_confirm">Confirmar (-%d pts)</string>
+    <string name="unlock_insufficient">Pontos insuficientes</string>
+    <string name="points_balance">Seu saldo: %d pts</string>
+
+    <!-- Post Unlock Dialog -->
+    <string name="enter_email">Digite seu e-mail</string>
+    <string name="email_hint">exemplo@gmail.com</string>
+    <string name="send_info">Enviar Informações</string>
+    <string name="info_sent">Informações enviadas!</string>
+    <string name="unlocked_success_title">Item Desbloqueado!</string>
+    <string name="unlocked_success_msg">Digite seu e-mail para receber mais detalhes e códigos exclusivos para este item.</string>
+    <string name="unlock_final_msg">Finalizado com sucesso, desbloqueie mais personagens</string>
+    <!-- Diamond Items -->
+    <string name="dia_100_name">100 Diamantes</string>
+    <string name="dia_100_desc">Pilha de Diamantes</string>
+    <string name="dia_100_full_desc">Desbloqueie este guia para descobrir os melhores métodos para obter 100 diamantes de forma rápida e eficiente.</string>
+
+    <string name="dia_310_name">310 Diamantes</string>
+    <string name="dia_310_desc">Pilha Dupla</string>
+    <string name="dia_310_full_desc">Um guia detalhado sobre como maximizar seus ganhos para alcançar 310 diamantes. Saiba sobre eventos e missões diárias.</string>
+
+    <string name="dia_520_name">520 Diamantes</string>
+    <string name="dia_520_desc">Saco de Diamantes</string>
+    <string name="dia_520_full_desc">Desbloqueie os segredos para conseguir um saco de 520 diamantes. Perfeito para comprar o último passe de elite.</string>
+
+    <string name="dia_1060_name">1060 Diamantes</string>
+    <string name="dia_1060_desc">Saco Duplo</string>
+    <string name="dia_1060_full_desc">Estratégias para acumular 1060 diamantes. Domine a arte de economizar e participar de eventos especiais.</string>
+
+    <string name="dia_2180_name">2180 Diamantes</string>
+    <string name="dia_2180_desc">Baú de Diamantes</string>
+    <string name="dia_2180_full_desc">Acesse o guia definitivo para obter um baú de 2180 diamantes. Torne-se um jogador top com skins premium.</string>
+
+    <string name="dia_5600_name">5600 Diamantes</string>
+    <string name="dia_5600_desc">Tesouro Oculto</string>
+    <string name="dia_5600_full_desc">O manual completo para os jogadores mais dedicados. Aprenda como conseguir o enorme tesouro de 5600 diamantes.</string>
+
+    <string name="dia_weekly_name">Assinatura Semanal</string>
+    <string name="dia_weekly_desc">7 Dias VIP</string>
+    <string name="dia_weekly_full_desc">Tudo o que você precisa saber sobre a Assinatura Semanal. Ganhe 450 diamantes no total em 7 dias.</string>
+
+    <string name="dia_monthly_name">Assinatura Mensal</string>
+    <string name="dia_monthly_desc">30 Dias VIP</string>
+    <string name="dia_monthly_full_desc">Maximize seus ganhos com a Assinatura Mensal. Ganhe 2600 diamantes no total em 30 dias mais recompensas instantâneas.</string>
+
+    <string name="dia_levelup_name">Passe de Nível</string>
+    <string name="dia_levelup_desc">Recompensas por Nível</string>
+    <string name="dia_levelup_full_desc">Ganhe até 800 diamantes subindo de nível sua conta. O melhor valor para jogadores novos.</string>
+</resources>

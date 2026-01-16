@@ -1,0 +1,206 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- App Name -->
+    <string name="app_name">FF गाइड</string>
+    
+    <!-- Common -->
+    <string name="back">वापस</string>
+    <string name="advertisement">विज्ञापन</string>
+    
+    <!-- Language Selection -->
+    <string name="select_language">भाषा चुनें</string>
+    <string name="language_english">English</string>
+    <string name="language_spanish">Español</string>
+    <string name="language_portuguese">Português</string>
+    <string name="language_hindi">हिन्दी</string>
+    
+    <!-- Home Screen -->
+    <string name="home_title">FF गाइड</string>
+    <string name="sensitivity">संवेदनशीलता</string>
+    <string name="sensitivity_subtitle">प्रो सेटिंग्स</string>
+    <string name="diamonds">हीरे</string>
+    <string name="diamonds_subtitle">मुफ्त हीरे प्राप्त करें</string>
+    <string name="macros">मैक्रोज़</string>
+    <string name="macros_subtitle">ऑटो हेडशॉट टूल्स</string>
+    <string name="get_points">अंक प्राप्त करें</string>
+    <string name="get_points_subtitle">विज्ञापन देखें और कमाएं</string>
+    <string name="weapons">हथियार</string>
+    <string name="weapons_subtitle">आंकड़े और गाइड</string>
+    <string name="skins">स्किन्स</string>
+    <string name="skins_subtitle">गैलरी</string>
+    <string name="daily_rewards">दैनिक पुरस्कार</string>
+    <string name="daily_rewards_subtitle">अभी दावा करें!</string>
+    <string name="daily_codes">दैनिक कोड</string>
+    <string name="daily_codes_subtitle">अभी रिडीम करें</string>
+    <string name="recover_account">खाता पुनर्प्राप्त करें</string>
+    <string name="recover_account_subtitle">गरेना सपोर्ट</string>
+    <string name="mini_games">मिनी गेम्स</string>
+    <string name="mini_games_subtitle">खेलें और कमाएं</string>
+    <string name="privacy_policy">गोपनीयता नीति</string>
+    <string name="privacy_policy_subtitle">नियम और जानकारी</string>
+    <string name="characters">पात्र</string>
+    <string name="characters_subtitle">क्षमताएं</string>
+    <string name="maps">मानचित्र</string>
+    <string name="maps_subtitle">रणनीतियाँ</string>
+    <string name="vehicles">वाहन</string>
+    <string name="vehicles_subtitle">आंकड़े</string>
+    <string name="pet_skills">पालतू कौशल</string>
+    <string name="pet_skills_subtitle">क्षमताएं</string>
+    <string name="tips_tricks">टिप्स और ट्रिक्स</string>
+    <string name="tips_tricks_subtitle">प्रो गाइड</string>
+    <string name="points">अंक: %d</string>
+    
+    <!-- Weapons -->
+    <string name="assault_rifles">असॉल्ट राइफल्स</string>
+    <string name="assault_rifles_desc">मध्यम दूरी की लड़ाई के लिए बहुमुखी हथियार</string>
+    <string name="sniper_rifles">स्नाइपर राइफल्स</string>
+    <string name="sniper_rifles_desc">लंबी दूरी के सटीक हथियार</string>
+    <string name="smgs">SMGs</string>
+    <string name="smgs_desc">उच्च फायर रेट वाले करीबी हथियार</string>
+    <string name="shotguns">शॉटगन</string>
+    <string name="shotguns_desc">करीबी दूरी की विनाशकारी शक्ति</string>
+    <string name="weapon_stats">हथियार के आंकड़े</string>
+    <string name="damage">क्षति</string>
+    <string name="fire_rate">फायर रेट</string>
+    <string name="range">रेंज</string>
+    <string name="magazine">मैगज़ीन</string>
+    <string name="best_attachments">सर्वश्रेष्ठ अटैचमेंट</string>
+    <string name="pro_tips">प्रो टिप्स</string>
+    <string name="back_to_weapons">हथियारों पर वापस जाएं</string>
+    
+    <!-- Maps -->
+    <string name="hot_drop_zones">हॉट ड्रॉप ज़ोन</string>
+    <string name="loot_locations">लूट स्थान</string>
+    <string name="rotation_strategies">रोटेशन रणनीतियाँ</string>
+    <string name="map_about">के बारे में</string>
+    <string name="back_to_maps">मानचित्र पर वापस जाएं</string>
+    <string name="best_landing_spots">सर्वश्रेष्ठ लैंडिंग स्पॉट</string>
+    <string name="high_tier_loot">उच्च स्तरीय लूट ज़ोन</string>
+    <string name="safe_zone_strategies">सुरक्षित क्षेत्र रणनीतियाँ</string>
+    
+    <!-- Characters -->
+    <string name="back_to_characters">पात्रों पर वापस जाएं</string>
+    <string name="ability_description">क्षमता विवरण</string>
+    
+    <!-- Buttons -->
+    <string name="back_to_home">होम पर वापस जाएं</string>
+    <string name="claim_reward">पुरस्कार का दावा करें</string>
+    <string name="earn_points">अंक कमाएं</string>
+
+    <!-- Rate Us -->
+    <string name="rate_us_title">हमें 5 स्टार दें</string>
+    <string name="rate_us_subtitle">तुरंत 15 अंक प्राप्त करें!</string>
+    <string name="rate_button">रेट करें</string>
+    <string name="label_pts">अंक</string>
+    <string name="claim_button">दावा करें</string>
+    <string name="rate_confirm_title">इनाम का दावा</string>
+    <string name="rate_confirm_message">क्या आपने हमें 5 स्टार दिए?</string>
+    <string name="yes">हां</string>
+    <string name="no">नहीं</string>
+    <string name="skips_balance">आपके पास %d स्किप्स हैं</string>
+
+    <!-- Ranking -->
+    <string name="ranking_title">साप्ताहिक रैंकिंग</string>
+    <string name="ranking_subtitle">इस हफ्ते के शीर्ष खिलाड़ी</string>
+    <string name="ranking_prize_label">मुख्य पुरस्कार:</string>
+    <string name="ranking_prize_value">टॉप अप खाता</string>
+    <string name="ranking_points_suffix">अंक</string>
+    <string name="ranking_register_title">रैंकिंग पंजीकरण</string>
+    <string name="ranking_join_title">साप्ताहिक रैंकिंग में शामिल हों!</string>
+    <string name="ranking_join_subtitle">वेटरन अकाउंट के लिए प्रतिस्पर्धा करें</string>
+    <string name="label_username">उपयोगकर्ता नाम (Free Fire)</string>
+    <string name="label_email">ईमेल (संपर्क)</string>
+    <string name="btn_continue">जारी रखें</string>
+    <string name="ranking_season_info">सप्ताह 42 - सीज़न 8</string>
+    <string name="ranking_you">आप</string>
+    <string name="recover_account_instruction">अपना खाता पुनर्प्राप्त करने के लिए अपना विवरण दर्ज करें</string>
+    <string name="label_ff_id">Free Fire ID</string>
+    <string name="label_contact_email">संपर्क ईमेल</string>
+    <string name="btn_submit_request">अनुरोध भेजें</string>
+    <string name="dialog_request_received_title">अनुरोध प्राप्त हुआ</string>
+    <string name="dialog_request_received_msg">मामले का मूल्यांकन किया जाएगा और यदि सब कुछ मेल खाता है, तो खाता आपको ईमेल के माध्यम से भेज दिया जाएगा।</string>
+    <!-- Jujutsu Kaisen Items -->
+    <string name="jk_gojo_name">Satoru Gojo</string>
+    <string name="jk_gojo_desc">आवाज और सिनेमैटिक्स के साथ स्किन</string>
+    <string name="jk_gojo_full_desc">आधुनिक युग का सबसे शक्तिशाली जादूगर। सिक्स आंखें (Six Eyes) और असीमित तकनीक (Limitless technique) का स्वामी, वह अछूत है और पूर्ण शक्ति के साथ युद्ध के मैदान पर हावी रहता है।</string>
+
+    <string name="jk_ritual_red_name">शापित तकनीक उलटाव: लाल</string>
+    <string name="jk_ritual_red_desc">इमोट</string>
+    <string name="jk_ritual_red_full_desc">साटोरू गोजो की शापित तकनीक का उलटाव। एक विनाशकारी लाल प्रतिकर्षण बल उत्पन्न करता है जो अपने रास्ते में आने वाली हर चीज को हिंसक रूप से पीछे धकेल देता है।</string>
+
+    <string name="jk_yuji_name">Yuji Itadori</string>
+    <string name="jk_yuji_desc">आवाज और सिनेमैटिक्स के साथ स्किन</string>
+    <string name="jk_yuji_full_desc">राक्षसी शारीरिक शक्ति से संपन्न रयोमेन सुकुना का पात्र। ब्लैक फ्लैश (Black Flash) के विनाशकारी प्रभाव को उजागर करने में सक्षम, करीबी मुकाबले में विशेषज्ञ।</string>
+
+    <string name="jk_megumi_name">Megumi Fushiguro</string>
+    <string name="jk_megumi_desc">आवाज और सिनेमैटिक्स के साथ स्किन</string>
+    <string name="jk_megumi_full_desc">दस छाया तकनीक (Ten Shadows Technique) का उपयोग करने वाला अद्भुत जादूगर। घातक रणनीतिक बहुमुखी प्रतिभा के साथ युद्ध के मैदान को नियंत्रित करने के लिए शक्तिशाली शिकिगामी को बुलाता है।</string>
+
+    <string name="jk_nobara_name">Nobara Kugisaki</string>
+    <string name="jk_nobara_desc">आवाज और सिनेमैटिक्स के साथ स्किन</string>
+    <string name="jk_nobara_full_desc">हठधर्मी जादूगर जो हथौड़ा, कील और पुआल की गुड़िया (straw dolls) के साथ लड़ती है। उसकी अनुनाद (Resonance) तकनीक दुश्मन की आत्मा पर सीधे वार करती है, जिससे किसी भी दूरी से घातक क्षति होती है।</string>
+
+    <string name="jk_sukuna_name">Ryomen Sukuna</string>
+    <string name="jk_sukuna_desc">आवाज और सिनेमैटिक्स के साथ स्किन</string>
+    <string name="jk_sukuna_full_desc">श्रापों का निर्विवाद राजा। शुद्ध बुराई और अत्यधिक शक्ति की एक इकाई, जो अपने अदृश्य घातक कट्स के साथ किसी भी प्रतिद्वंद्वी को तुरंत टुकड़े-टुकड़े करने में सक्षम है।</string>
+
+    <string name="jk_truck_name">Jujutsu Monster Truck</string>
+    <string name="jk_truck_desc">विशेष वाहन स्किन</string>
+    <string name="jk_truck_full_desc">जुजुत्सु काइसेन सहयोग से विशेष वाहन। एनीमे के पात्रों से सजाया गया एक बैंगनी मॉन्स्टर ट्रक, जादूगर शैली के साथ दुश्मनों को कुचलने के लिए तैयार है।</string>
+
+    <string name="jk_nanami_name">Nanami Glasses</string>
+    <string name="jk_nanami_desc">विशेष एक्सेसरी</string>
+    <string name="jk_nanami_full_desc">केंटो नानामी का प्रतिष्ठित चश्मा। एक विशिष्ट एक्सेसरी जो युद्ध के लिए तैयार ग्रेड 1 जादूगर की गंभीरता और व्यावसायिकता को दर्शाती है।</string>
+
+    <string name="jujutsu_title">जुजुत्सु काइसेन</string>
+    <string name="unlock_title">आइटम अनलॉक करें</string>
+    <string name="unlock_desc">इस आइटम को अनलॉक करें:</string>
+    <string name="unlock_confirm">पुष्टि करें (-%d अंक)</string>
+    <string name="unlock_insufficient">अपर्याप्त अंक</string>
+    <string name="points_balance">आपका बैलेंस: %d अंक</string>
+
+    <!-- Post Unlock Dialog -->
+    <string name="enter_email">अपना ईमेल दर्ज करें</string>
+    <string name="email_hint">example@gmail.com</string>
+    <string name="send_info">जानकारी भेजें</string>
+    <string name="info_sent">जानकारी भेजी गई!</string>
+    <string name="unlocked_success_title">आइटम अनलॉक हो गया!</string>
+    <string name="unlocked_success_msg">इस आइटम के लिए अधिक विवरण और विशेष कोड प्राप्त करने के लिए अपना ईमेल दर्ज करें।</string>
+    <string name="unlock_final_msg">सफलतापूर्वक समाप्त हुआ, और अधिक पात्रों को अनलॉक करें</string>
+    <!-- Diamond Items -->
+    <string name="dia_100_name">100 हीरे</string>
+    <string name="dia_100_desc">हीरों का ढेर</string>
+    <string name="dia_100_full_desc">जल्दी और कुशलता से 100 हीरे प्राप्त करने के सर्वोत्तम तरीकों की खोज करने के लिए इस गाइड को अनलॉक करें।</string>
+
+    <string name="dia_310_name">310 हीरे</string>
+    <string name="dia_310_desc">दोहरा ढेर</string>
+    <string name="dia_310_full_desc">310 हीरों तक पहुंचने के लिए अपनी कमाई को अधिकतम करने के बारे में एक विस्तृत गाइड। घटनाओं और दैनिक मिशनों के बारे में जानें।</string>
+
+    <string name="dia_520_name">520 हीरे</string>
+    <string name="dia_520_desc">हीरों की बोरी</string>
+    <string name="dia_520_full_desc">520 हीरों की बोरी प्राप्त करने के रहस्यों को अनलॉक करें। नवीनतम एलीट पास खरीदने के लिए बिल्कुल सही।</string>
+
+    <string name="dia_1060_name">1060 हीरे</string>
+    <string name="dia_1060_desc">दोहरी बोरी</string>
+    <string name="dia_1060_full_desc">1060 हीरे जमा करने की रणनीतियाँ। बचत करने और विशेष कार्यक्रमों में भाग लेने की कला में महारत हासिल करें।</string>
+
+    <string name="dia_2180_name">2180 हीरे</string>
+    <string name="dia_2180_desc">हीरों का संदूक</string>
+    <string name="dia_2180_full_desc">2180 हीरों का संदूक प्राप्त करने के लिए अंतिम गाइड तक पहुंचें। प्रीमियम स्किन्स के साथ शीर्ष खिलाड़ी बनें।</string>
+
+    <string name="dia_5600_name">5600 हीरे</string>
+    <string name="dia_5600_desc">खजाना</string>
+    <string name="dia_5600_full_desc">सबसे समर्पित खिलाड़ियों के लिए पूरा मैनुअल। जानें कि विशाल 5600 हीरों का खजाना कैसे प्राप्त करें।</string>
+
+    <string name="dia_weekly_name">साप्ताहिक सदस्यता</string>
+    <string name="dia_weekly_desc">7 दिन VIP</string>
+    <string name="dia_weekly_full_desc">साप्ताहिक सदस्यता के बारे में आपको जो कुछ जानने की आवश्यकता है। 7 दिनों में कुल 450 हीरे प्राप्त करें।</string>
+
+    <string name="dia_monthly_name">मासिक सदस्यता</string>
+    <string name="dia_monthly_desc">30 दिन VIP</string>
+    <string name="dia_monthly_full_desc">मासिक सदस्यता के साथ अपने लाभ को अधिकतम करें। 30 दिनों में कुल 2600 हीरे और तत्काल पुरस्कार प्राप्त करें।</string>
+
+    <string name="dia_levelup_name">लेवल अप पास</string>
+    <string name="dia_levelup_desc">प्रगति पुरस्कार</string>
+    <string name="dia_levelup_full_desc">अपने खाते का स्तर बढ़ाकर 800 हीरे तक प्राप्त करें। नए खिलाड़ियों के लिए सबसे अच्छा मूल्य।</string>
+</resources>
