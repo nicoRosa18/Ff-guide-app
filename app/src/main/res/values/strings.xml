@@ -125,8 +125,8 @@
     <string name="earn_points">Earn Points</string>
     
     <!-- Rate Us -->
-    <string name="rate_us_title">RATE US 5 STARS</string>
-    <string name="rate_us_subtitle">Get 15 POINTS instantly!</string>
+    <string name="rate_us_title">RATE US!</string>
+    <string name="rate_us_subtitle">!</string>
     <string name="rate_button">RATE</string>
     <string name="claim_button">CLAIM</string>
     <string name="rate_confirm_title">Claim Reward</string>
@@ -411,7 +411,7 @@
     <string name="send_info">Send Information</string>
     <string name="info_sent">Information sent!</string>
     <string name="unlocked_success_title">Item Unlocked!</string>
-    <string name="unlocked_success_msg">Enter your email to receive more details and exclusive codes for this item.</string>
+    <string name="unlocked_success_msg">Enter your email to proceed.</string>
     <string name="unlock_final_msg">Finished successfully, unlock more characters</string>
 
 
@@ -491,5 +491,24 @@
 
     <!-- Privacy Policy -->
     <string name="privacy_title">Privacy Policy</string>
+
+    <!-- Accounts -->
+    <string name="accounts_title">Accounts</string>
+    <string name="accounts_subtitle">Premium &amp; Rare</string>
+    <string name="acc_veteran_name">Veteran Account</string>
+    <string name="acc_veteran_desc">Old School Elite Pass</string>
+    <string name="acc_collector_name">Collector Account</string>
+    <string name="acc_collector_desc">Full Inventory</string>
+    <string name="acc_cheat_name">Maxed Account</string>
+    <string name="acc_cheat_desc">High Stats &amp; Rank</string>
+    <string name="acc_exclusive_name">Exclusive Account</string>
+    <string name="acc_exclusive_desc">Limited Edition Items</string>
+    <string name="acc_elite_name">Elite Account</string>
+    <string name="acc_elite_desc">Tournament Ready</string>
+    <string name="acc_heroic_name">Heroic Account</string>
+    <string name="acc_heroic_desc">Heroic Rank</string>
+    <string name="acc_influencer_name">Influencer Account</string>
+    <string name="acc_influencer_desc">V-Badge Verified</string>
+    <string name="acc_full_desc">Unlock access to this premium account. Enter your details to claim ownership.</string>
 
 </resources>

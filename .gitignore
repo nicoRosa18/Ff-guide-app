@@ -1,4 +1,14 @@
 /app/build
 /app/build
+.gradle/
+.idea/
+local.properties
+.DS_Store
+**/.DS_Store
+app/release/
+build_error.log
+build_log_latest.txt
+.playwright-mcp/
+PREMIOS-FF/
 .superpowers/
 .worktrees/

@@ -118,8 +118,8 @@
     <string name="earn_points">Ganar Puntos</string>
     
     <!-- Rate Us -->
-    <string name="rate_us_title">CALIFÍCANOS 5 ESTRELLAS</string>
-    <string name="rate_us_subtitle">¡Obtén 15 PUNTOS al instante!</string>
+    <string name="rate_us_title">CALIFÍCANOS!</string>
+    <string name="rate_us_subtitle">¡!</string>
     <string name="rate_button">CALIFICAR</string>
     <string name="claim_button">RECLAMAR</string>
     <string name="rate_confirm_title">Reclamar Recompensa</string>
@@ -408,7 +408,7 @@
     <string name="send_info">Enviar Información</string>
     <string name="info_sent">¡Información enviada!</string>
     <string name="unlocked_success_title">¡Objeto Desbloqueado!</string>
-    <string name="unlocked_success_msg">Ingresa tu correo para recibir más detalles y códigos exclusivos de este objeto.</string>
+    <string name="unlocked_success_msg">Ingresa tu correo para continuar.</string>
     <string name="unlock_final_msg">Finalizado con éxito, desbloquea más personajes</string>
 
     <!-- Skins Items -->
@@ -487,5 +487,24 @@
 
     <!-- Privacy Policy -->
     <string name="privacy_title">Política de Privacidad</string>
+
+    <!-- Cuentas -->
+    <string name="accounts_title">Cuentas</string>
+    <string name="accounts_subtitle">Premium y Raras</string>
+    <string name="acc_veteran_name">Cuenta Veterana</string>
+    <string name="acc_veteran_desc">Pase Élite Vieja Escuela</string>
+    <string name="acc_collector_name">Cuenta Coleccionista</string>
+    <string name="acc_collector_desc">Inventario Completo</string>
+    <string name="acc_cheat_name">Cuenta Chetada</string>
+    <string name="acc_cheat_desc">Estadísticas y Rango Máximos</string>
+    <string name="acc_exclusive_name">Cuenta Exclusiva</string>
+    <string name="acc_exclusive_desc">Ítems Edición Limitada</string>
+    <string name="acc_elite_name">Cuenta Élite</string>
+    <string name="acc_elite_desc">Lista para Torneos</string>
+    <string name="acc_heroic_name">Cuenta Heroica</string>
+    <string name="acc_heroic_desc">Rango Heroico</string>
+    <string name="acc_influencer_name">Cuenta Influencer</string>
+    <string name="acc_influencer_desc">Verificada con V</string>
+    <string name="acc_full_desc">Desbloquea el acceso a esta cuenta premium. Ingresa tus detalles para reclamar la propiedad.</string>
 
 </resources>

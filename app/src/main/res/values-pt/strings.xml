@@ -88,8 +88,8 @@
     <string name="earn_points">Ganhar Pontos</string>
 
     <!-- Rate Us -->
-    <string name="rate_us_title">AVALIE-NOS 5 ESTRELAS</string>
-    <string name="rate_us_subtitle">Ganhe 15 PONTOS instantaneamente!</string>
+    <string name="rate_us_title">AVALIE-NOS 5</string>
+    <string name="rate_us_subtitle">!</string>
     <string name="rate_button">AVALIAR</string>
     <string name="label_pts">Pts</string>
     <string name="claim_button">RESGATAR</string>
@@ -203,4 +203,23 @@
     <string name="dia_levelup_name">Passe de Nível</string>
     <string name="dia_levelup_desc">Recompensas por Nível</string>
     <string name="dia_levelup_full_desc">Ganhe até 800 diamantes subindo de nível sua conta. O melhor valor para jogadores novos.</string>
+
+    <!-- Contas -->
+    <string name="accounts_title">Contas</string>
+    <string name="accounts_subtitle">Premium e Raras</string>
+    <string name="acc_veteran_name">Conta Veterana</string>
+    <string name="acc_veteran_desc">Passe de Elite Old School</string>
+    <string name="acc_collector_name">Conta de Colecionador</string>
+    <string name="acc_collector_desc">Inventário Completo</string>
+    <string name="acc_cheat_name">Conta Maximizada</string>
+    <string name="acc_cheat_desc">Estatísticas e Rank Máximos</string>
+    <string name="acc_exclusive_name">Conta Exclusiva</string>
+    <string name="acc_exclusive_desc">Itens Edição Limitada</string>
+    <string name="acc_elite_name">Conta de Elite</string>
+    <string name="acc_elite_desc">Pronta para Torneios</string>
+    <string name="acc_heroic_name">Conta Heróica</string>
+    <string name="acc_heroic_desc">Rank Heróico</string>
+    <string name="acc_influencer_name">Conta Influencer</string>
+    <string name="acc_influencer_desc">Verificado com V</string>
+    <string name="acc_full_desc">Desbloqueie o acesso a esta conta premium. Digite seus detalhes para reivindicar a propriedade.</string>
 </resources>

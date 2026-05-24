@@ -6,15 +6,15 @@ plugins {
 }
 
 android {
-    namespace = "com.example.ffguide"
+    namespace = "com.emulador.gameunlocker"
     compileSdk = 34
 
     defaultConfig {
-        applicationId = "com.example.ffguide"
+        applicationId = "com.ByNicos.zengood"
         minSdk = 24
-        targetSdk = 34
-        versionCode = 1
-        versionName = "1.0"
+        targetSdk = 35
+        versionCode = 35
+        versionName = "35.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
         vectorDrawables {

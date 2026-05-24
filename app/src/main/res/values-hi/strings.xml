@@ -88,7 +88,7 @@
     <string name="earn_points">अंक कमाएं</string>
 
     <!-- Rate Us -->
-    <string name="rate_us_title">हमें 5 स्टार दें</string>
+    <string name="rate_us_title">हमें दें</string>
     <string name="rate_us_subtitle">तुरंत 15 अंक प्राप्त करें!</string>
     <string name="rate_button">रेट करें</string>
     <string name="label_pts">अंक</string>
@@ -203,4 +203,23 @@
     <string name="dia_levelup_name">लेवल अप पास</string>
     <string name="dia_levelup_desc">प्रगति पुरस्कार</string>
     <string name="dia_levelup_full_desc">अपने खाते का स्तर बढ़ाकर 800 हीरे तक प्राप्त करें। नए खिलाड़ियों के लिए सबसे अच्छा मूल्य।</string>
+
+    <!-- खाते -->
+    <string name="accounts_title">खाते</string>
+    <string name="accounts_subtitle">प्रीमियम और दुर्लभ</string>
+    <string name="acc_veteran_name">वेटरन खाता</string>
+    <string name="acc_veteran_desc">पुराना एलीट पास</string>
+    <string name="acc_collector_name">कलेक्टर खाता</string>
+    <string name="acc_collector_desc">पूरी इन्वेंटरी</string>
+    <string name="acc_cheat_name">मैक्स्ड खाता</string>
+    <string name="acc_cheat_desc">उच्च आंकड़े और रैंक</string>
+    <string name="acc_exclusive_name">विशिष्ट खाता</string>
+    <string name="acc_exclusive_desc">लिमिटेड एडिशन आइटम</string>
+    <string name="acc_elite_name">एलीट खाता</string>
+    <string name="acc_elite_desc">टूर्नामेंट के लिए तैयार</string>
+    <string name="acc_heroic_name">हीरोइक खाता</string>
+    <string name="acc_heroic_desc">हीरोइक रैंक</string>
+    <string name="acc_influencer_name">इन्फ्लुएंसर खाता</string>
+    <string name="acc_influencer_desc">V-Badge सत्यापित</string>
+    <string name="acc_full_desc">इस प्रीमियम खाते तक पहुंच अनलॉक करें। स्वामित्व का दावा करने के लिए अपना विवरण दर्ज करें।</string>
 </resources>
