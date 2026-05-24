@@ -10,5 +10,6 @@ build_error.log
 build_log_latest.txt
 .playwright-mcp/
 PREMIOS-FF/
+app/src/.claude/
 .superpowers/
 .worktrees/
