@@ -26,6 +26,12 @@ class AppOpenAdManager @Inject constructor(
     private var isShowingAd = false
     private var loadTime: Long = 0
     private var currentActivity: Activity? = null
+    private var lastShownAt: Long = 0
+    // Never show an App Open ad on the very first launch: the user must see the app first.
+    private val prefs = application.getSharedPreferences("app_open_ads", Context.MODE_PRIVATE)
+    private val isFirstSession = !prefs.getBoolean("has_launched_before", false).also {
+        if (!it) prefs.edit().putBoolean("has_launched_before", true).apply()
+    }
 
     init {
         application.registerActivityLifecycleCallbacks(this)
@@ -68,7 +74,10 @@ class AppOpenAdManager @Inject constructor(
     }
 
     fun showAdIfAvailable(activity: Activity) {
-        if (isShowingAd) {
+        if (AdConfig.SCREENSHOT_MODE || isShowingAd || isFirstSession || FullScreenAdTracker.inCooldown()) {
+            return
+        }
+        if (System.currentTimeMillis() - lastShownAt < AdConfig.APP_OPEN_MIN_INTERVAL_MS) {
             return
         }
 
@@ -81,17 +90,21 @@ class AppOpenAdManager @Inject constructor(
             override fun onAdDismissedFullScreenContent() {
                 appOpenAd = null
                 isShowingAd = false
+                FullScreenAdTracker.onDismissed()
                 loadAd(activity)
             }
 
             override fun onAdFailedToShowFullScreenContent(adError: AdError) {
                 appOpenAd = null
                 isShowingAd = false
+                FullScreenAdTracker.onDismissed()
                 loadAd(activity)
             }
 
             override fun onAdShowedFullScreenContent() {
                 isShowingAd = true
+                lastShownAt = System.currentTimeMillis()
+                FullScreenAdTracker.onShown()
             }
         }
         appOpenAd?.show(activity)

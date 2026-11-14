@@ -19,11 +19,11 @@
     <string name="sensitivity">संवेदनशीलता</string>
     <string name="sensitivity_subtitle">प्रो सेटिंग्स</string>
     <string name="diamonds">हीरे</string>
-    <string name="diamonds_subtitle">मुफ्त हीरे प्राप्त करें</string>
+    <string name="diamonds_subtitle">हीरे गाइड</string>
     <string name="macros">मैक्रोज़</string>
     <string name="macros_subtitle">ऑटो हेडशॉट टूल्स</string>
     <string name="get_points">अंक प्राप्त करें</string>
-    <string name="get_points_subtitle">विज्ञापन देखें और कमाएं</string>
+    <string name="get_points_subtitle">विज्ञापन देखें: +2 अंक</string>
     <string name="weapons">हथियार</string>
     <string name="weapons_subtitle">आंकड़े और गाइड</string>
     <string name="skins">स्किन्स</string>
@@ -89,7 +89,7 @@
 
     <!-- Rate Us -->
     <string name="rate_us_title">हमें दें</string>
-    <string name="rate_us_subtitle">तुरंत 15 अंक प्राप्त करें!</string>
+    <string name="rate_us_subtitle">हमें अपनी राय बताएं</string>
     <string name="rate_button">रेट करें</string>
     <string name="label_pts">अंक</string>
     <string name="claim_button">दावा करें</string>
@@ -222,4 +222,10 @@
     <string name="acc_influencer_name">इन्फ्लुएंसर खाता</string>
     <string name="acc_influencer_desc">V-Badge सत्यापित</string>
     <string name="acc_full_desc">इस प्रीमियम खाते तक पहुंच अनलॉक करें। स्वामित्व का दावा करने के लिए अपना विवरण दर्ज करें।</string>
+    <string name="earn_points_desc">2 अंक पाने के लिए पूरा वीडियो विज्ञापन देखें। अंक केवल तभी मिलेंगे जब आप विज्ञापन अंत तक देखेंगे। अंक केवल इस ऐप में गाइड अनलॉक करने के लिए हैं: इनका कोई नकद मूल्य नहीं है और इन्हें हीरे या गेम आइटम से नहीं बदला जा सकता।</string>
+    <string name="watch_ad_btn">▶ विज्ञापन देखें: +2 अंक</string>
+    <string name="btn_watch_ad">▶ विज्ञापन देखें: 1 क्रेट खोलें</string>
+    <string name="watch_ad_extra">▶ विज्ञापन देखें: +1 अतिरिक्त खेल</string>
+    <string name="btn_unlock_plus">▶ विज्ञापन: +1 प्रगति</string>
+    <string name="rewarded_not_ready">अभी कोई विज्ञापन उपलब्ध नहीं है। थोड़ी देर बाद फिर कोशिश करें।</string>
 </resources>

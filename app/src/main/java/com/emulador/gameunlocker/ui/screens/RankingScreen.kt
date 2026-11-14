@@ -242,44 +242,6 @@ fun FullRankingList(
 
         Spacer(modifier = Modifier.height(24.dp))
 
-        // Prize Banner
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .background(
-                    brush = Brush.horizontalGradient(
-                        colors = listOf(Color(0xFFFFD700), Color(0xFFFFA500))
-                    ),
-                    shape = RoundedCornerShape(12.dp)
-                )
-                .padding(16.dp)
-        ) {
-            Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(
-                    imageVector = Icons.Default.Star,
-                    contentDescription = null,
-                    tint = Color.Black,
-                    modifier = Modifier.size(32.dp)
-                )
-                Spacer(modifier = Modifier.width(16.dp))
-                Column {
-                    Text(
-                        text = stringResource(R.string.ranking_prize_label),
-                        style = MaterialTheme.typography.labelMedium,
-                        color = Color.Black.copy(alpha = 0.8f)
-                    )
-                    Text(
-                        text = stringResource(R.string.ranking_prize_value),
-                        style = MaterialTheme.typography.titleMedium,
-                        fontWeight = FontWeight.Bold,
-                        color = Color.Black
-                    )
-                }
-            }
-        }
-
-        Spacer(modifier = Modifier.height(24.dp))
-
         // List
         Column(
             modifier = Modifier.verticalScroll(rememberScrollState())

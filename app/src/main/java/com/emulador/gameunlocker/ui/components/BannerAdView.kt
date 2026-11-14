@@ -34,6 +34,7 @@ import com.google.android.gms.ads.LoadAdError
 fun BannerAdView(
     modifier: Modifier = Modifier
 ) {
+    if (AdConfig.SCREENSHOT_MODE) return
     Column(
         modifier = modifier
             .fillMaxWidth()

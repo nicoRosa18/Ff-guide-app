@@ -22,14 +22,14 @@
     <string name="sensitivity">Sensitivity</string>
     <string name="sensitivity_subtitle">Pro Settings</string>
     <string name="diamonds">Diamonds</string>
-    <string name="diamonds_subtitle">Get Free Diamonds</string>
+    <string name="diamonds_subtitle">Diamond guides</string>
     <string name="macros">Macros</string>
-    <string name="macros_subtitle">Auto Headshot Tools</string>
+    <string name="macros_subtitle">HUD layouts</string>
     <string name="get_points">Get Points</string>
-    <string name="get_points_subtitle">Watch Ads &amp; Earn</string>
+    <string name="get_points_subtitle">Watch an ad: +2 points</string>
     <string name="earn_points_title">⭐ POINTS BONUS</string>
-    <string name="earn_points_desc">Watch a short video to add points to your account and get closer to your prize.</string>
-    <string name="watch_ad_btn">▶️ GET POINTS</string>
+    <string name="earn_points_desc">Watch a full video ad to earn 2 points. You only get the points if you watch the ad until the end. Points are only used to unlock guides inside this app: they have no cash value and cannot be exchanged for diamonds or any in-game item.</string>
+    <string name="watch_ad_btn">▶ WATCH AD: +2 POINTS</string>
     <string name="points_balance">Points: %d</string>
     <string name="unlock_title">Unlock Section</string>
     <string name="unlock_desc">This section requires 100 points to unlock.</string>
@@ -41,8 +41,8 @@
     <string name="skins_subtitle">Gallery</string>
     <string name="daily_rewards">Daily Rewards</string>
     <string name="daily_rewards_subtitle">Claim Now!</string>
-    <string name="daily_codes">Daily Codes</string>
-    <string name="daily_codes_subtitle">Redeem Now</string>
+    <string name="daily_codes">Redeem codes</string>
+    <string name="daily_codes_subtitle">How to redeem</string>
     <string name="recover_account">Recover Account</string>
     <string name="recover_account_subtitle">Garena Support</string>
     <string name="recover_account_instruction">Enter your details to recover your account</string>
@@ -126,7 +126,7 @@
     
     <!-- Rate Us -->
     <string name="rate_us_title">RATE US!</string>
-    <string name="rate_us_subtitle">!</string>
+    <string name="rate_us_subtitle">Tell us what you think</string>
     <string name="rate_button">RATE</string>
     <string name="claim_button">CLAIM</string>
     <string name="rate_confirm_title">Claim Reward</string>
@@ -320,7 +320,7 @@
     <string name="you_got">You got:</string>
     <string name="collect">Collect</string>
     <string name="btn_open_points">Open (100 Pts)</string>
-    <string name="btn_watch_ad">Watch Ad (Free)</string>
+    <string name="btn_watch_ad">▶ Watch video ad: open 1 crate</string>
     
     <string name="start">Start</string>
     <string name="start_game">Start Game</string>
@@ -335,7 +335,7 @@
     <string name="final_score_format">Final Score: %d</string>
     <string name="plays_remaining">Plays remaining: %d</string>
     <string name="no_plays">No plays remaining today!</string>
-    <string name="watch_ad_extra">Watch Ad for Extra Play</string>
+    <string name="watch_ad_extra">▶ Watch video ad: +1 extra play</string>
     <string name="exit">Exit</string>
     
     <string name="target_instructions">Tap the targets before they disappear!</string>
@@ -431,7 +431,7 @@
     
     <string name="label_vault">VAULT</string>
     <string name="btn_equip">EQUIP</string>
-    <string name="btn_unlock_plus">UNLOCK (+1)</string>
+    <string name="btn_unlock_plus">▶ AD: +1 PROGRESS</string>
 
     <!-- Daily Rewards -->
     <string name="daily_rewards_title">Daily Rewards</string>
@@ -511,4 +511,23 @@
     <string name="acc_influencer_desc">V-Badge Verified</string>
     <string name="acc_full_desc">Unlock access to this premium account. Enter your details to claim ownership.</string>
 
+    <string name="rewarded_not_ready">No ad available right now. Try again in a moment.</string>
+    <string name="home_tagline">Level up every match</string>
+    <string name="home_featured">Featured tool</string>
+    <string name="home_sensi_title">Sensi Lab</string>
+    <string name="home_sensi_subtitle">Answer 4 questions and get a sensitivity made for your phone.</string>
+    <string name="home_section_improve">Improve your game</string>
+    <string name="home_section_events">Events &amp; rewards</string>
+    <string name="home_guides_title">Pro guides</string>
+    <string name="home_guides_subtitle">Ranked aim and endgame</string>
+    <string name="home_training_title">Training</string>
+    <string name="home_training_subtitle">Daily routines</string>
+    <string name="home_glossary_title">Glossary</string>
+    <string name="home_glossary_subtitle">Over 30 terms</string>
+    <string name="home_minigames_subtitle">Train your reflexes</string>
+    <string name="home_ranking_subtitle">Compete with your mini-game scores</string>
+    <string name="home_disclaimer">Unofficial fan app. Not affiliated with or endorsed by Garena. Free Fire is a trademark of Garena. In-app points have no cash value.</string>
+    <string name="codes_howto_title">How to redeem a code</string>
+    <string name="codes_howto_body">Garena publishes codes on its official social channels and they expire within hours. Redeem them only on Garena\'s official redemption site, logging in with your game account. Never share your password with any app or website.</string>
+    <string name="codes_archive_title">Code format examples (past codes, most have already expired):</string>
 </resources>

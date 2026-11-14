@@ -45,6 +45,7 @@ sealed class Screen(val route: String) {
     object Vehicles : Screen("vehicles")
     object Pets : Screen("pets")
     object Tips : Screen("tips")
+    object Glossary : Screen("glossary")
     object Accounts : Screen("accounts")
     object WeaponsMenu : Screen("weapons_menu")
     object WeaponCategory : Screen("weapon_category/{categoryId}") {

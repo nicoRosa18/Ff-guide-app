@@ -375,7 +375,7 @@ fun SquadEvolutionGameScreen(
                         }
                     } else {
                         Button(onClick = { if (context is Activity) viewModel.watchAdForExtraPlay(context) }) {
-                            Text("WATCH AD TO PLAY")
+                            Text(androidx.compose.ui.res.stringResource(com.emulador.gameunlocker.R.string.watch_ad_extra))
                         }
                     }
                     Button(onClick = onNavigateBack, colors = ButtonDefaults.buttonColors(containerColor = Color.Red)) { Text("EXIT") }

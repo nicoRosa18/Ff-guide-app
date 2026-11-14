@@ -3,18 +3,18 @@ package com.emulador.gameunlocker.ui.theme
 
 import androidx.compose.ui.graphics.Color
 
-// Utility Clean foundations for redesigned coach surfaces.
-val CoachBackground = Color(0xFFF4F5F7)
-val CoachSurface = Color(0xFFFFFFFF)
-val CoachSurfaceMuted = Color(0xFFEEF1F5)
-val CoachSurfaceStrong = Color(0xFF11151B)
-val CoachBorder = Color(0xFFDCE2EA)
-val CoachTextPrimary = Color(0xFF11151B)
-val CoachTextSecondary = Color(0xFF536174)
-val CoachAccent = Color(0xFF1B5CFF)
-val CoachAccentSoft = Color(0xFFDDE7FF)
-val CoachSuccess = Color(0xFF167C55)
-val CoachWarning = Color(0xFFF29E19)
+// Coach surfaces, dark gamer palette (matches the original dark look).
+val CoachBackground = Color(0xFF0A0E1A)
+val CoachSurface = Color(0xFF161B2E)
+val CoachSurfaceMuted = Color(0xFF1F2640)
+val CoachSurfaceStrong = Color(0xFF2A3354)
+val CoachBorder = Color(0xFF2C3557)
+val CoachTextPrimary = Color(0xFFFFFFFF)
+val CoachTextSecondary = Color(0xFFB4BCD6)
+val CoachAccent = Color(0xFFFFB800)
+val CoachAccentSoft = Color(0xFF3A3020)
+val CoachSuccess = Color(0xFF39D98A)
+val CoachWarning = Color(0xFFFF9500)
 
 // Dark background colors (Restored for compatibility)
 val DarkBackground = Color(0xFF0A0E27)

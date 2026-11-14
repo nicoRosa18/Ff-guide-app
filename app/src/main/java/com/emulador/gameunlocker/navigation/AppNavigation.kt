@@ -135,6 +135,7 @@ fun AppNavigation(
                 onNavigateToTips = { navController.navigate(Screen.Tips.route) },
                 onNavigateToDiamonds = { navController.navigate(Screen.Diamonds.route) },
                 onNavigateToMacros = { navController.navigate(Screen.Macros.route) },
+                onNavigateToGlossary = { navController.navigate(Screen.Glossary.route) },
                 onNavigateBack = {
                     navController.navigate(Screen.LanguageSelection.route) {
                         popUpTo(0) { inclusive = true }
@@ -375,6 +376,14 @@ fun AppNavigation(
         composable(Screen.Pets.route) {
             PetsScreen(
                 onNavigateBack = { navController.popBackStack() }
+            )
+        }
+
+        composable(Screen.Glossary.route) {
+            val points by hiltViewModel<HomeViewModel>().points.collectAsState()
+            com.emulador.gameunlocker.ui.glossary.GlossaryScreen(
+                points = points,
+                onBack = { navController.popBackStack() }
             )
         }
 

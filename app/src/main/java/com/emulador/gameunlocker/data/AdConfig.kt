@@ -54,11 +54,35 @@ object AdConfig {
      * Minimum time between interstitial ads (milliseconds)
      * Google recommends: Don't show interstitials too frequently
      */
-    const val INTERSTITIAL_MIN_INTERVAL_MS = 10000L // 10 seconds for testing
+    const val INTERSTITIAL_MIN_INTERVAL_MS = 180_000L // 3 minutes between interstitials
     
     /**
      * Enable test ads (shows test ads even with production IDs)
      * Set to false before publishing
      */
     const val USE_TEST_ADS = true
+
+    /** Hides every ad. Only for taking Play Store screenshots; must stay false in releases. */
+    const val SCREENSHOT_MODE = false
+
+    /** Minimum time between App Open ads. */
+    const val APP_OPEN_MIN_INTERVAL_MS = 4 * 60 * 60 * 1000L // 4 hours
+
+    /** No full-screen ad right after another one (e.g. user returns from an ad click). */
+    const val FULLSCREEN_COOLDOWN_MS = 60_000L
+}
+
+/** Shared state so interstitial, rewarded and app-open ads never stack on top of each other. */
+object FullScreenAdTracker {
+    @Volatile var isShowing = false
+    @Volatile var lastDismissedAt = 0L
+
+    fun inCooldown(now: Long = System.currentTimeMillis()): Boolean =
+        isShowing || now - lastDismissedAt < AdConfig.FULLSCREEN_COOLDOWN_MS
+
+    fun onShown() { isShowing = true }
+    fun onDismissed() {
+        isShowing = false
+        lastDismissedAt = System.currentTimeMillis()
+    }
 }

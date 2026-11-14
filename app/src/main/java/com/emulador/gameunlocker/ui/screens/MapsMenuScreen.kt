@@ -1,6 +1,7 @@
 package com.emulador.gameunlocker.ui.screens
 
 import androidx.compose.foundation.Canvas
+import androidx.compose.ui.draw.clip
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
@@ -125,8 +126,27 @@ private fun CompetitiveMapCard(map: CompetitiveMapDetail, onClick: () -> Unit) {
     }
 }
 
+fun mapArtRes(mapId: String): Int? = when (mapId) {
+    "bermuda" -> com.emulador.gameunlocker.R.drawable.map_bermuda
+    "purgatory" -> com.emulador.gameunlocker.R.drawable.map_purgatory
+    "kalahari" -> com.emulador.gameunlocker.R.drawable.map_kalahari
+    "alpine" -> com.emulador.gameunlocker.R.drawable.map_alpine
+    "nexterra" -> com.emulador.gameunlocker.R.drawable.map_nexterra
+    else -> null
+}
+
 @Composable
 fun MiniMapPreview(map: CompetitiveMapDetail, modifier: Modifier = Modifier) {
+    val art = mapArtRes(map.id)
+    if (art != null) {
+        androidx.compose.foundation.Image(
+            painter = androidx.compose.ui.res.painterResource(id = art),
+            contentDescription = map.name,
+            contentScale = androidx.compose.ui.layout.ContentScale.Crop,
+            modifier = modifier.clip(RoundedCornerShape(12.dp))
+        )
+        return
+    }
     val palette = mapPalette(map.id)
     Box(
         modifier = modifier

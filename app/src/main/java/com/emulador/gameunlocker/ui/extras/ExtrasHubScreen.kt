@@ -7,7 +7,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.ui.unit.dp
-import com.emulador.gameunlocker.ui.components.CoachAdSlot
 import com.emulador.gameunlocker.ui.components.CoachGuideCard
 import com.emulador.gameunlocker.ui.components.CoachScaffold
 import com.emulador.gameunlocker.ui.components.CoachSectionHeader
@@ -27,8 +26,7 @@ fun ExtrasHubScreen(
         title = "Extras",
         subtitle = "Fuera del foco competitivo",
         points = points,
-        onBack = onBack,
-        adSlot = { CoachAdSlot() }
+        onBack = onBack
     ) { padding ->
         LazyColumn(
             modifier = Modifier.fillMaxSize(),

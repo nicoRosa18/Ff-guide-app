@@ -12,7 +12,6 @@ import androidx.compose.material.icons.filled.Star
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.emulador.gameunlocker.ui.components.CoachAdSlot
 import com.emulador.gameunlocker.ui.components.CoachGuideCard
 import com.emulador.gameunlocker.ui.components.CoachPrimaryToolCard
 import com.emulador.gameunlocker.ui.components.CoachScaffold
@@ -33,8 +32,7 @@ fun RewardsHubScreen(
         subtitle = "Puntos y progreso",
         points = points,
         onPointsClick = onEarnPoints,
-        onBack = onBack,
-        adSlot = { CoachAdSlot() }
+        onBack = onBack
     ) { padding ->
         LazyColumn(
             modifier = Modifier.fillMaxSize(),

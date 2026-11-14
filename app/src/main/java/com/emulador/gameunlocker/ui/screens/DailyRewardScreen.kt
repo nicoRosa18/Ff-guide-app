@@ -148,9 +148,6 @@ fun DailyRewardScreen(
             }
         }
 
-        // AdMob Banner (Policy Compliant)
-        BannerAdView()
-        
         Spacer(modifier = Modifier.height(8.dp))
         Button(onClick = onNavigateBack) {
             Text(stringResource(com.emulador.gameunlocker.R.string.back_to_home))

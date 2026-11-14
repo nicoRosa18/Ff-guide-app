@@ -25,6 +25,7 @@ import androidx.compose.foundation.lazy.grid.GridItemSpan
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Info
+import androidx.compose.material.icons.filled.LocationOn
 import androidx.compose.material.icons.filled.Star
 import androidx.compose.material.icons.filled.ArrowBack
 import androidx.compose.material.icons.filled.Lock
@@ -57,6 +58,9 @@ import androidx.compose.runtime.remember
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.viewinterop.AndroidView
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.ui.draw.clip
+import androidx.compose.foundation.layout.statusBarsPadding
 import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.AdSize
 import com.google.android.gms.ads.AdView
@@ -78,12 +82,6 @@ class HomeViewModel @Inject constructor(
     val points: StateFlow<Int> = pointsManager.points
     val adSkips: StateFlow<Int> = unlockManager.adSkipCredits
 
-    fun grantRateUsReward() {
-        if (!pointsManager.isRateUsClaimed()) {
-            pointsManager.earnPoints(15)
-            pointsManager.setRateUsClaimed()
-        }
-    }
 
     fun earnRandomPoints(): Int {
         return pointsManager.earnRandomPoints()
@@ -95,6 +93,12 @@ class HomeViewModel @Inject constructor(
 
     fun spendPoints(amount: Int): Boolean {
         return pointsManager.spendPoints(amount)
+    }
+
+    val unlockedItems: StateFlow<Set<String>> = unlockManager.unlockedItems
+
+    fun unlockWithPoints(id: String, cost: Int) {
+        if (pointsManager.spendPoints(cost)) unlockManager.unlockItem(id)
     }
 
     fun isItemUnlocked(id: String): Boolean {
@@ -145,41 +149,64 @@ fun HomeScreen(
     onNavigateToDiamonds: () -> Unit,
     onNavigateToMacros: () -> Unit,
     onNavigateToAccounts: () -> Unit,
+    onNavigateToGlossary: () -> Unit,
     onNavigateBack: () -> Unit
 ) {
     val points by viewModel.points.collectAsState()
-    val adSkips by viewModel.adSkips.collectAsState()
-    val context = androidx.compose.ui.platform.LocalContext.current
+    val unlocked by viewModel.unlockedItems.collectAsState()
 
-    CoachHomeScreen(
+    HomeScreenContent(
         points = points,
-        onSensitivity = onNavigateToSensitivity,
-        onPresets = onNavigateToSensitivity,
-        onGuides = onNavigateToGuides,
-        onWeapons = onNavigateToWeapons,
-        onMaps = onNavigateToMaps,
-        onTraining = onNavigateToTraining,
-        onCharacters = onNavigateToCharacters,
-        onTips = onNavigateToTips,
-        onEarnPoints = onNavigateToEarnPoints,
-        onDailyReward = onNavigateToDailyReward,
-        onDailyCodes = onNavigateToDailyCodes,
-        onRanking = onNavigateToRanking,
-        onRewards = onNavigateToRewards,
-        onExtras = onNavigateToExtras
+        isUnlocked = { id -> id in unlocked },
+        onUnlockItem = { id, cost -> viewModel.unlockWithPoints(id, cost) },
+        onNavigateToEarnPoints = onNavigateToEarnPoints,
+        onNavigateToSensitivity = onNavigateToSensitivity,
+        onNavigateToGuides = onNavigateToGuides,
+        onNavigateToTraining = onNavigateToTraining,
+        onNavigateToJujutsuKaisen = onNavigateToJujutsuKaisen,
+        onNavigateToWeapons = onNavigateToWeapons,
+        onNavigateToSkins = onNavigateToSkins,
+        onNavigateToMiniGames = onNavigateToMiniGames,
+        onNavigateToPrivacyPolicy = onNavigateToPrivacyPolicy,
+        onNavigateToDailyReward = onNavigateToDailyReward,
+        onNavigateToDailyCodes = onNavigateToDailyCodes,
+        onNavigateToCharacters = onNavigateToCharacters,
+        onNavigateToMaps = onNavigateToMaps,
+        onNavigateToVehicles = onNavigateToVehicles,
+        onNavigateToPets = onNavigateToPets,
+        onNavigateToRanking = onNavigateToRanking,
+        onNavigateToTips = onNavigateToTips,
+        onNavigateToDiamonds = onNavigateToDiamonds,
+        onNavigateToGlossary = onNavigateToGlossary
+    )
+}
+
+/** Only a few extras are locked behind points; all core guides are free. */
+private val unlockCosts = mapOf(
+    "jujutsu_kaisen" to 20,
+    "diamonds" to 20
+)
+
+@Composable
+private fun HomeSectionTitle(text: String) {
+    Text(
+        text = text.uppercase(),
+        style = MaterialTheme.typography.titleMedium,
+        fontWeight = FontWeight.Bold,
+        color = Color(0xFFFFB800),
+        modifier = Modifier.padding(top = 12.dp, bottom = 2.dp)
     )
 }
 
 @Composable
 fun HomeScreenContent(
     points: Int,
-    adSkips: Int,
-    onRateUs: () -> Unit,
-    onClaimReward: () -> Unit,
+    isUnlocked: (String) -> Boolean,
+    onUnlockItem: (String, Int) -> Unit,
     onNavigateToEarnPoints: () -> Unit,
-    onUnlockItem: (String) -> Unit,
-    checkIfUnlocked: (String) -> Boolean,
     onNavigateToSensitivity: () -> Unit,
+    onNavigateToGuides: () -> Unit,
+    onNavigateToTraining: () -> Unit,
     onNavigateToJujutsuKaisen: () -> Unit,
     onNavigateToWeapons: () -> Unit,
     onNavigateToSkins: () -> Unit,
@@ -187,7 +214,6 @@ fun HomeScreenContent(
     onNavigateToPrivacyPolicy: () -> Unit,
     onNavigateToDailyReward: () -> Unit,
     onNavigateToDailyCodes: () -> Unit,
-    onNavigateToRecoverAccount: () -> Unit,
     onNavigateToCharacters: () -> Unit,
     onNavigateToMaps: () -> Unit,
     onNavigateToVehicles: () -> Unit,
@@ -195,32 +221,16 @@ fun HomeScreenContent(
     onNavigateToRanking: () -> Unit,
     onNavigateToTips: () -> Unit,
     onNavigateToDiamonds: () -> Unit,
-    onNavigateToMacros: () -> Unit,
-    onNavigateToAccounts: () -> Unit,
-    onNavigateBack: () -> Unit
+    onNavigateToGlossary: () -> Unit
 ) {
-
     var showUnlockDialog by remember { mutableStateOf<String?>(null) }
 
-
-
-    fun getUnlockCost(id: String): Int {
-        return when (id) {
-            "jujutsu_kaisen", "diamonds" -> 100
-            "daily_codes" -> 75
-            "accounts" -> 50
-            "recover_account" -> 125
-            else -> 150
-        }
-    }
-
-    if (showUnlockDialog != null) {
-        val itemId = showUnlockDialog!!
-        val cost = getUnlockCost(itemId)
+    showUnlockDialog?.let { itemId ->
+        val cost = unlockCosts[itemId] ?: 0
         UnlockDialog(
             onDismiss = { showUnlockDialog = null },
             onConfirmUnlock = {
-                onUnlockItem(itemId)
+                onUnlockItem(itemId, cost)
                 showUnlockDialog = null
             },
             points = points,
@@ -228,384 +238,185 @@ fun HomeScreenContent(
         )
     }
 
-    val menuItems = listOf(
-        MenuItem(
-            id = "accounts",
-            title = stringResource(R.string.accounts_title),
-            subtitle = stringResource(R.string.accounts_subtitle),
-            iconRes = R.drawable.accounts_section_card,
-            gradient = listOf(
-                Color(0xFF6A1B9A),
-                Color(0xFF4A148C)
-            ),
-            onClick = onNavigateToAccounts
-        ),
-        MenuItem(
-            id = "jujutsu_kaisen",
-            title = stringResource(R.string.jujutsu_title),
-            subtitle = stringResource(R.string.jujutsu_subtitle),
-            iconRes = R.drawable.jujutsu_kaisen_logo,
-            gradient = listOf(
-                Color(0xFFBF40BF), // Neon Purple
-                Color(0xFFFF10F0)
-            ),
-            onClick = onNavigateToJujutsuKaisen
-        ),
-        MenuItem(
-            id = "sensitivity",
-            title = stringResource(R.string.sensitivity),
-            subtitle = stringResource(R.string.sensitivity_subtitle),
-            iconRes = R.drawable.sensibilidad,
-            gradient = listOf(
-                Color(0xFF39FF14), // Neon Green
-                Color(0xFF00FF88)
-            ),
-            onClick = onNavigateToSensitivity
-        ),
-
-        MenuItem(
-            id = "skins",
-            title = stringResource(R.string.skins),
-            subtitle = stringResource(R.string.skins_subtitle),
-            iconRes = R.drawable.skins,
-            gradient = listOf(
-                Color(0xFF00D9FF), // Neon Blue
-                Color(0xFF0099FF)
-            ),
-            onClick = onNavigateToSkins
-        ),
-        MenuItem(
-            id = "diamonds",
-            title = stringResource(R.string.diamonds),
-            subtitle = stringResource(R.string.diamonds_subtitle),
-            iconRes = R.drawable.diamantes,
-            gradient = listOf(
-                Color(0xFF00E5FF),
-                Color(0xFF2979FF)
-            ),
-            onClick = onNavigateToDiamonds
-        ),
-        MenuItem(
-            id = "macros",
-            title = stringResource(R.string.macros),
-            subtitle = stringResource(R.string.macros_subtitle),
-            iconRes = R.drawable.macros,
-            gradient = listOf(
-                Color(0xFFFF3D00),
-                Color(0xFFFF9100)
-            ),
-            onClick = onNavigateToMacros
-        ),
-        MenuItem(
-            id = "daily_codes",
-            title = stringResource(R.string.daily_codes),
-            subtitle = stringResource(R.string.daily_codes_subtitle),
-            iconRes = R.drawable.daily_codes_logo,
-            gradient = listOf(
-                Color(0xFF00C853), // Green
-                Color(0xFF64DD17)
-            ),
-            onClick = onNavigateToDailyCodes
-        ),
-        MenuItem(
-            id = "recover_account",
-            title = stringResource(R.string.recover_account),
-            subtitle = stringResource(R.string.recover_account_subtitle),
-            iconRes = R.drawable.recover_account_logo,
-            gradient = listOf(
-                Color(0xFF2962FF), // Blue
-                Color(0xFF448AFF)
-            ),
-            onClick = onNavigateToRecoverAccount
-        ),
-        MenuItem(
-            id = "daily_rewards",
-            title = stringResource(R.string.daily_rewards),
-            subtitle = stringResource(R.string.daily_rewards_subtitle),
-            iconRes = R.drawable.dailyrewards,
-            gradient = listOf(
-                Color(0xFFFF9500), // Orange
-                Color(0xFFFF6B00)
-            ),
-            onClick = onNavigateToDailyReward
-        ),
-        MenuItem(
-            id = "characters",
-            title = stringResource(R.string.characters),
-            subtitle = stringResource(R.string.characters_subtitle),
-            iconRes = R.drawable.personajes,
-            gradient = listOf(
-                Color(0xFF00C9FF),
-                Color(0xFF92FE9D)
-            ),
-            onClick = onNavigateToCharacters
-        ),
-
-        MenuItem(
-            id = "vehicles",
-            title = stringResource(R.string.vehicles),
-            subtitle = stringResource(R.string.vehicles_subtitle),
-            iconRes = R.drawable.vehiculos,
-            gradient = listOf(
-                Color(0xFFFF3B3B), // Red
-                Color(0xFFFF6B6B)
-            ),
-            onClick = onNavigateToVehicles
-        ),
-        MenuItem(
-            id = "pet_skills",
-            title = stringResource(R.string.pet_skills),
-            subtitle = stringResource(R.string.pet_skills_subtitle),
-            iconRes = R.drawable.mascotas,
-            // icon = Icons.Default.Favorite,
-            gradient = listOf(
-                Color(0xFFFF69B4), // Pink
-                Color(0xFFFF1493)
-            ),
-            onClick = onNavigateToPets
-        ),
-//        MenuItem(
-//            id = "mini_games",
-//            title = stringResource(R.string.mini_games),
-//            subtitle = stringResource(R.string.mini_games_subtitle),
-//            iconRes = R.drawable.minijuegos,
-//            gradient = listOf(
-//                Color(0xFFFF10F0), // Neon Pink
-//                Color(0xFFBF40BF)
-//            ),
-//            onClick = onNavigateToMiniGames
-//        ),
-        MenuItem(
-            id = "privacy_policy",
-            title = stringResource(R.string.privacy_policy),
-            subtitle = stringResource(R.string.privacy_policy_subtitle),
-            icon = Icons.Default.Info,
-            gradient = listOf(
-                Color(0xFF1E2749),
-                Color(0xFF2A3A5F)
-            ),
-            onClick = onNavigateToPrivacyPolicy
-        ),
-        MenuItem(
-            id = "tips_tricks",
-            title = stringResource(R.string.tips_tricks),
-            subtitle = stringResource(R.string.tips_tricks_subtitle),
-            icon = Icons.Default.Star,
-            gradient = listOf(
-                Color(0xFF7B68EE), // Purple
-                Color(0xFF9370DB)
-            ),
-            onClick = onNavigateToTips
-        )
+    val improveItems = listOf(
+        MenuItem("guides", stringResource(R.string.home_guides_title), stringResource(R.string.home_guides_subtitle),
+            iconRes = R.drawable.card_guides, gradient = listOf(Color(0xFFFF8A00), Color(0xFFE52E71)), onClick = onNavigateToGuides),
+        MenuItem("training", stringResource(R.string.home_training_title), stringResource(R.string.home_training_subtitle),
+            iconRes = R.drawable.card_training, gradient = listOf(Color(0xFF00C853), Color(0xFF00897B)), onClick = onNavigateToTraining),
+        MenuItem("weapons", stringResource(R.string.weapons), stringResource(R.string.weapons_subtitle),
+            iconRes = R.drawable.armas, gradient = listOf(Color(0xFFFF3B3B), Color(0xFFFF6B6B)), onClick = onNavigateToWeapons),
+        MenuItem("maps", stringResource(R.string.maps), stringResource(R.string.maps_subtitle),
+            iconRes = R.drawable.map_bermuda, gradient = listOf(Color(0xFF2962FF), Color(0xFF448AFF)), onClick = onNavigateToMaps),
+        MenuItem("characters", stringResource(R.string.characters), stringResource(R.string.characters_subtitle),
+            iconRes = R.drawable.personajes, gradient = listOf(Color(0xFF00C9FF), Color(0xFF92FE9D)), onClick = onNavigateToCharacters),
+        MenuItem("pet_skills", stringResource(R.string.pet_skills), stringResource(R.string.pet_skills_subtitle),
+            iconRes = R.drawable.mascotas, gradient = listOf(Color(0xFFFF69B4), Color(0xFFFF1493)), onClick = onNavigateToPets),
+        MenuItem("vehicles", stringResource(R.string.vehicles), stringResource(R.string.vehicles_subtitle),
+            iconRes = R.drawable.vehiculos, gradient = listOf(Color(0xFFFF3B3B), Color(0xFFFF6B6B)), onClick = onNavigateToVehicles),
+        MenuItem("tips_tricks", stringResource(R.string.tips_tricks), stringResource(R.string.tips_tricks_subtitle),
+            iconRes = R.drawable.card_tips, gradient = listOf(Color(0xFF7B68EE), Color(0xFF9370DB)), onClick = onNavigateToTips),
+        MenuItem("glossary", stringResource(R.string.home_glossary_title), stringResource(R.string.home_glossary_subtitle),
+            iconRes = R.drawable.card_glossary, gradient = listOf(Color(0xFF26C6DA), Color(0xFF00838F)), onClick = onNavigateToGlossary),
+        MenuItem("mini_games", stringResource(R.string.mini_games), stringResource(R.string.home_minigames_subtitle),
+            iconRes = R.drawable.minijuegos, gradient = listOf(Color(0xFFFF10F0), Color(0xFFBF40BF)), onClick = onNavigateToMiniGames)
     )
 
+    val eventItems = listOf(
+        MenuItem("daily_rewards", stringResource(R.string.daily_rewards), stringResource(R.string.daily_rewards_subtitle),
+            iconRes = R.drawable.dailyrewards, gradient = listOf(Color(0xFFFF9500), Color(0xFFFF6B00)), onClick = onNavigateToDailyReward),
+        MenuItem("daily_codes", stringResource(R.string.daily_codes), stringResource(R.string.daily_codes_subtitle),
+            iconRes = R.drawable.daily_codes_logo, gradient = listOf(Color(0xFF00C853), Color(0xFF64DD17)), onClick = onNavigateToDailyCodes),
+        MenuItem("skins", stringResource(R.string.skins), stringResource(R.string.skins_subtitle),
+            iconRes = R.drawable.skins, gradient = listOf(Color(0xFF00D9FF), Color(0xFF0099FF)), onClick = onNavigateToSkins),
+        MenuItem("jujutsu_kaisen", stringResource(R.string.jujutsu_title), stringResource(R.string.jujutsu_subtitle),
+            iconRes = R.drawable.jujutsu_kaisen_logo, gradient = listOf(Color(0xFFBF40BF), Color(0xFFFF10F0)), onClick = onNavigateToJujutsuKaisen),
+        MenuItem("diamonds", stringResource(R.string.diamonds), stringResource(R.string.diamonds_subtitle),
+            iconRes = R.drawable.diamantes, gradient = listOf(Color(0xFF00E5FF), Color(0xFF2979FF)), onClick = onNavigateToDiamonds),
+        MenuItem("privacy_policy", stringResource(R.string.privacy_policy), stringResource(R.string.privacy_policy_subtitle),
+            icon = Icons.Default.Lock, gradient = listOf(Color(0xFF1E2749), Color(0xFF2A3A5F)), onClick = onNavigateToPrivacyPolicy)
+    )
 
+    fun open(item: MenuItem) {
+        if (item.id in unlockCosts && !isUnlocked(item.id)) showUnlockDialog = item.id else item.onClick()
+    }
 
     BackgroundBox {
-
-        Column(modifier = Modifier.fillMaxSize()) {
+        Column(modifier = Modifier.fillMaxSize().statusBarsPadding()) {
             LazyVerticalGrid(
                 columns = GridCells.Fixed(2),
                 horizontalArrangement = Arrangement.spacedBy(12.dp),
                 verticalArrangement = Arrangement.spacedBy(12.dp),
-                modifier = Modifier
-                    .weight(1f)
-                    .padding(16.dp)
+                contentPadding = PaddingValues(16.dp),
+                modifier = Modifier.weight(1f)
             ) {
-                // Header Card
+                // Header
                 item(span = { GridItemSpan(2) }) {
                     Card(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .padding(bottom = 8.dp),
+                        modifier = Modifier.fillMaxWidth(),
                         shape = RoundedCornerShape(16.dp),
-                        elevation = CardDefaults.cardElevation(defaultElevation = 4.dp),
-                        colors = CardDefaults.cardColors(
-                            containerColor = Color(0xFF1A1A2E) // Dark blue-grey
-                        )
+                        colors = CardDefaults.cardColors(containerColor = Color(0xFF1A1A2E))
                     ) {
                         Row(
-                            modifier = Modifier
-                                .fillMaxWidth()
-                                .padding(20.dp),
-                            horizontalArrangement = Arrangement.SpaceBetween,
+                            modifier = Modifier.fillMaxWidth().padding(16.dp),
                             verticalAlignment = Alignment.CenterVertically
                         ) {
-                            // Back Arrow
-                            androidx.compose.material3.IconButton(
-                                onClick = onNavigateBack,
-                                modifier = Modifier.size(32.dp)
-                            ) {
-                                Icon(
-                                    imageVector = androidx.compose.material.icons.Icons.Default.ArrowBack,
-                                    contentDescription = "Back",
-                                    tint = Color.White
-                                )
-                            }
-
-                            Column(
-                                modifier = Modifier
-                                    .weight(1f)
-                                    .padding(horizontal = 8.dp)
-                            ) {
+                            Image(
+                                painter = painterResource(id = R.drawable.logo),
+                                contentDescription = null,
+                                modifier = Modifier.size(48.dp).clip(RoundedCornerShape(12.dp))
+                            )
+                            Column(modifier = Modifier.weight(1f).padding(horizontal = 12.dp)) {
                                 Text(
-                                    text = stringResource(R.string.app_name), // Premios FF
-                                    style = MaterialTheme.typography.headlineMedium,
+                                    text = stringResource(R.string.app_name),
+                                    style = MaterialTheme.typography.headlineSmall,
                                     fontWeight = FontWeight.Bold,
                                     color = Color.White
                                 )
                                 Text(
-                                    text = "Ultimate Companion",
-                                    style = MaterialTheme.typography.bodyMedium,
+                                    text = stringResource(R.string.home_tagline),
+                                    style = MaterialTheme.typography.bodySmall,
                                     color = Color.White.copy(alpha = 0.7f)
                                 )
                             }
-                            
-                            // Points Badge
                             Surface(
                                 shape = RoundedCornerShape(20.dp),
-                                color = Color(0xFF00E5FF), // Cyan
+                                color = Color(0xFF00E5FF),
+                                modifier = Modifier.clickable(onClick = onNavigateToEarnPoints)
                             ) {
                                 Row(
                                     modifier = Modifier.padding(horizontal = 12.dp, vertical = 6.dp),
                                     verticalAlignment = Alignment.CenterVertically
                                 ) {
-                                    Icon(
-                                        imageVector = Icons.Default.Star,
-                                        contentDescription = "Points",
-                                        tint = Color.Black,
-                                        modifier = Modifier.size(16.dp)
-                                    )
+                                    Icon(Icons.Default.Star, contentDescription = null, tint = Color.Black, modifier = Modifier.size(16.dp))
                                     Spacer(modifier = Modifier.width(4.dp))
-                                    Text(
-                                        text = "$points",
-                                        style = MaterialTheme.typography.titleMedium,
-                                        fontWeight = FontWeight.Bold,
-                                        color = Color.Black
-                                    )
+                                    Text("$points", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.Bold, color = Color.Black)
                                 }
                             }
                         }
                     }
                 }
 
-                // Weekly Ranking Widget
+                // Featured: Sensi Lab
                 item(span = { GridItemSpan(2) }) {
-                    Card(
-                        modifier = Modifier
-                            .fillMaxWidth()
-                            .height(180.dp) // Approximate height to match a "widget" feel or grid item
-                            .padding(vertical = 8.dp)
-                            .clickable(onClick = onNavigateToRanking),
-                        shape = RoundedCornerShape(16.dp),
-                        elevation = CardDefaults.cardElevation(defaultElevation = 8.dp)
-                    ) {
-                        Box(
-                            modifier = Modifier.fillMaxSize()
-                        ) {
-                            // Background Image
-                            Image(
-                                painter = painterResource(id = R.drawable.ranking_widget),
-                                contentDescription = null,
-                                contentScale = ContentScale.Crop,
-                                modifier = Modifier.fillMaxSize()
-                            )
-                            
-                            // Scrim for text readability (Gradient at bottom)
-                            Box(
-                                modifier = Modifier
-                                    .fillMaxSize()
-                                    .background(
-                                        brush = Brush.verticalGradient(
-                                            colors = listOf(
-                                                Color.Transparent,
-                                                Color.Black.copy(alpha = 0.9f)
-                                            ),
-                                            startY = 100f // Start gradient earlier or just let it default
-                                        )
-                                    )
-                            )
-                            
-                            // Content
-                            Column(
-                                modifier = Modifier
-                                    .fillMaxSize()
-                                    .padding(16.dp),
-                                verticalArrangement = Arrangement.Bottom, // Align to bottom
-                                horizontalAlignment = Alignment.CenterHorizontally
-                            ) {
-                                // Kept text for now, can be removed if image has text
-                                Text(
-                                    text = stringResource(R.string.ranking_title).uppercase(),
-                                    style = MaterialTheme.typography.titleLarge,
-                                    fontWeight = FontWeight.Black,
-                                    color = Color.White
-                                )
-                                Text(
-                                    text = stringResource(R.string.ranking_subtitle).uppercase(),
-                                    style = MaterialTheme.typography.labelLarge,
-                                    fontWeight = FontWeight.Bold,
-                                    color = Color.White
-                                )
-                            }
-                        }
-                    }
-                }
-
-                // Earn Points Widget
-                item(span = { GridItemSpan(2) }) {
-                    Column {
-                        Spacer(modifier = Modifier.height(8.dp))
-                        EarnPointsCard(
-                             points = points,
-                             onClick = onNavigateToEarnPoints
-                        )
-                        Spacer(modifier = Modifier.height(16.dp))
-                    }
-                }
-
-                // Rate Us Widget
-                item(span = { GridItemSpan(2) }) {
-                    RateUsCard(
-                        onClick = {
-                            onRateUs()
-                            onClaimReward()
-                        }
+                    FeaturedCard(
+                        imageRes = R.drawable.sensibilidad,
+                        eyebrow = stringResource(R.string.home_featured),
+                        title = stringResource(R.string.home_sensi_title),
+                        subtitle = stringResource(R.string.home_sensi_subtitle),
+                        onClick = onNavigateToSensitivity
                     )
                 }
 
-                // Menu Items
-                val alwaysUnlockedIds = listOf("privacy_policy", "tips_tricks", "daily_rewards")
-                items(menuItems.size) { index ->
-                    val item = menuItems[index]
-                    val isUnlocked = alwaysUnlockedIds.contains(item.id) || checkIfUnlocked(item.id)
-                    val cost = getUnlockCost(item.id)
-                    MenuCard(
-                        item = item,
-                        isLocked = !isUnlocked,
-                        unlockCost = cost,
-                        onClick = {
-                            if (isUnlocked) {
-                                 item.onClick()
-                            } else {
-                                 showUnlockDialog = item.id
-                            }
-                        }
+                item(span = { GridItemSpan(2) }) { HomeSectionTitle(stringResource(R.string.home_section_improve)) }
+                items(improveItems.size) { i ->
+                    val item = improveItems[i]
+                    MenuCard(item = item, isLocked = false, onClick = { open(item) })
+                }
+
+                item(span = { GridItemSpan(2) }) {
+                    FeaturedCard(
+                        imageRes = R.drawable.ranking_widget,
+                        eyebrow = stringResource(R.string.home_section_events),
+                        title = stringResource(R.string.ranking_title),
+                        subtitle = stringResource(R.string.home_ranking_subtitle),
+                        onClick = onNavigateToRanking
                     )
                 }
 
+                item(span = { GridItemSpan(2) }) {
+                    EarnPointsCard(points = points, onClick = onNavigateToEarnPoints)
+                }
 
+                item(span = { GridItemSpan(2) }) { HomeSectionTitle(stringResource(R.string.home_section_events)) }
+                items(eventItems.size) { i ->
+                    val item = eventItems[i]
+                    val locked = item.id in unlockCosts && !isUnlocked(item.id)
+                    MenuCard(item = item, isLocked = locked, unlockCost = unlockCosts[item.id], onClick = { open(item) })
+                }
+
+                item(span = { GridItemSpan(2) }) {
+                    Text(
+                        text = stringResource(R.string.home_disclaimer),
+                        style = MaterialTheme.typography.bodySmall.copy(fontFamily = androidx.compose.ui.text.font.FontFamily.SansSerif),
+                        color = Color.White.copy(alpha = 0.5f),
+                        modifier = Modifier.padding(top = 8.dp)
+                    )
+                }
             }
-            AndroidView(
-                modifier = Modifier.fillMaxWidth(),
-                factory = { context ->
-                    AdView(context).apply {
-                        setAdSize(AdSize.BANNER)
-                        adUnitId = "ca-app-pub-6089181316732437/2420016210" // Test Ad Unit ID
-                        loadAd(AdRequest.Builder().build())
-                    }
-                }
+            com.emulador.gameunlocker.ui.components.BannerAdView()
+        }
+    }
+}
+
+@Composable
+private fun FeaturedCard(imageRes: Int, eyebrow: String, title: String, subtitle: String, onClick: () -> Unit) {
+    Card(
+        modifier = Modifier.fillMaxWidth().height(170.dp).clickable(onClick = onClick),
+        shape = RoundedCornerShape(16.dp),
+        elevation = CardDefaults.cardElevation(defaultElevation = 8.dp)
+    ) {
+        Box(modifier = Modifier.fillMaxSize()) {
+            Image(
+                painter = painterResource(id = imageRes),
+                contentDescription = null,
+                contentScale = ContentScale.Crop,
+                modifier = Modifier.fillMaxSize()
             )
+            Box(
+                modifier = Modifier.fillMaxSize().background(
+                    Brush.horizontalGradient(listOf(Color.Black.copy(alpha = 0.92f), Color.Black.copy(alpha = 0.15f)))
+                )
+            )
+            Column(
+                modifier = Modifier.fillMaxSize().padding(18.dp),
+                verticalArrangement = Arrangement.Center
+            ) {
+                Text(eyebrow.uppercase(), style = MaterialTheme.typography.labelMedium, color = Color(0xFFFFB800), fontWeight = FontWeight.Bold)
+                Spacer(modifier = Modifier.height(4.dp))
+                Text(title, style = MaterialTheme.typography.headlineSmall, color = Color.White, fontWeight = FontWeight.Black)
+                Spacer(modifier = Modifier.height(4.dp))
+                Text(subtitle, style = MaterialTheme.typography.bodyMedium.copy(fontFamily = androidx.compose.ui.text.font.FontFamily.SansSerif), color = Color.White.copy(alpha = 0.85f), modifier = Modifier.fillMaxWidth(0.7f))
+            }
         }
     }
 }
@@ -887,32 +698,14 @@ fun UnlockDialog(
 fun HomeScreenPreview() {
     MaterialTheme {
         HomeScreenContent(
-            points = 2500,
-            adSkips = 5,
-            onRateUs = {},
-            onClaimReward = {},
-            onNavigateToEarnPoints = {},
-            onUnlockItem = {},
-            checkIfUnlocked = { true },
-            onNavigateToSensitivity = {},
-        onNavigateToJujutsuKaisen = {},
-        onNavigateToWeapons = {},
-            onNavigateToSkins = {},
-            onNavigateToMiniGames = {},
-            onNavigateToPrivacyPolicy = {},
-            onNavigateToDailyReward = {},
-            onNavigateToDailyCodes = {},
-            onNavigateToRecoverAccount = {},
-            onNavigateToCharacters = {},
-            onNavigateToMaps = {},
-            onNavigateToVehicles = {},
-            onNavigateToPets = {},
-            onNavigateToRanking = {},
-            onNavigateToTips = {},
-            onNavigateToDiamonds = {},
-            onNavigateToMacros = {},
-            onNavigateToAccounts = {},
-            onNavigateBack = {}
+            points = 120, isUnlocked = { false }, onUnlockItem = { _, _ -> },
+            onNavigateToEarnPoints = {}, onNavigateToSensitivity = {}, onNavigateToGuides = {},
+            onNavigateToTraining = {}, onNavigateToJujutsuKaisen = {}, onNavigateToWeapons = {},
+            onNavigateToSkins = {}, onNavigateToMiniGames = {}, onNavigateToPrivacyPolicy = {},
+            onNavigateToDailyReward = {}, onNavigateToDailyCodes = {}, onNavigateToCharacters = {},
+            onNavigateToMaps = {}, onNavigateToVehicles = {}, onNavigateToPets = {},
+            onNavigateToRanking = {}, onNavigateToTips = {}, onNavigateToDiamonds = {},
+            onNavigateToGlossary = {}
         )
     }
 }

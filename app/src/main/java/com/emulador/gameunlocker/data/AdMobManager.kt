@@ -3,6 +3,8 @@ package com.emulador.gameunlocker.data
 import android.app.Activity
 import android.content.Context
 import android.util.Log
+import android.widget.Toast
+import com.emulador.gameunlocker.R
 import com.google.android.gms.ads.AdError
 import com.google.android.gms.ads.AdRequest
 import com.google.android.gms.ads.FullScreenContentCallback
@@ -71,15 +73,19 @@ class AdMobManager @Inject constructor(
             ad.fullScreenContentCallback = object : FullScreenContentCallback() {
                 override fun onAdShowedFullScreenContent() {
                     Log.d(TAG, "Rewarded SHOWING full screen")
+                    FullScreenAdTracker.onShown()
                 }
                 override fun onAdDismissedFullScreenContent() {
                     Log.d(TAG, "Rewarded DISMISSED")
+                    FullScreenAdTracker.onDismissed()
                     rewardedAd = null
                     loadRewardedAd()
                 }
                 override fun onAdFailedToShowFullScreenContent(adError: AdError) {
                     Log.e(TAG, "Rewarded FAILED to show — code:${adError.code} msg:${adError.message}")
+                    FullScreenAdTracker.onDismissed()
                     rewardedAd = null
+                    loadRewardedAd()
                 }
             }
             ad.show(activity) { _ ->
@@ -88,6 +94,7 @@ class AdMobManager @Inject constructor(
             }
         } ?: run {
             Log.w(TAG, "showRewardedAd() — ad not ready, loading...")
+            Toast.makeText(activity, R.string.rewarded_not_ready, Toast.LENGTH_SHORT).show()
             loadRewardedAd()
         }
     }
@@ -97,7 +104,7 @@ class AdMobManager @Inject constructor(
         val elapsed = currentTime - lastInterstitialTime
         Log.d(TAG, "showInterstitialAd() — interstitialAd loaded: ${interstitialAd != null}, elapsed since last: ${elapsed}ms")
 
-        if (elapsed < AdConfig.INTERSTITIAL_MIN_INTERVAL_MS) {
+        if (AdConfig.SCREENSHOT_MODE || elapsed < AdConfig.INTERSTITIAL_MIN_INTERVAL_MS || FullScreenAdTracker.inCooldown(currentTime)) {
             Log.w(TAG, "Interstitial skipped — frequency cap (${elapsed}ms < ${AdConfig.INTERSTITIAL_MIN_INTERVAL_MS}ms)")
             onAdDismissed()
             return
@@ -107,9 +114,11 @@ class AdMobManager @Inject constructor(
             ad.fullScreenContentCallback = object : FullScreenContentCallback() {
                 override fun onAdShowedFullScreenContent() {
                     Log.d(TAG, "Interstitial SHOWING full screen")
+                    FullScreenAdTracker.onShown()
                 }
                 override fun onAdDismissedFullScreenContent() {
                     Log.d(TAG, "Interstitial DISMISSED")
+                    FullScreenAdTracker.onDismissed()
                     interstitialAd = null
                     lastInterstitialTime = System.currentTimeMillis()
                     loadInterstitialAd()
@@ -117,7 +126,9 @@ class AdMobManager @Inject constructor(
                 }
                 override fun onAdFailedToShowFullScreenContent(adError: AdError) {
                     Log.e(TAG, "Interstitial FAILED to show — code:${adError.code} msg:${adError.message}")
+                    FullScreenAdTracker.onDismissed()
                     interstitialAd = null
+                    loadInterstitialAd()
                     onAdDismissed()
                 }
             }

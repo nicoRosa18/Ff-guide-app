@@ -78,7 +78,7 @@ fun DailyCodesScreen(
     Scaffold(
         topBar = {
             TopAppBar(
-                title = { Text("Daily Codes", color = Color.White) },
+                title = { Text(androidx.compose.ui.res.stringResource(com.emulador.gameunlocker.R.string.daily_codes), color = Color.White) },
                 navigationIcon = {
                     IconButton(onClick = onNavigateBack) {
                         Icon(
@@ -102,7 +102,33 @@ fun DailyCodesScreen(
                 .padding(16.dp),
             verticalArrangement = Arrangement.spacedBy(8.dp)
         ) {
-            items(codes) { code ->
+            item {
+                Card(
+                    colors = CardDefaults.cardColors(containerColor = Color(0xFF2A2140)),
+                    modifier = Modifier.fillMaxSize()
+                ) {
+                    androidx.compose.foundation.layout.Column(modifier = Modifier.padding(16.dp)) {
+                        Text(
+                            androidx.compose.ui.res.stringResource(com.emulador.gameunlocker.R.string.codes_howto_title),
+                            color = Color(0xFFFFB800),
+                            fontWeight = androidx.compose.ui.text.font.FontWeight.Bold
+                        )
+                        androidx.compose.foundation.layout.Spacer(modifier = Modifier.padding(4.dp))
+                        Text(
+                            androidx.compose.ui.res.stringResource(com.emulador.gameunlocker.R.string.codes_howto_body),
+                            color = Color.White.copy(alpha = 0.85f)
+                        )
+                    }
+                }
+            }
+            item {
+                Text(
+                    androidx.compose.ui.res.stringResource(com.emulador.gameunlocker.R.string.codes_archive_title),
+                    color = Color.White.copy(alpha = 0.7f),
+                    modifier = Modifier.padding(top = 8.dp)
+                )
+            }
+            items(codes.distinct()) { code ->
                 CodeItem(code = code)
             }
         }

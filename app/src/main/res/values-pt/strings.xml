@@ -19,19 +19,19 @@
     <string name="sensitivity">Sensibilidade</string>
     <string name="sensitivity_subtitle">Configurações Pro</string>
     <string name="diamonds">Diamantes</string>
-    <string name="diamonds_subtitle">Ganhe Diamantes Grátis</string>
+    <string name="diamonds_subtitle">Guias de diamantes</string>
     <string name="macros">Macros</string>
-    <string name="macros_subtitle">Ferramentas de Auto Headshot</string>
+    <string name="macros_subtitle">Layouts de HUD</string>
     <string name="get_points">Ganhar Pontos</string>
-    <string name="get_points_subtitle">Assista Anúncios e Ganhe</string>
+    <string name="get_points_subtitle">Assista um anúncio: +2 pontos</string>
     <string name="weapons">Armas</string>
     <string name="weapons_subtitle">Estatísticas e Guia</string>
     <string name="skins">Skins</string>
     <string name="skins_subtitle">Galeria</string>
     <string name="daily_rewards">Recompensas Diárias</string>
     <string name="daily_rewards_subtitle">Reivindique Agora!</string>
-    <string name="daily_codes">Códigos Diários</string>
-    <string name="daily_codes_subtitle">Resgatar Agora</string>
+    <string name="daily_codes">Códigos de resgate</string>
+    <string name="daily_codes_subtitle">Como resgatar</string>
     <string name="recover_account">Recuperar Conta</string>
     <string name="recover_account_subtitle">Suporte Garena</string>
     <string name="mini_games">Mini Jogos</string>
@@ -89,7 +89,7 @@
 
     <!-- Rate Us -->
     <string name="rate_us_title">AVALIE-NOS 5</string>
-    <string name="rate_us_subtitle">!</string>
+    <string name="rate_us_subtitle">Diga o que você acha</string>
     <string name="rate_button">AVALIAR</string>
     <string name="label_pts">Pts</string>
     <string name="claim_button">RESGATAR</string>
@@ -222,4 +222,28 @@
     <string name="acc_influencer_name">Conta Influencer</string>
     <string name="acc_influencer_desc">Verificado com V</string>
     <string name="acc_full_desc">Desbloqueie o acesso a esta conta premium. Digite seus detalhes para reivindicar a propriedade.</string>
+    <string name="earn_points_desc">Assista a um anúncio em vídeo completo para ganhar 2 pontos. Você só recebe os pontos se assistir ao anúncio até o final. Os pontos servem apenas para desbloquear guias dentro deste app: não têm valor em dinheiro e não podem ser trocados por diamantes ou itens do jogo.</string>
+    <string name="watch_ad_btn">▶ ASSISTIR ANÚNCIO: +2 PONTOS</string>
+    <string name="btn_watch_ad">▶ Assistir anúncio: abrir 1 baú</string>
+    <string name="watch_ad_extra">▶ Assistir anúncio: +1 partida extra</string>
+    <string name="btn_unlock_plus">▶ ANÚNCIO: +1 PROGRESSO</string>
+    <string name="rewarded_not_ready">Nenhum anúncio disponível agora. Tente novamente em instantes.</string>
+    <string name="home_tagline">Melhore a cada partida</string>
+    <string name="home_featured">Ferramenta em destaque</string>
+    <string name="home_sensi_title">Sensi Lab</string>
+    <string name="home_sensi_subtitle">Responda 4 perguntas e receba uma sensibilidade para o seu celular.</string>
+    <string name="home_section_improve">Melhore seu jogo</string>
+    <string name="home_section_events">Eventos e recompensas</string>
+    <string name="home_guides_title">Guias pro</string>
+    <string name="home_guides_subtitle">Ranked mira e endgame</string>
+    <string name="home_training_title">Treino</string>
+    <string name="home_training_subtitle">Rotinas diárias</string>
+    <string name="home_glossary_title">Glossário</string>
+    <string name="home_glossary_subtitle">Mais de 30 termos</string>
+    <string name="home_minigames_subtitle">Treine seus reflexos</string>
+    <string name="home_ranking_subtitle">Compita com suas pontuações nos minijogos</string>
+    <string name="home_disclaimer">App de fãs não oficial. Não é afiliado nem endossado pela Garena. Free Fire é uma marca da Garena. Os pontos do app não têm valor em dinheiro.</string>
+    <string name="codes_howto_title">Como resgatar um código</string>
+    <string name="codes_howto_body">A Garena publica os códigos em suas redes oficiais e eles expiram em poucas horas. Resgate apenas no site oficial de resgate da Garena, entrando com sua conta do jogo. Nunca compartilhe sua senha com nenhum app ou site.</string>
+    <string name="codes_archive_title">Exemplos de formato (códigos antigos, a maioria já expirou):</string>
 </resources>

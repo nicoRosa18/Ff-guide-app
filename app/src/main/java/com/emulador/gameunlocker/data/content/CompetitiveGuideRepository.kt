@@ -47,6 +47,54 @@ class CompetitiveGuideRepository {
             description = "Activa drag, tracking y control de pared gloo en pocos minutos.",
             levels = allLevels,
             goals = setOf(ImprovementGoal.TRAINING, ImprovementGoal.AIM)
+        ),
+        GuideSummary(
+            id = "gloo-wall-mastery",
+            title = "Domina la pared gloo",
+            description = "Despliegue rapido, doble pared y como curarte sin quedar expuesto.",
+            levels = allLevels,
+            goals = setOf(ImprovementGoal.TRAINING, ImprovementGoal.AIM),
+            reviewedAt = "2026-11-14"
+        ),
+        GuideSummary(
+            id = "endgame-zones",
+            title = "Gana el endgame",
+            description = "Posicionamiento en las ultimas zonas: cuando moverte, a quien pelear y cuando esperar.",
+            levels = setOf(PlayerLevel.INTERMEDIATE, PlayerLevel.COMPETITIVE),
+            goals = setOf(ImprovementGoal.MAPS, ImprovementGoal.RANKED),
+            reviewedAt = "2026-11-14"
+        ),
+        GuideSummary(
+            id = "ranked-climb",
+            title = "Sube de rango en clasificatoria",
+            description = "Como se ganan los puntos de rango y que habitos te hacen subir mas rapido.",
+            levels = allLevels,
+            goals = setOf(ImprovementGoal.RANKED),
+            reviewedAt = "2026-11-14"
+        ),
+        GuideSummary(
+            id = "clash-squad-economy",
+            title = "Economia en Duelo de Escuadras",
+            description = "Cuando comprar, cuando ahorrar y que armas rinden mas por ronda.",
+            levels = setOf(PlayerLevel.INTERMEDIATE, PlayerLevel.COMPETITIVE),
+            goals = setOf(ImprovementGoal.LOADOUTS),
+            reviewedAt = "2026-11-14"
+        ),
+        GuideSummary(
+            id = "graphics-fps",
+            title = "Ajustes graficos y FPS",
+            description = "Configura el telefono para que el juego vaya fluido y la mira responda igual siempre.",
+            levels = allLevels,
+            goals = setOf(ImprovementGoal.HUD),
+            reviewedAt = "2026-11-14"
+        ),
+        GuideSummary(
+            id = "squad-communication",
+            title = "Comunicacion en escuadra",
+            description = "Callouts claros, roles definidos y como decidir rapido en equipo.",
+            levels = setOf(PlayerLevel.INTERMEDIATE, PlayerLevel.COMPETITIVE),
+            goals = setOf(ImprovementGoal.ROLES),
+            reviewedAt = "2026-11-14"
         )
     )
 
@@ -211,6 +259,138 @@ class CompetitiveGuideRepository {
             checkpoints = listOf(
                 "Tu primera ranked debe sentirse estable antes del primer combate.",
                 "Despues de una partida, anota un unico ajuste para probar."
+            )
+        ),
+        GuideDetail(
+            id = "gloo-wall-mastery",
+            title = "Domina la pared gloo",
+            summary = "La pared gloo gana mas peleas que cualquier arma. Lo importante es desplegarla en menos de un segundo y en el angulo correcto.",
+            quickWins = listOf(
+                "Coloca el boton de gloo cerca del pulgar izquierdo para usarlo sin dejar de moverte.",
+                "Activa el despliegue rapido en Ajustes > Controles para que salga al tocar, sin arrastrar.",
+                "Tira la pared entre tu y la linea de fuego, no delante de ti en direccion a donde miras."
+            ),
+            drills = listOf(
+                "En sala de entrenamiento, practica 20 despliegues mientras corres en circulo.",
+                "Practica doble pared: una frontal y otra lateral cuando te disparan desde dos lados."
+            ),
+            commonMistakes = listOf(
+                "Gastar todas las paredes en la primera pelea.",
+                "Curarte detras de una sola pared cuando el enemigo tiene granadas."
+            ),
+            checkpoints = listOf(
+                "Siempre entras al endgame con 4 o mas paredes.",
+                "Puedes desplegar una pared en menos de un segundo sin mirar el boton."
+            )
+        ),
+        GuideDetail(
+            id = "endgame-zones",
+            title = "Gana el endgame",
+            summary = "En las ultimas zonas los puntos de posicion valen mas que las kills. Entra temprano, ocupa coberturas y deja que los demas se peleen.",
+            quickWins = listOf(
+                "Entra a la zona siguiente apenas aparezca, no cuando empieza a cerrarse.",
+                "Prioriza edificios o rocas en el borde interior de la zona.",
+                "Cuenta escuadras vivas: si quedan cuatro, evita peleas que no puedas terminar rapido."
+            ),
+            drills = listOf(
+                "Revisa 3 repeticiones tuyas y marca donde estabas cuando quedaban 10 jugadores.",
+                "Juega 5 partidas clasificatorias con el objetivo de llegar al top 5 sin buscar kills."
+            ),
+            commonMistakes = listOf(
+                "Correr por campo abierto cuando la zona ya se esta cerrando.",
+                "Disparar a un enemigo lejano y revelar tu posicion."
+            ),
+            checkpoints = listOf(
+                "Llegas al top 5 en al menos la mitad de tus partidas.",
+                "Sabes donde estaran las coberturas de la proxima zona antes de moverte."
+            )
+        ),
+        GuideDetail(
+            id = "ranked-climb",
+            title = "Sube de rango en clasificatoria",
+            summary = "Los puntos de rango combinan posicion final y kills. Un top 3 consistente sube mas que partidas de muchas kills y muerte temprana.",
+            quickWins = listOf(
+                "Juega con un equipo fijo y comunicacion por voz.",
+                "Si pierdes dos partidas seguidas, toma una pausa corta antes de seguir.",
+                "Usa la proteccion de rango cuando la tengas, y no la gastes en partidas de prueba."
+            ),
+            drills = listOf(
+                "Fija una meta por sesion: por ejemplo tres top 5 seguidos.",
+                "Despues de cada partida anota en una linea por que terminaste en esa posicion."
+            ),
+            commonMistakes = listOf(
+                "Aterrizar siempre en hot drops en rangos altos.",
+                "Jugar ranked cansado o solo para completar misiones."
+            ),
+            checkpoints = listOf(
+                "Tu posicion media mejora semana a semana.",
+                "Puedes explicar la causa de tus muertes tempranas."
+            )
+        ),
+        GuideDetail(
+            id = "clash-squad-economy",
+            title = "Economia en Duelo de Escuadras",
+            summary = "En Duelo de Escuadras el dinero se gana por ronda. Comprar todo cada ronda deja al equipo sin recursos cuando mas importa.",
+            quickWins = listOf(
+                "Coordina con el equipo: compren fuerte en la misma ronda.",
+                "Si pierdes la primera ronda, prioriza chaleco y una SMG antes que un rifle caro.",
+                "Guarda dinero para paredes gloo y botiquines: ganan rondas."
+            ),
+            drills = listOf(
+                "Juega 3 partidas anotando cuanto gastaste en cada ronda y si la ganaste.",
+                "Practica rondas solo con pistola para mejorar el primer disparo."
+            ),
+            commonMistakes = listOf(
+                "Comprar francotirador en mapas cerrados.",
+                "Ignorar la compra de armadura para tener un arma mejor."
+            ),
+            checkpoints = listOf(
+                "El equipo compra fuerte a la vez al menos dos veces por partida.",
+                "Ganas rondas economicas con armas baratas bien usadas."
+            )
+        ),
+        GuideDetail(
+            id = "graphics-fps",
+            title = "Ajustes graficos y FPS",
+            summary = "Unos FPS estables importan mas que los graficos bonitos. Con la imagen fluida tu sensibilidad se siente igual en cada pelea.",
+            quickWins = listOf(
+                "Usa graficos Suave y activa FPS altos si tu telefono lo permite.",
+                "Cierra apps en segundo plano y activa el modo juego del telefono.",
+                "Juega con el telefono cargado por encima de 30 por ciento: muchos equipos bajan rendimiento con poca bateria."
+            ),
+            drills = listOf(
+                "Juega una partida en graficos Suave y otra en Estandar y compara si la mira se siente estable.",
+                "Prueba la temperatura: si el telefono se calienta mucho, quita la funda mientras juegas."
+            ),
+            commonMistakes = listOf(
+                "Subir graficos al maximo en un telefono de gama media.",
+                "Cambiar sensibilidad cuando el problema son caidas de FPS."
+            ),
+            checkpoints = listOf(
+                "El juego no se traba en peleas con muchas paredes y humo.",
+                "La mira responde igual al principio y al final de la partida."
+            )
+        ),
+        GuideDetail(
+            id = "squad-communication",
+            title = "Comunicacion en escuadra",
+            summary = "Una escuadra coordinada le gana a cuatro jugadores mejores que juegan solos. La clave es informacion corta y un lider que decide.",
+            quickWins = listOf(
+                "Usa el formato: direccion, distancia y cantidad. Ejemplo: 'dos al norte, casa roja'.",
+                "Define un IGL que decide rotaciones; los demas aportan informacion.",
+                "Marca loot y enemigos en el mapa para no saturar el chat de voz."
+            ),
+            drills = listOf(
+                "Juega una partida donde solo el IGL puede proponer rotaciones.",
+                "Practica callouts en sala de entrenamiento con tu escuadra."
+            ),
+            commonMistakes = listOf(
+                "Hablar todos a la vez durante una pelea.",
+                "Separarse sin avisar para buscar loot."
+            ),
+            checkpoints = listOf(
+                "Todos saben quien decide la proxima rotacion.",
+                "Despues de cada pelea hacen un recuento rapido de vida y recursos."
             )
         )
     )

@@ -59,11 +59,9 @@ fun EarnPointsScreen(
         val activity = context.findActivity()
         if (activity != null) {
             adMobManager.showRewardedAd(activity) {
-                // Reward user only when ad is fully watched and callback is fired
-                // Typical reward for rewarded ad is often higher than random clicks
-                val rewardAmount = (1..2).random() // Random reward 1-2
-                lastEarned = rewardAmount
-                viewModel.earnPoints(rewardAmount)
+                // Fixed reward, disclosed to the user before the ad (AdMob rewarded policy)
+                lastEarned = REWARDED_AD_POINTS
+                viewModel.earnPoints(REWARDED_AD_POINTS)
             }
         }
     }
@@ -173,13 +171,12 @@ fun EarnPointsScreen(
                         }
                     }
                 }
-                
-                Spacer(modifier = Modifier.weight(1f))
-                com.emulador.gameunlocker.ui.components.BannerAdView()
             }
         }
     }
 }
+
+const val REWARDED_AD_POINTS = 2
 
 fun Context.findActivity(): Activity? {
     var context = this
